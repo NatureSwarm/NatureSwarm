@@ -735,7 +735,7 @@ domain) with the measured prompt lengths, the summary of the harder missions, an
 | | [Heng Ji](https://blender.cs.illinois.edu/hengji.html) | University of Illinois Urbana-Champaign |
 | | [Gene Robinson](https://sib.illinois.edu/directory/profile/generobi) | University of Illinois Urbana-Champaign |
 
-Correspondence: Kunlun Zhu (<kunlunz2@illinois.edu>) and Gene Robinson (<generobi@illinois.edu>). Questions about
+Correspondence: Heng Ji (<hengji@illinois.edu>) and Gene Robinson (<generobi@illinois.edu>). Questions about
 the code are welcome as issues on this repository.
 
 ## Acknowledgements
