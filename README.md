@@ -39,7 +39,7 @@ Three test beds, every design and every experiment of the paper: where a central
   <img src="assets/logos/illinois.svg" height="40" alt="University of Illinois Urbana-Champaign" align="middle">&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="assets/logos/together_mark.png" height="36" alt="Together AI" align="middle">&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="assets/logos/google.svg" height="30" alt="Google" align="middle">&nbsp;&nbsp;&nbsp;&nbsp;
-  <b>MatriAIx</b>&nbsp;&nbsp;&nbsp;&nbsp;
+  <b>MatrAIx</b>&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="assets/logos/harvard.svg" height="36" alt="Harvard University" align="middle">&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="assets/logos/stanford.svg" height="28" alt="Stanford University" align="middle">
 </p>
@@ -727,7 +727,7 @@ domain) with the measured prompt lengths, the summary of the harder missions, an
 | Contributors | [Zhongzhu Zhou](https://www.zhongzhuzhou.org/) | Together AI |
 | | Malavika Venu | University of Illinois Urbana-Champaign |
 | | [Xiangru Tang](https://scholar.google.com/citations?user=gGcRkpYAAAAJ) | Google |
-| | Xiaomin Li | MatriAIx; Harvard University |
+| | Xiaomin Li | MatrAIx; Harvard University |
 | Advisory committee | [Pan Lu](https://lupantech.github.io/) | Stanford University |
 | | [Shang Zhu](https://shang-zhu.github.io/) | Together AI |
 | | [Jiaxuan You](https://cs.stanford.edu/~jiaxuan/) | University of Illinois Urbana-Champaign |
