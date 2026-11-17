@@ -1,0 +1,547 @@
+{
+ "schema": "natureswarm.trace-index/2",
+ "note": "The episodes the viewer lists. An entry names one trace or two or three traces of the same world (played side by side), says what the recording is (about, method) and either the command that records it again with this package or the source it was taken from.",
+ "groups": [
+  {
+   "id": "rescue",
+   "title": "Wildfire rescue",
+   "note": "RescueEnv · teams of 8 to 512 drones",
+   "method": "Read from the stored episode: every drone's position after every second time step, every assignment and the share of victims rescued after every time step. Rebuilt from the seed, exactly as the episode had it: the map, the fire and the victim sites. Reconstructed by the mission's own rule from the stored positions: how many victims wait at each site."
+  },
+  {
+   "id": "bees",
+   "title": "Choosing a nest site",
+   "note": "NatureEnv · honeybee swarms",
+   "method": "Run for the viewer by the model-free rule of the bee design; no language model is called. Each round is shown as four moments: scouts on the swarm, at the cavities, inspecting, and back on the swarm with their dances."
+  },
+  {
+   "id": "forage",
+   "title": "Foraging and competition",
+   "note": "NatureEnv · patches that run out, renew and are contested",
+   "method": "Run for the viewer by the model-free rule of each design; no language model is called. Every time step of the run is a frame; a forager's place follows from the start, the length and the destination of its trip. Flowers show the loads a patch has left; arrows are advertisements at the nest, glowing lines are marks that fade."
+  },
+  {
+   "id": "ants",
+   "title": "Trails between nest and food",
+   "note": "NatureEnv · paths of different length, one blocked or opening",
+   "method": "Run for the viewer by the model-free rule of the ant design; no language model is called. Every time step of the run is a frame; an ant's place on its path follows from the start and the length of its trip."
+  },
+  {
+   "id": "birds",
+   "title": "Birds on migration",
+   "note": "NatureEnv · informed minority, hawks on the route",
+   "method": ""
+  },
+  {
+   "id": "hard",
+   "title": "Harder missions (held-out)",
+   "note": "NatureEnv · obstacles and risk · stored language-model episodes",
+   "method": "Stored episodes of the harder held-out missions, run by a language model after the main study. The mission is run again for the viewer with every reply taken from the stored decision log (no model is called), so the picture follows the stored episode step by step; the replay must end with the stored result or the page is not written."
+  }
+ ],
+ "episodes": [
+  {
+   "id": "rescue-128",
+   "group": "rescue",
+   "name": "128 drones: coordinator against NatureSwarm",
+   "tags": [
+    "128 drones",
+    "simple world",
+    "Gemini 2.5 Flash-Lite",
+    "seed 1"
+   ],
+   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 128 drones in 16 districts. The coordinator against neighbour-only NatureSwarm, both run by Gemini 2.5 Flash-Lite. Stored episodes of the scaling study: seed 1, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 69% and 93%.",
+   "traces": [
+    "traces/rescue_coordinator_128_llm.json",
+    "traces/rescue_natureswarm_128_llm.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator",
+     "NatureSwarm (neighbour-only)"
+    ],
+    "subs": [
+     "one agent reads every report and gives every order",
+     "each drone decides from what nearby drones relay"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#b5367a"
+    ],
+    "headline": "Wildfire rescue with 128 drones",
+    "subline": "Same map, same fire, same language model (Gemini 2.5 Flash-Lite) in both teams"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies"
+  },
+  {
+   "id": "rescue-8",
+   "group": "rescue",
+   "name": "8 drones: a small team, where the coordinator keeps up",
+   "tags": [
+    "8 drones",
+    "simple world",
+    "Gemini 2.5 Flash-Lite",
+    "seed 2"
+   ],
+   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 8 drones in 1 district. The coordinator against neighbour-only NatureSwarm, both run by Gemini 2.5 Flash-Lite. Stored episodes of the scaling study: seed 2, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 94% and 100%.",
+   "traces": [
+    "traces/rescue_span_gemini-2.5-flash-lite_simple-8_hierarchy_s2.json",
+    "traces/rescue_load_gemini-2.5-flash-lite_simple-8_mosaic-11101-con-f0_s2.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator",
+     "NatureSwarm (neighbour-only)"
+    ],
+    "subs": [
+     "one agent reads every report and gives every order",
+     "each drone decides from what nearby drones relay"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#b5367a"
+    ],
+    "headline": "Wildfire rescue with 8 drones",
+    "subline": "Same map, same fire, same language model (Gemini 2.5 Flash-Lite) in both teams"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies"
+  },
+  {
+   "id": "rescue-512",
+   "group": "rescue",
+   "name": "512 drones: a frontier model's coordinator against NatureSwarm",
+   "tags": [
+    "512 drones",
+    "simple world",
+    "Gemini 4 Argon",
+    "Gemini 2.5 Flash-Lite",
+    "seed 0"
+   ],
+   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 512 drones in 64 districts. The coordinator run by Gemini 4 Argon against neighbour-only NatureSwarm run by Gemini 2.5 Flash-Lite. Stored episodes of the frontier-model study: seed 0, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 94% and 92%.",
+   "traces": [
+    "traces/rescue_frontier_gemini-4-argon_simple-512_hierarchy_s0.json",
+    "traces/rescue_frontier_gemini-2.5-flash-lite_simple-512_mosaic-11101-con-f10_s0.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator",
+     "NatureSwarm (neighbour-only)"
+    ],
+    "subs": [
+     "Gemini 4 Argon · one agent gives every order",
+     "Gemini 2.5 Flash-Lite · neighbours relay reports"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#b5367a"
+    ],
+    "headline": "Wildfire rescue with 512 drones",
+    "subline": "Same map and same fire; Gemini 4 Argon runs the coordinator, Gemini 2.5 Flash-Lite runs the other team"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies"
+  },
+  {
+   "id": "rescue-32-offline",
+   "group": "rescue",
+   "name": "32 drones: neighbour-only NatureSwarm, model-free",
+   "tags": [
+    "32 drones",
+    "simple world",
+    "model-free",
+    "seed 600"
+   ],
+   "about": "RescueEnv, simple world, 32 drones in four districts. Neighbour-only NatureSwarm with reports that fade after 10 time steps, played by the model-free policy of the design (no language model), seed 600. The score is not a result of the paper.",
+   "method": "Recorded by this package (natureswarm record rescue); every step of the run is a frame, and tests/test_trace.py checks that the bundled file is exactly this recording. The state of every victim site is exact.",
+   "traces": [
+    "traces/rescue_natureswarm_32.json"
+   ],
+   "opts": {},
+   "command": "natureswarm record rescue --design natureswarm-neighbour-fade10 --world simple --drones 32 --seed 600 -o viewer/traces/rescue_natureswarm_32.json"
+  },
+  {
+   "id": "bees-static",
+   "group": "bees",
+   "name": "Seven cavities, 24 scouts",
+   "tags": [
+    "24 scouts",
+    "model-free",
+    "seed 0"
+   ],
+   "about": "NatureEnv mission nest-k7-static (seven cavities of fixed quality), bee design, 24 scout agents, played by the model-free policy of the design (no language model), seed 0.",
+   "method": "Recorded by this package (natureswarm record bees); every step of the run is a frame, and tests/test_trace.py checks that the bundled file is exactly this recording. Each round is shown as four moments: scouts on the swarm, at the cavities, inspecting, and back on the swarm with their dances.",
+   "traces": [
+    "traces/bees.json"
+   ],
+   "opts": {},
+   "command": "natureswarm record bees --seed 0 --agents 24 -o viewer/traces/bees.json"
+  },
+  {
+   "id": "bees-liars",
+   "group": "bees",
+   "name": "Lying scouts: coordinator against bee design",
+   "tags": [
+    "nest-k7-liars",
+    "Gemini 2.5 Flash-Lite",
+    "seed 4"
+   ],
+   "about": "NatureEnv mission nest-k7-liars (seven cavities; two scripted scouts never inspect and praise the poorest cavity every round), 10 agents per team. The coordinator against the bee design, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 4, of seeds 0 to 5 the one whose scores lie closest to each design's mean over the seeds. Two scripted scouts praise cavity B, the poorest, in every round. The coordinator chose cavity B in round 2 (the one the liars praise); the bee design chose cavity D in round 5.",
+   "traces": [
+    "traces/bees_nest-k7-liars_gemini-2.5-flash-lite_hierarchy_s4.json",
+    "traces/bees_nest-k7-liars_gemini-2.5-flash-lite_bee_s4.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator",
+     "Bee design"
+    ],
+    "subs": [
+     "one agent reads every report and sends every scout",
+     "every scout inspects a cavity before it dances for it"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#b5367a"
+    ],
+    "headline": "Two lying scouts praise the poorest cavity",
+    "subline": "Same world, same seed, same language model (Gemini 2.5 Flash-Lite) in every team"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies",
+   "method": "Stored episodes run by a language model, shown round by round. Read from the stored episode: how many scouts inspected each cavity in each round, the cavity each scout preferred afterwards, and the decision. Rebuilt from the seed: the cavities, the two lying scouts and the cavity they praise. Reconstructed: which scout stands at which cavity. Arrows: scouts that prefer a cavity (bee design) or are sent to it (coordinator)."
+  },
+  {
+   "id": "forage-renew-pair",
+   "group": "forage",
+   "name": "New patches: coordinator against ant design",
+   "tags": [
+    "forage-renew",
+    "model-free rule",
+    "seed 0"
+   ],
+   "about": "NatureEnv mission forage-renew (four patches at the start, three more flowering later), 8 agents per team. The coordinator against the ant design on the same world, every agent run by the model-free rule of its design (no language model): seed 0, of seeds 0 to 5 the one whose scores lie closest to each design's mean over the seeds. Food brought home: 13.5 with the coordinator, 11.4 with the ant design.",
+   "traces": [
+    "traces/forage_forage-renew_hierarchy_s0.json",
+    "traces/forage_forage-renew_ant_s0.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator",
+     "Ant design"
+    ],
+    "subs": [
+     "one agent reads every report and sends every forager",
+     "foragers mark the way to a patch; marks fade"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#b5367a"
+    ],
+    "headline": "New patches come into flower",
+    "subline": "Same world, same seed; every agent follows the model-free rule of its design"
+   },
+   "source": "recorded in the research repository with the model-free rule of each design; the package's recorder does not cover this scene",
+   "method": "Both teams are run for the viewer by the model-free rule of their design on the same mission and seed; no language model is called. Panels show the same world; what each design shares is drawn in it."
+  },
+  {
+   "id": "compete-coordinator",
+   "group": "forage",
+   "name": "Two colonies: bee design against a coordinator",
+   "tags": [
+    "compete-patchy-vs-hierarchy",
+    "model-free rule",
+    "seed 2"
+   ],
+   "about": "NatureEnv mission compete-patchy-vs-hierarchy (two colonies of six foragers on the same seven patches), the bee design against a rival colony, run by the model-free rule of each design (no language model), seed 2. Food brought home: colony A (the bee design) 5.9, colony B (the coordinator) 13.9; 6 and 6 foragers at the end.",
+   "traces": [
+    "traces/forage_compete-patchy-vs-hierarchy_bee_s2.json"
+   ],
+   "opts": {},
+   "source": "recorded in the research repository with the model-free rule of each design; the package's recorder does not cover this scene"
+  },
+  {
+   "id": "ants-static",
+   "group": "ants",
+   "name": "Three paths, 24 ants",
+   "tags": [
+    "24 ants",
+    "model-free",
+    "seed 0"
+   ],
+   "about": "NatureEnv mission trail-static (three paths of length 18, 30 and 40 to one food source), ant design, 24 forager agents, played by the model-free policy of the design (no language model), seed 0.",
+   "method": "Recorded by this package (natureswarm record ants); every step of the run is a frame, and tests/test_trace.py checks that the bundled file is exactly this recording. An ant's place on its path follows from the start and the length of its trip.",
+   "traces": [
+    "traces/ants.json"
+   ],
+   "opts": {},
+   "command": "natureswarm record ants --seed 0 --agents 24 -o viewer/traces/ants.json"
+  },
+  {
+   "id": "ants-shortcut-pair",
+   "group": "ants",
+   "name": "The new shortcut: ant design against coordinator",
+   "tags": [
+    "trail-shortcut",
+    "model-free rule",
+    "seed 4"
+   ],
+   "about": "NatureEnv mission trail-shortcut (three paths of 18, 30 and 40 steps, and a fourth of 9 steps that opens at time step 24), 8 agents per team. The ant design against the coordinator on the same world, every agent run by the model-free rule of its design (no language model): seed 4, of seeds 0 to 5 the one whose scores lie closest to each design's mean over the seeds. Food brought home: 36.7 with the ant design, 41.4 with the coordinator; neither team took the new path in this episode.",
+   "traces": [
+    "traces/ants_trail-shortcut_ant_s4.json",
+    "traces/ants_trail-shortcut_hierarchy_s4.json"
+   ],
+   "opts": {
+    "titles": [
+     "Ant design",
+     "Coordinator"
+    ],
+    "subs": [
+     "each lays and follows a trail that fades",
+     "one agent reads every report and sends every forager"
+    ],
+    "colors": [
+     "#b5367a",
+     "#1f5fae"
+    ],
+    "headline": "A shorter path opens through the wall",
+    "subline": "Same world, same seed; every agent follows the model-free rule of its design"
+   },
+   "source": "recorded in the research repository with the model-free rule of each design; the package's recorder does not cover this scene",
+   "method": "Both teams are run for the viewer by the model-free rule of their design on the same mission and seed; no language model is called. Panels show the same world; what each design shares is drawn in it."
+  },
+  {
+   "id": "birds-flock",
+   "group": "birds",
+   "name": "A flock migrates past hawks",
+   "tags": [
+    "24 birds",
+    "model-free",
+    "seed 0"
+   ],
+   "about": "NatureEnv mission migrate-f30-hawks (30% of the birds know the way, hawks on the route), flock design, 24 birds, played by the model-free policy of the design (no language model), seed 0.",
+   "method": "Recorded by this package (natureswarm record birds); every step of the run is a frame, and tests/test_trace.py checks that the bundled file is exactly this recording. Every time step of the run is a frame.",
+   "traces": [
+    "traces/birds.json"
+   ],
+   "opts": {},
+   "command": "natureswarm record birds --seed 0 --agents 24 -o viewer/traces/birds.json"
+  },
+  {
+   "id": "birds-llm-f30",
+   "group": "birds",
+   "name": "Migration with hawks: coordinator, flock and solitary birds",
+   "tags": [
+    "migrate-f30-hawks",
+    "Gemini 2.5 Flash-Lite",
+    "seed 2"
+   ],
+   "about": "NatureEnv mission migrate-f30-hawks (30% of the birds know the way; two hawk zones beside the route take birds that fly without company), 10 agents per team. The coordinator against the flock design and solitary birds, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 2, of seeds 0 to 2 the one whose scores lie closest to each design's mean over the seeds. Arrived: 10 of 10 (the coordinator), 3 of 10 (the flock design), 4 of 10 (solitary birds); taken by hawks: 0, 2, 4.",
+   "traces": [
+    "traces/birds_migrate-f30-hawks_gemini-2.5-flash-lite_hierarchy_s2.json",
+    "traces/birds_migrate-f30-hawks_gemini-2.5-flash-lite_flock_s2.json",
+    "traces/birds_migrate-f30-hawks_gemini-2.5-flash-lite_solitary_s2.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator: one heading for all",
+     "Flock design: each bird sees three neighbours",
+     "Solitary birds: each bird on its own cue"
+    ],
+    "subs": [
+     "one heading for all",
+     "each bird sees three neighbours",
+     "each bird on its own cue"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#17766b",
+     "#5b6b7a"
+    ],
+    "headline": "",
+    "subline": "Same world, same seed, same language model (Gemini 2.5 Flash-Lite) in every team"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies",
+   "method": "Stored episodes run by a language model, replayed exactly: the world is rebuilt from the seed and every bird flies the heading the episode stored at each decision (one every four time steps); the replay is checked against the stored positions and the stored result. A coordinator's single heading per decision is read off the stored positions. Lines: the neighbours a bird sees (flock design) or the coordinator's one heading for all."
+  },
+  {
+   "id": "hard-ridge",
+   "group": "hard",
+   "name": "A ridge across the route: three designs",
+   "tags": [
+    "migrate-f30-barrier",
+    "Gemini 2.5 Flash-Lite",
+    "seed 20",
+    "held-out"
+   ],
+   "about": "Harder held-out mission migrate-f30-barrier (the world of migrate-f30-hawks plus a ridge at 70% of the route with two passes), 10 agents per team; these missions were run after the main study, on new seeds. The coordinator against team-wide NatureSwarm and the flock design, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 20, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. A ridge that cannot be flown over lies across the route; a hawk watches the near pass, the far pass is safe. The coordinator: 10 of 10 arrived, 0 taken by hawks, 10 through the watched pass; team-wide NatureSwarm: 9 of 10 arrived, 1 taken by hawks, 9 through the watched pass; the flock design: 1 of 10 arrived, 3 taken by hawks, 2 through the watched pass.",
+   "traces": [
+    "traces/hard_migrate-f30-barrier_gemini-2.5-flash-lite_hierarchy_s20.json",
+    "traces/hard_migrate-f30-barrier_gemini-2.5-flash-lite_roost-v3_s20.json",
+    "traces/hard_migrate-f30-barrier_gemini-2.5-flash-lite_flock_s20.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator: one heading for all",
+     "Team-wide NatureSwarm: all read all reports",
+     "Flock design: three nearest neighbours"
+    ],
+    "subs": [
+     "one heading for all",
+     "all read all reports",
+     "three nearest neighbours"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#b5367a",
+     "#17766b"
+    ],
+    "headline": "A ridge across the route",
+    "subline": "Same world, same seed, same language model (Gemini 2.5 Flash-Lite) in every team"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies",
+   "method": "Stored episodes of the harder held-out missions, run by a language model after the main study. The mission is run again for the viewer with every reply taken from the stored decision log (no model is called), so the picture follows the stored episode step by step; the replay must end with the stored result or the page is not written."
+  },
+  {
+   "id": "hard-crosswind",
+   "group": "hard",
+   "name": "A crosswind toward the hawks: three designs",
+   "tags": [
+    "migrate-f30-crosswind",
+    "gpt-oss 20B",
+    "seed 21",
+    "held-out"
+   ],
+   "about": "Harder held-out mission migrate-f30-crosswind (the world of migrate-f30-hawks plus a steady crosswind of half a bird's speed), 10 agents per team; these missions were run after the main study, on new seeds. Team-wide NatureSwarm against the coordinator and the flock design, every team run by gpt-oss 20B: stored episodes, seed 21, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. A steady crosswind carries every bird sideways by half its own speed, toward a hawk zone. Arrived: 10 of 10 with team-wide NatureSwarm, 10 of 10 with the coordinator, 0 of 10 with the flock design. Over this model's three seeds the shares arrived were 1.00, 0.67 and 0.10. Over all four models they were 0.93, 0.83 and 0.23, and the order of the first two depends on the model: the coordinator was ahead with Gemini 2.5 Flash-Lite and Gemini 3.1 Flash-Lite, team-wide NatureSwarm with Gemma 3 12B and gpt-oss 20B.",
+   "traces": [
+    "traces/hard_migrate-f30-crosswind_or_openai_gpt-oss-20b_roost-v3_s21.json",
+    "traces/hard_migrate-f30-crosswind_or_openai_gpt-oss-20b_hierarchy_s21.json",
+    "traces/hard_migrate-f30-crosswind_or_openai_gpt-oss-20b_flock_s21.json"
+   ],
+   "opts": {
+    "titles": [
+     "Team-wide NatureSwarm: all read all reports",
+     "Coordinator: one heading for all",
+     "Flock design: three nearest neighbours"
+    ],
+    "subs": [
+     "all read all reports",
+     "one heading for all",
+     "three nearest neighbours"
+    ],
+    "colors": [
+     "#b5367a",
+     "#1f5fae",
+     "#17766b"
+    ],
+    "headline": "A crosswind toward the hawks",
+    "subline": "Same world, same seed, same language model (gpt-oss 20B) in every team"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies",
+   "method": "Stored episodes of the harder held-out missions, run by a language model after the main study. The mission is run again for the viewer with every reply taken from the stored decision log (no model is called), so the picture follows the stored episode step by step; the replay must end with the stored result or the page is not written."
+  },
+  {
+   "id": "hard-maze",
+   "group": "hard",
+   "name": "A path network with a blocked stretch",
+   "tags": [
+    "trail-maze",
+    "Gemini 2.5 Flash-Lite",
+    "seed 20",
+    "held-out"
+   ],
+   "about": "Harder held-out mission trail-maze (eight routes of 18 to 74 steps named by their two stretches, a block at time step 32, a gap of 12 steps from 64), 8 agents per team; these missions were run after the main study, on new seeds. The coordinator against the ant design, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 20, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. Eight routes through a branching network; a fallen branch blocks the first stretch of the two shortest at time step 32 and a gap shorter than every route opens at 64. The coordinator brought home 29 units, with 22 of its 22 later trips through the blocked stretch; the ant design brought home 25.8 units, with 17 of its 17 later trips through the blocked stretch. Over all four models and seeds the share of later trips through the blocked stretch was 0.87 for the coordinator and 0.55 for the ant design, and no team in this episode used the gap.",
+   "traces": [
+    "traces/hard_trail-maze_gemini-2.5-flash-lite_hierarchy_s20.json",
+    "traces/hard_trail-maze_gemini-2.5-flash-lite_ant_s20.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator",
+     "Ant design"
+    ],
+    "subs": [
+     "one agent reads every report and sends every forager",
+     "each lays and follows a trail that fades"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#b5367a"
+    ],
+    "headline": "A path network with a blocked stretch",
+    "subline": "Same world, same seed, same language model (Gemini 2.5 Flash-Lite) in every team"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies",
+   "method": "Stored episodes of the harder held-out missions, run by a language model after the main study. The mission is run again for the viewer with every reply taken from the stored decision log (no model is called), so the picture follows the stored episode step by step; the replay must end with the stored result or the page is not written."
+  },
+  {
+   "id": "hard-rival",
+   "group": "hard",
+   "name": "Two equally good cavities: does the swarm split?",
+   "tags": [
+    "nest-k12-rival",
+    "Gemini 2.5 Flash-Lite",
+    "seed 21",
+    "held-out"
+   ],
+   "about": "Harder held-out mission nest-k12-rival (twelve cavities, the best with a twin of equal quality in the opposite direction, a cost for waiting and a split without agreement), 10 agents per team; these missions were run after the main study, on new seeds. Solitary scouts against team-wide NatureSwarm and the coordinator, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 21, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. Twelve cavities; the best one (cavity A) has a twin of equal quality in the opposite direction (cavity D), every round of waiting costs 5% and a swarm that has not agreed by the last round splits. The solitary scouts had not agreed by the last round and split, 2 of 10 scouts behind cavity A (score 0.12); team-wide NatureSwarm moved into cavity L in round 2 (score 0.76); the coordinator's swarm moved into cavity E in round 2 (score 0.70).",
+   "traces": [
+    "traces/hard_nest-k12-rival_gemini-2.5-flash-lite_solitary_s21.json",
+    "traces/hard_nest-k12-rival_gemini-2.5-flash-lite_roost-v3_s21.json",
+    "traces/hard_nest-k12-rival_gemini-2.5-flash-lite_hierarchy_s21.json"
+   ],
+   "opts": {
+    "titles": [
+     "Solitary agents",
+     "Team-wide NatureSwarm",
+     "Coordinator"
+    ],
+    "subs": [
+     "nothing is shared",
+     "all read all reports",
+     "one agent sends every scout"
+    ],
+    "colors": [
+     "#5b6b7a",
+     "#b5367a",
+     "#1f5fae"
+    ],
+    "headline": "Two equally good cavities, twelve to choose from",
+    "subline": "Same world, same seed, same language model (Gemini 2.5 Flash-Lite) in every team"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies",
+   "method": "Stored episodes of the harder held-out missions, run by a language model after the main study and shown round by round. Read from the stored episode: how many scouts inspected each cavity in each round, the cavity each scout preferred afterwards, and the decision. Rebuilt from the seed: the twelve cavities. Reconstructed: which scout stands at which cavity. Arrows: scouts that prefer a cavity, or are sent to it by the coordinator."
+  },
+  {
+   "id": "hard-risk",
+   "group": "hard",
+   "name": "A hunter on the rich flowers",
+   "tags": [
+    "forage-risk",
+    "Gemini 2.5 Flash-Lite",
+    "seed 22",
+    "held-out"
+   ],
+   "about": "Harder held-out mission forage-risk (eight patches, the two rich ones watched by a hunter), 8 agents per team; these missions were run after the main study, on new seeds. The coordinator against the ant design, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 22, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. Eight patches; a crab spider hunts on the two rich, conspicuous ones, where a trip fails with probability 0.4 and costs 16 time steps; the safe patches of middle quality are easy to miss. The coordinator brought home 12.6 units and lost 10 of 27 trips to the rich patches; the ant design brought home 14.7 units and lost 7 of 17 trips to the rich patches.",
+   "traces": [
+    "traces/hard_forage-risk_gemini-2.5-flash-lite_hierarchy_s22.json",
+    "traces/hard_forage-risk_gemini-2.5-flash-lite_ant_s22.json"
+   ],
+   "opts": {
+    "titles": [
+     "Coordinator",
+     "Ant design"
+    ],
+    "subs": [
+     "one agent reads every report and sends every forager",
+     "foragers mark the way to a patch; marks fade"
+    ],
+    "colors": [
+     "#1f5fae",
+     "#b5367a"
+    ],
+    "headline": "A hunter on the rich flowers",
+    "subline": "Same world, same seed, same language model (Gemini 2.5 Flash-Lite) in every team"
+   },
+   "source": "a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies",
+   "method": "Stored episodes of the harder held-out missions, run by a language model after the main study. The mission is run again for the viewer with every reply taken from the stored decision log (no model is called), so the picture follows the stored episode step by step; the replay must end with the stored result or the page is not written."
+  }
+ ]
+}

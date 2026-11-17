@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# outputs of the experiments and the call cache
+results/
+.cache/
+
+# keys and local endpoints: never commit them
+.env
+.env.*
+!.env.example
+*.key
+.vllm_endpoints.json
+.vllm_replicas.json
+
+# editors and operating systems
+.DS_Store
+.idea/
+.vscode/

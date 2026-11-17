@@ -1,0 +1,44 @@
+# D(N): the raw-report coordinator's fraction of victims rescued minus that of the best decentralized design, mean of
+# the two worlds' means over seeds (both worlds pooled). Comparator: for the three smaller models, per cell the best of
+# the bee design, team-wide NatureSwarm and response-threshold drones run by the same model; for the other models,
+# those designs each averaged over the three smaller models.
+# Source: results ledger of the research repository (experiments/RESULTS_NC.md), section "A quantitative theory of
+# span of control and multilevel selection", table "The law on every size run" (first five models), and section
+# "Second out-of-sample test of the span law", tables "candidate" and "Registered predictions and outcome" (last two).
+# role: stored = run before the law was written; test-1, test-2 = the models of the two registered out-of-sample
+# tests (calibrated with 8, 16 and 32 drones; the predictions for 64 and 128 drones were fixed before those ran).
+model,role,n_drones,D
+Gemini 2.5 Flash-Lite,stored,8,0.005
+Gemini 2.5 Flash-Lite,stored,16,-0.176
+Gemini 2.5 Flash-Lite,stored,32,-0.168
+Gemini 2.5 Flash-Lite,stored,64,-0.260
+Gemini 2.5 Flash-Lite,stored,128,-0.316
+Gemini 3.1 Flash-Lite,stored,8,0.005
+Gemini 3.1 Flash-Lite,stored,16,-0.025
+Gemini 3.1 Flash-Lite,stored,32,-0.113
+Gemini 3.1 Flash-Lite,stored,64,-0.161
+Gemini 3.1 Flash-Lite,stored,128,-0.204
+gpt-oss 20B,stored,8,-0.132
+gpt-oss 20B,stored,16,-0.186
+gpt-oss 20B,stored,32,-0.271
+gpt-oss 20B,stored,64,-0.486
+gpt-oss 20B,stored,128,-0.617
+Gemini 4 Argon,stored,8,0.083
+Gemini 4 Argon,stored,32,0.068
+Gemini 4 Argon,stored,64,0.068
+Gemini 4 Argon,stored,128,0.064
+Gemini 3.6 Flash,test-1,8,0.081
+Gemini 3.6 Flash,test-1,16,0.051
+Gemini 3.6 Flash,test-1,32,0.047
+Gemini 3.6 Flash,test-1,64,0.055
+Gemini 3.6 Flash,test-1,128,0.022
+Gemini 2.5 Flash,test-2,8,0.042
+Gemini 2.5 Flash,test-2,16,0.045
+Gemini 2.5 Flash,test-2,32,-0.026
+Gemini 2.5 Flash,test-2,64,-0.085
+Gemini 2.5 Flash,test-2,128,-0.120
+Llama 4 Maverick,test-2,8,0.012
+Llama 4 Maverick,test-2,16,-0.010
+Llama 4 Maverick,test-2,32,-0.098
+Llama 4 Maverick,test-2,64,-0.135
+Llama 4 Maverick,test-2,128,-0.246

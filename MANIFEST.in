@@ -1,0 +1,9 @@
+include README.md REPRODUCE.md CHANGELOG.md CITATION.cff LICENSE .env.example .flake8
+graft assets
+graft configs
+graft viewer
+graft docs
+graft examples
+graft scripts
+graft tests
+global-exclude __pycache__ *.py[cod]

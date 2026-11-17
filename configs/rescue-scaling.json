@@ -1,0 +1,95 @@
+{
+  "experiment": "rescue-scaling",
+  "letter": "b",
+  "title": "RescueEnv: teams of 8 to 128 and up to 1,024 drones (Fig. 2d, 2f, 2g)",
+  "reproduces": [
+    "Fig. 2d",
+    "Fig. 2f",
+    "Fig. 2g"
+  ],
+  "test_bed": "RescueEnv, district worlds of 8 to 1,024 drones",
+  "paper_run": "8 to 128 drones: 960 episodes, US$48.84; 128 to 1,024 drones with Gemini 4 Argon as the coordinator: 110 episodes, US$246.06",
+  "summary": {
+    "designs": "8 to 128 drones: coordinator, matched-coordinator, response-threshold, natureswarm, natureswarm-neighbour, bee, solitary, two-level-coordinator; 128 to 1,024 drones (--range large): coordinator, response-threshold, natureswarm-neighbour-fade10",
+    "models": "Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B; with --range large: Gemini 2.5 Flash-Lite for the drones and Gemini 4 Argon for the coordinator",
+    "sizes_and_worlds": "8, 16, 32, 64, 128 drones, and 128, 256, 512, 1,024 drones with --range large; simple and complex world",
+    "seeds": "0-2",
+    "episodes": "720; 72 with --range large"
+  },
+  "command": "natureswarm experiment rescue-scaling",
+  "script": "scripts/b_rescue_scaling.py",
+  "worlds": [
+    "simple",
+    "complex"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "ranges": {
+    "small": {
+      "sizes": [
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "designs": [
+        "coordinator",
+        "matched-coordinator",
+        "response-threshold",
+        "natureswarm",
+        "natureswarm-neighbour",
+        "bee",
+        "solitary",
+        "two-level-coordinator"
+      ],
+      "models": [
+        "gemini-2.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "or/openai/gpt-oss-20b"
+      ],
+      "assign": {}
+    },
+    "large": {
+      "sizes": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "designs": [
+        "coordinator",
+        "response-threshold",
+        "natureswarm-neighbour-fade10"
+      ],
+      "models": [
+        "gemini-2.5-flash-lite"
+      ],
+      "assign": {
+        "coordinator": "or/google/gemini-4-argon"
+      }
+    }
+  },
+  "smoke": {
+    "sizes": [
+      8,
+      16
+    ],
+    "worlds": [
+      "simple"
+    ],
+    "designs": [
+      "coordinator",
+      "response-threshold",
+      "natureswarm",
+      "natureswarm-neighbour",
+      "greedy-planner"
+    ],
+    "seeds": [
+      0
+    ]
+  }
+}

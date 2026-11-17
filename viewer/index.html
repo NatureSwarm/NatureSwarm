@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NatureSwarm episode viewer</title>
+<meta name="description" content="Recorded episodes of NatureSwarm and its baselines: wildfire rescue teams of 8 to 512 drones, and the bee, ant and bird missions of NatureEnv.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+<header class="vw-top">
+  <img src="img/logo.png" alt="">
+  <b>NatureSwarm</b>
+  <span>episode viewer</span>
+  <code>natureswarm view [trace.json [other.json]]</code>
+</header>
+
+<div class="vw">
+  <aside class="vw-list" aria-label="Recorded episodes">
+    <div class="vw-list-head">
+      <h1>Episode viewer</h1>
+      <p><span id="count">Recorded</span> episodes. Each one is a recording: positions, orders, fire and scores are read from the trace, and the text under the player says where the trace comes from.</p>
+      <select class="vw-pick" id="pick" aria-label="Choose an episode"></select>
+    </div>
+    <div class="vw-scroll" id="list"></div>
+  </aside>
+
+  <main class="vw-main">
+    <figure class="vw-player" id="stage">
+      <div class="vw-title">
+        <span class="vw-kicker" id="kicker"><i></i><span>Loading</span></span>
+        <div class="vw-tags" id="tags"></div>
+        <h2 id="title">&nbsp;</h2>
+      </div>
+      <div class="vw-stage">
+        <canvas id="canvas" aria-label="Episode animation"></canvas>
+        <div class="vw-wait" id="wait">Loading the recording…</div>
+      </div>
+      <div class="vw-controls">
+        <button class="pp" id="play" aria-label="Play or pause">▶</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position">
+        <span id="clock">0.0 s</span>
+        <div class="vw-speed" id="speed" role="group" aria-label="Speed"><button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button></div>
+        <div class="vw-nav" role="group" aria-label="Previous or next episode"><button id="prev" aria-label="Previous episode">‹</button><button id="next" aria-label="Next episode">›</button></div>
+      </div>
+      <p class="vw-what" id="about"></p>
+    </figure>
+
+    <div class="vw-cols">
+      <section class="vw-card">
+        <h3>Teams and outcome</h3>
+        <div class="vw-teams" id="teams"></div>
+        <dl class="vw-facts" id="meta"></dl>
+      </section>
+      <section class="vw-card">
+        <h3>How it was recorded</h3>
+        <p id="method"></p>
+        <div id="evbox"><h3 style="margin-top:14px">Events</h3><ul class="vw-events" id="events"></ul></div>
+      </section>
+      <section class="vw-card">
+        <h3>Open your own trace</h3>
+        <input id="file" type="file" accept=".json,application/json" multiple aria-label="Open trace files">
+        <p>Open one trace, or up to three traces of the same world to play them side by side. Nothing is uploaded. Traces are written by <code>natureswarm record</code> (format: <code>docs/trace_schema.md</code>).</p>
+      </section>
+      <section class="vw-card">
+        <h3>Keys</h3>
+        <p class="vw-keys"><kbd>Space</kbd> play or pause &nbsp; <kbd>←</kbd> <kbd>→</kbd> step back or forward &nbsp; <kbd>[</kbd> <kbd>]</kbd> previous or next episode</p>
+        <p class="vw-keys">An address ending in <code>#</code> and an episode's name opens that episode; <code>?trace=a.json&amp;compare=b.json</code> opens trace files served next to this page.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="js/natureswarm-player.js"></script>
+<script src="js/trace-pack.js"></script>
+<script src="js/viewer.js"></script>
+</body>
+</html>

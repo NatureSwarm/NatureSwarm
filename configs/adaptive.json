@@ -1,0 +1,80 @@
+{
+  "experiment": "adaptive",
+  "letter": "e",
+  "title": "Adaptive NatureSwarm (Fig. 2e, 3f)",
+  "reproduces": [
+    "Fig. 2e",
+    "Fig. 3f"
+  ],
+  "test_bed": "RescueEnv, district worlds and four single-base missions",
+  "paper_run": "498 episodes, US$14.82 (Gemini 2.5 Flash-Lite); replication 186 episodes, list price US$17.22",
+  "summary": {
+    "designs": "coordinator, natureswarm-adaptive, natureswarm, natureswarm-neighbour-fade10, response-threshold",
+    "models": "Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite",
+    "sizes_and_worlds": "districts: 8, 16, 32, 64, 128 drones, simple and complex world; missions with 8 drones: rescue-clustered, rescue-misinfo, rescue-basefail, rescue-blackout",
+    "seeds": "districts 600-602; missions 600-605",
+    "episodes": "540 (300 in districts, 240 in missions)"
+  },
+  "command": "natureswarm experiment adaptive",
+  "script": "scripts/e_adaptive.py",
+  "designs": [
+    "coordinator",
+    "natureswarm-adaptive",
+    "natureswarm",
+    "natureswarm-neighbour-fade10",
+    "response-threshold"
+  ],
+  "models": [
+    "gemini-2.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "districts": {
+    "worlds": [
+      "simple",
+      "complex"
+    ],
+    "sizes": [
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "seeds": [
+      600,
+      601,
+      602
+    ]
+  },
+  "missions": {
+    "missions": [
+      "rescue-clustered",
+      "rescue-misinfo",
+      "rescue-basefail",
+      "rescue-blackout"
+    ],
+    "seeds": [
+      600,
+      601,
+      602,
+      603,
+      604,
+      605
+    ]
+  },
+  "smoke": {
+    "worlds": [
+      "simple"
+    ],
+    "sizes": [
+      8,
+      16
+    ],
+    "missions": [
+      "rescue-basefail"
+    ],
+    "seeds": [
+      600
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+model                        D_8    beta          N*    predicted D(128)  observed
+Gemini 2.5 Flash-Lite     -0.026  +0.087  8 or fewer              -0.373    -0.316
+Gemini 3.1 Flash-Lite     +0.015  +0.059         9.5              -0.221    -0.204
+gpt-oss 20B               -0.127  +0.070  8 or fewer              -0.405    -0.617
+Gemini 4 Argon            +0.083  +0.008  beyond 128              +0.053    +0.064
+Gemini 3.6 Flash          +0.077  +0.017  beyond 128              +0.009    +0.022
+Gemini 2.5 Flash          +0.054  +0.034        24.2              -0.082    -0.120
+Llama 4 Maverick          +0.023  +0.055        10.7              -0.197    -0.246
+
+Teams of 64 and 128 drones, never used in a fit: 12 of 14 observed values lie inside the law's 95% prediction interval.
+Own numbers (0.06, 0.03, -0.01 at 8, 16, 32 agents): N* = 27 agents; predicted D(128) = -0.078 [-0.338, +0.182]
+What to expect: seven fitted lines, 12 of 14 larger teams inside the interval (the paper's count, 15 of 17, adds teams of up to 1,024 drones and two more models) and a prediction for your own three numbers.

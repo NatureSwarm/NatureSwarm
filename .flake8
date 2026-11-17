@@ -1,0 +1,8 @@
+[flake8]
+max-line-length = 200
+select = F
+exclude = .git,__pycache__,build,dist,.venv,results
+per-file-ignores =
+    # GEO and the map names of rescueenv/world.py are bound when the mission classes are cloned for a map with D
+    # districts (Geometry.patch); the module-level imports of the same names serve the one-district case.
+    natureswarm/rescueenv/span.py: F821, F811

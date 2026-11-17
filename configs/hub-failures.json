@@ -1,0 +1,69 @@
+{
+  "experiment": "hub-failures",
+  "letter": "c",
+  "title": "Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 3a-c)",
+  "reproduces": [
+    "Fig. 3a",
+    "Fig. 3b",
+    "Fig. 3c"
+  ],
+  "test_bed": "RescueEnv single-base missions and NatureEnv missions in which a hub can fail",
+  "paper_run": "within the US$16.79 of NatureSwarm's development and confirmation; first robustness grids US$20.99 (RescueEnv) and US$13.08 (NatureEnv)",
+  "summary": {
+    "designs": "coordinator, natureswarm",
+    "models": "Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B",
+    "sizes_and_worlds": "RescueEnv, 8 drones: rescue-basefail (silent base), rescue-blackout (radio loss), rescue-misinfo (false reports), rescue-clustered (reference (drones)); NatureEnv: nest-k7-liars (lying scouts), nest-k7-static (reference (scouts)), trail-block-early (blocked trail), trail-block (reference (trail))",
+    "seeds": "RescueEnv 3-5; NatureEnv 3-5, and 0-2 for gpt-oss 20B and Gemma 3 12B",
+    "episodes": "192"
+  },
+  "command": "natureswarm experiment hub-failures",
+  "script": "scripts/c_hub_failures.py",
+  "designs": [
+    "coordinator",
+    "natureswarm"
+  ],
+  "rescue_missions": {
+    "rescue-basefail": "silent base",
+    "rescue-blackout": "radio loss",
+    "rescue-misinfo": "false reports",
+    "rescue-clustered": "reference (drones)"
+  },
+  "natureenv_missions": {
+    "nest-k7-liars": "lying scouts",
+    "nest-k7-static": "reference (scouts)",
+    "trail-block-early": "blocked trail",
+    "trail-block": "reference (trail)"
+  },
+  "rescue_seeds": [
+    3,
+    4,
+    5
+  ],
+  "natureenv_seeds_by_model": {
+    "gemini-2.5-flash-lite": [
+      3,
+      4,
+      5
+    ],
+    "gemini-3.1-flash-lite": [
+      3,
+      4,
+      5
+    ],
+    "or/openai/gpt-oss-20b": [
+      0,
+      1,
+      2
+    ],
+    "or/google/gemma-3-12b-it": [
+      0,
+      1,
+      2
+    ]
+  },
+  "smoke": {
+    "seeds": [
+      0
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "experiment": "text-task",
+  "letter": "i",
+  "title": "Text task on a ring of agents (Fig. 5e)",
+  "reproduces": [
+    "Fig. 5e"
+  ],
+  "test_bed": "text task: theft cases on a ring of 4 to 64 agents",
+  "paper_run": "3,082 episodes, US$14.90; replication without generator cues (--clean): 3,456 episodes, US$13.25",
+  "summary": {
+    "designs": "coordinator, shared-board, neighbour-exchange, evidence-threshold, solitary; --clean adds per-case-coordinator",
+    "models": "Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B",
+    "sizes_and_worlds": "4, 8, 16, 32, 64 agents on a ring",
+    "seeds": "task instances 0-5, every team of an instance",
+    "episodes": "2,790; 3,348 with --clean"
+  },
+  "command": "natureswarm experiment text-task",
+  "script": "scripts/i_text_task.py",
+  "designs": [
+    "coordinator",
+    "shared-board",
+    "neighbour-exchange",
+    "evidence-threshold",
+    "solitary"
+  ],
+  "clean_extra_designs": [
+    "per-case-coordinator"
+  ],
+  "models": [
+    "gemini-2.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "or/openai/gpt-oss-20b"
+  ],
+  "sizes": [
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "instances": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "smoke": {
+    "sizes": [
+      4,
+      8
+    ],
+    "instances": [
+      0
+    ],
+    "teams_per_instance": 2
+  }
+}

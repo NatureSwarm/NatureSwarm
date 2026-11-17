@@ -1,0 +1,104 @@
+{
+  "experiment": "realtime",
+  "letter": "d",
+  "title": "Simulated real time and slow, lossy links (Fig. 3d, 3e)",
+  "reproduces": [
+    "Fig. 3d",
+    "Fig. 3e"
+  ],
+  "test_bed": "RescueEnv in simulated time (model calls take time; mesh radio)",
+  "paper_run": "crossing study: 342 episodes, US$174.86; slow, lossy links: US$37.94",
+  "summary": {
+    "designs": "simulated time: coordinator, two-level-coordinator, response-threshold, natureswarm-neighbour-fade10; slow, lossy links (--study links): coordinator, two-level-coordinator, solitary, bee, ant, flock, broadcast, shared-board, natureswarm",
+    "models": "simulated time: Gemini 2.5 Flash-Lite for the drones, Gemini 4 Argon for the coordinator and the two-level coordinator; links: Gemini 2.5 and 3.1 Flash-Lite",
+    "sizes_and_worlds": "simulated time: 16, 32, 64, 128, 256 drones, clustered and wildfire world, conditions realistic and ideal; links: rt-clustered-32, rt-clustered-64, rt-wildfire-32, rt-wildfire-64",
+    "seeds": "simulated time 0-3; links 0-2",
+    "episodes": "320; 432 with --study links"
+  },
+  "command": "natureswarm experiment realtime",
+  "script": "scripts/d_realtime.py",
+  "conditions": [
+    "realistic",
+    "ideal"
+  ],
+  "studies": {
+    "crossing": {
+      "designs": [
+        "coordinator",
+        "two-level-coordinator",
+        "response-threshold",
+        "natureswarm-neighbour-fade10"
+      ],
+      "sizes": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "worlds": [
+        "clustered",
+        "wildfire"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "models": [
+        "gemini-2.5-flash-lite"
+      ],
+      "assign": {
+        "coordinator": "gemini-4-argon",
+        "two-level-coordinator": "gemini-4-argon"
+      }
+    },
+    "links": {
+      "designs": [
+        "coordinator",
+        "two-level-coordinator",
+        "solitary",
+        "bee",
+        "ant",
+        "flock",
+        "broadcast",
+        "shared-board",
+        "natureswarm"
+      ],
+      "missions": [
+        "rt-clustered-32",
+        "rt-clustered-64",
+        "rt-wildfire-32",
+        "rt-wildfire-64"
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "models": [
+        "gemini-2.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ]
+    }
+  },
+  "smoke": {
+    "crossing": {
+      "sizes": [
+        16
+      ],
+      "worlds": [
+        "clustered"
+      ]
+    },
+    "links": {
+      "missions": [
+        "rt-clustered-32"
+      ]
+    },
+    "seeds": [
+      0
+    ]
+  }
+}

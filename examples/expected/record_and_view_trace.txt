@@ -1,0 +1,6 @@
+bees.json                    natureenv  nest-k7-static   design bee                     24 agents,  23 frames
+rescue_natureswarm_32.json   rescueenv  simple-32        design neighbour-only NatureSwarm, reports fade after 10 time steps  32 agents,  31 frames
+
+Play them:   natureswarm view <output folder>/bees.json
+             natureswarm view <output folder>/rescue_natureswarm_32.json
+What to expect: two files that pass the schema check; the viewer opens in the browser and plays the episode with play, pause, a slider and three speeds.

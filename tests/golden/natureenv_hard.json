@@ -1,0 +1,1301 @@
+{
+"what": "Rule-based episodes of the harder held-out missions as the research code ran them (its dry runs); tests/test_natureenv_hard.py replays them with this package.",
+"episodes": [
+{
+"mission": "nest-k12-rival",
+"design": "solitary",
+"seed": 0,
+"score": 0.10141304347826086,
+"food": null,
+"share": null,
+"calls": 157
+},
+{
+"mission": "nest-k12-rival",
+"design": "solitary",
+"seed": 1,
+"score": 0.10512676056338029,
+"food": null,
+"share": null,
+"calls": 158
+},
+{
+"mission": "nest-k12-rival",
+"design": "solitary",
+"seed": 2,
+"score": 0.18,
+"food": null,
+"share": null,
+"calls": 156
+},
+{
+"mission": "nest-k12-rival",
+"design": "bee",
+"seed": 0,
+"score": 0.7605978260869565,
+"food": null,
+"share": null,
+"calls": 38
+},
+{
+"mission": "nest-k12-rival",
+"design": "bee",
+"seed": 1,
+"score": 0.7446478873239437,
+"food": null,
+"share": null,
+"calls": 59
+},
+{
+"mission": "nest-k12-rival",
+"design": "bee",
+"seed": 2,
+"score": 0.9,
+"food": null,
+"share": null,
+"calls": 36
+},
+{
+"mission": "nest-k12-rival",
+"design": "ant",
+"seed": 0,
+"score": 0.2028260869565217,
+"food": null,
+"share": null,
+"calls": 158
+},
+{
+"mission": "nest-k12-rival",
+"design": "ant",
+"seed": 1,
+"score": 0.7278873239436621,
+"food": null,
+"share": null,
+"calls": 59
+},
+{
+"mission": "nest-k12-rival",
+"design": "ant",
+"seed": 2,
+"score": 0.75,
+"food": null,
+"share": null,
+"calls": 96
+},
+{
+"mission": "nest-k12-rival",
+"design": "flock",
+"seed": 0,
+"score": 0.2028260869565217,
+"food": null,
+"share": null,
+"calls": 158
+},
+{
+"mission": "nest-k12-rival",
+"design": "flock",
+"seed": 1,
+"score": 0.5138028169014085,
+"food": null,
+"share": null,
+"calls": 159
+},
+{
+"mission": "nest-k12-rival",
+"design": "flock",
+"seed": 2,
+"score": 0.7,
+"food": null,
+"share": null,
+"calls": 116
+},
+{
+"mission": "nest-k12-rival",
+"design": "coordinator",
+"seed": 0,
+"score": 0.85,
+"food": null,
+"share": null,
+"calls": 20
+},
+{
+"mission": "nest-k12-rival",
+"design": "coordinator",
+"seed": 1,
+"score": 0.7884507042253521,
+"food": null,
+"share": null,
+"calls": 11
+},
+{
+"mission": "nest-k12-rival",
+"design": "coordinator",
+"seed": 2,
+"score": 0.85,
+"food": null,
+"share": null,
+"calls": 19
+},
+{
+"mission": "nest-k12-rival",
+"design": "broadcast",
+"seed": 0,
+"score": 0.7605978260869565,
+"food": null,
+"share": null,
+"calls": 38
+},
+{
+"mission": "nest-k12-rival",
+"design": "broadcast",
+"seed": 1,
+"score": 0.7707042253521128,
+"food": null,
+"share": null,
+"calls": 39
+},
+{
+"mission": "nest-k12-rival",
+"design": "broadcast",
+"seed": 2,
+"score": 0.9,
+"food": null,
+"share": null,
+"calls": 36
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "solitary",
+"seed": 0,
+"score": 0.6075,
+"food": null,
+"share": null,
+"calls": 116
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "solitary",
+"seed": 1,
+"score": 0.7961956521739131,
+"food": null,
+"share": null,
+"calls": 119
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "solitary",
+"seed": 2,
+"score": 0.8342391304347826,
+"food": null,
+"share": null,
+"calls": 116
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "bee",
+"seed": 0,
+"score": 0.705,
+"food": null,
+"share": null,
+"calls": 38
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "bee",
+"seed": 1,
+"score": 0.7961956521739131,
+"food": null,
+"share": null,
+"calls": 59
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "bee",
+"seed": 2,
+"score": 0.8342391304347826,
+"food": null,
+"share": null,
+"calls": 56
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "ant",
+"seed": 0,
+"score": 0.7775,
+"food": null,
+"share": null,
+"calls": 118
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "ant",
+"seed": 1,
+"score": 0.5516304347826086,
+"food": null,
+"share": null,
+"calls": 119
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "ant",
+"seed": 2,
+"score": 0.8451086956521738,
+"food": null,
+"share": null,
+"calls": 116
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "flock",
+"seed": 0,
+"score": 1.0,
+"food": null,
+"share": null,
+"calls": 118
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "flock",
+"seed": 1,
+"score": 0.8451086956521738,
+"food": null,
+"share": null,
+"calls": 119
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "flock",
+"seed": 2,
+"score": 0.8342391304347826,
+"food": null,
+"share": null,
+"calls": 116
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "coordinator",
+"seed": 0,
+"score": 0.7775,
+"food": null,
+"share": null,
+"calls": 20
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "coordinator",
+"seed": 1,
+"score": 0.8451086956521738,
+"food": null,
+"share": null,
+"calls": 11
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "coordinator",
+"seed": 2,
+"score": 1.0,
+"food": null,
+"share": null,
+"calls": 30
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "broadcast",
+"seed": 0,
+"score": 0.8475,
+"food": null,
+"share": null,
+"calls": 118
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "broadcast",
+"seed": 1,
+"score": 0.7961956521739131,
+"food": null,
+"share": null,
+"calls": 119
+},
+{
+"mission": "nest-k12-glimpse",
+"design": "broadcast",
+"seed": 2,
+"score": 0.7554347826086957,
+"food": null,
+"share": null,
+"calls": 116
+},
+{
+"mission": "trail-maze",
+"design": "solitary",
+"seed": 0,
+"score": 24.638351044267697,
+"food": 24.638351044267697,
+"share": null,
+"calls": 33
+},
+{
+"mission": "trail-maze",
+"design": "solitary",
+"seed": 1,
+"score": 23.50106215038248,
+"food": 23.50106215038248,
+"share": null,
+"calls": 32
+},
+{
+"mission": "trail-maze",
+"design": "solitary",
+"seed": 2,
+"score": 28.773549031856437,
+"food": 28.773549031856437,
+"share": null,
+"calls": 37
+},
+{
+"mission": "trail-maze",
+"design": "bee",
+"seed": 0,
+"score": 21.382649001911453,
+"food": 21.382649001911453,
+"share": null,
+"calls": 29
+},
+{
+"mission": "trail-maze",
+"design": "bee",
+"seed": 1,
+"score": 25.36640459302262,
+"food": 25.36640459302262,
+"share": null,
+"calls": 34
+},
+{
+"mission": "trail-maze",
+"design": "bee",
+"seed": 2,
+"score": 23.132229049204646,
+"food": 23.132229049204646,
+"share": null,
+"calls": 31
+},
+{
+"mission": "trail-maze",
+"design": "ant",
+"seed": 0,
+"score": 20.282560105349948,
+"food": 20.282560105349948,
+"share": null,
+"calls": 28
+},
+{
+"mission": "trail-maze",
+"design": "ant",
+"seed": 1,
+"score": 24.678722600227534,
+"food": 24.678722600227534,
+"share": null,
+"calls": 34
+},
+{
+"mission": "trail-maze",
+"design": "ant",
+"seed": 2,
+"score": 22.177362476726177,
+"food": 22.177362476726177,
+"share": null,
+"calls": 30
+},
+{
+"mission": "trail-maze",
+"design": "flock",
+"seed": 0,
+"score": 24.638351044267697,
+"food": 24.638351044267697,
+"share": null,
+"calls": 33
+},
+{
+"mission": "trail-maze",
+"design": "flock",
+"seed": 1,
+"score": 23.50106215038248,
+"food": 23.50106215038248,
+"share": null,
+"calls": 32
+},
+{
+"mission": "trail-maze",
+"design": "flock",
+"seed": 2,
+"score": 28.773549031856437,
+"food": 28.773549031856437,
+"share": null,
+"calls": 37
+},
+{
+"mission": "trail-maze",
+"design": "coordinator",
+"seed": 0,
+"score": 23.44433929567746,
+"food": 23.44433929567746,
+"share": null,
+"calls": 22
+},
+{
+"mission": "trail-maze",
+"design": "coordinator",
+"seed": 1,
+"score": 22.68825212188842,
+"food": 22.68825212188842,
+"share": null,
+"calls": 20
+},
+{
+"mission": "trail-maze",
+"design": "coordinator",
+"seed": 2,
+"score": 29.224657285757285,
+"food": 29.224657285757285,
+"share": null,
+"calls": 18
+},
+{
+"mission": "trail-maze",
+"design": "broadcast",
+"seed": 0,
+"score": 29.417879049372885,
+"food": 29.417879049372885,
+"share": null,
+"calls": 38
+},
+{
+"mission": "trail-maze",
+"design": "broadcast",
+"seed": 1,
+"score": 30.952903235219956,
+"food": 30.952903235219956,
+"share": null,
+"calls": 40
+},
+{
+"mission": "trail-maze",
+"design": "broadcast",
+"seed": 2,
+"score": 32.47728548253131,
+"food": 32.47728548253131,
+"share": null,
+"calls": 41
+},
+{
+"mission": "forage-risk",
+"design": "solitary",
+"seed": 0,
+"score": 13.001031049640593,
+"food": 13.001031049640593,
+"share": null,
+"calls": 52
+},
+{
+"mission": "forage-risk",
+"design": "solitary",
+"seed": 1,
+"score": 11.284798488609052,
+"food": 11.284798488609052,
+"share": null,
+"calls": 48
+},
+{
+"mission": "forage-risk",
+"design": "solitary",
+"seed": 2,
+"score": 6.739616335643962,
+"food": 6.739616335643962,
+"share": null,
+"calls": 41
+},
+{
+"mission": "forage-risk",
+"design": "bee",
+"seed": 0,
+"score": 14.189953161860727,
+"food": 14.189953161860727,
+"share": null,
+"calls": 55
+},
+{
+"mission": "forage-risk",
+"design": "bee",
+"seed": 1,
+"score": 13.664393390103163,
+"food": 13.664393390103163,
+"share": null,
+"calls": 43
+},
+{
+"mission": "forage-risk",
+"design": "bee",
+"seed": 2,
+"score": 8.355305736366144,
+"food": 8.355305736366144,
+"share": null,
+"calls": 43
+},
+{
+"mission": "forage-risk",
+"design": "ant",
+"seed": 0,
+"score": 12.848418410153721,
+"food": 12.848418410153721,
+"share": null,
+"calls": 54
+},
+{
+"mission": "forage-risk",
+"design": "ant",
+"seed": 1,
+"score": 13.811157229312695,
+"food": 13.811157229312695,
+"share": null,
+"calls": 44
+},
+{
+"mission": "forage-risk",
+"design": "ant",
+"seed": 2,
+"score": 7.89198712990309,
+"food": 7.89198712990309,
+"share": null,
+"calls": 41
+},
+{
+"mission": "forage-risk",
+"design": "flock",
+"seed": 0,
+"score": 15.820251020098778,
+"food": 15.820251020098778,
+"share": null,
+"calls": 58
+},
+{
+"mission": "forage-risk",
+"design": "flock",
+"seed": 1,
+"score": 11.894250798606292,
+"food": 11.894250798606292,
+"share": null,
+"calls": 45
+},
+{
+"mission": "forage-risk",
+"design": "flock",
+"seed": 2,
+"score": 8.439543021530664,
+"food": 8.439543021530664,
+"share": null,
+"calls": 40
+},
+{
+"mission": "forage-risk",
+"design": "coordinator",
+"seed": 0,
+"score": 14.081655358255905,
+"food": 14.081655358255905,
+"share": null,
+"calls": 19
+},
+{
+"mission": "forage-risk",
+"design": "coordinator",
+"seed": 1,
+"score": 14.636445694631963,
+"food": 14.636445694631963,
+"share": null,
+"calls": 17
+},
+{
+"mission": "forage-risk",
+"design": "coordinator",
+"seed": 2,
+"score": 13.8225420305711,
+"food": 13.8225420305711,
+"share": null,
+"calls": 15
+},
+{
+"mission": "forage-risk",
+"design": "broadcast",
+"seed": 0,
+"score": 16.532563735081077,
+"food": 16.532563735081077,
+"share": null,
+"calls": 50
+},
+{
+"mission": "forage-risk",
+"design": "broadcast",
+"seed": 1,
+"score": 17.417084386551185,
+"food": 17.417084386551185,
+"share": null,
+"calls": 42
+},
+{
+"mission": "forage-risk",
+"design": "broadcast",
+"seed": 2,
+"score": 15.191055133471927,
+"food": 15.191055133471927,
+"share": null,
+"calls": 48
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "solitary",
+"seed": 0,
+"score": 8.051249880839098,
+"food": 8.051249880839098,
+"share": 0.6315801376798378,
+"calls": 44
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "solitary",
+"seed": 1,
+"score": 5.575729073166906,
+"food": 5.575729073166906,
+"share": 0.7161923934119812,
+"calls": 36
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "solitary",
+"seed": 2,
+"score": 7.501874614825627,
+"food": 7.501874614825627,
+"share": 0.590068114906834,
+"calls": 33
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "bee",
+"seed": 0,
+"score": 7.7553699453872085,
+"food": 7.7553699453872085,
+"share": 0.5665419461076487,
+"calls": 52
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "bee",
+"seed": 1,
+"score": 5.256123421004378,
+"food": 5.256123421004378,
+"share": 0.7040425182544017,
+"calls": 38
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "bee",
+"seed": 2,
+"score": 7.501874614825627,
+"food": 7.501874614825627,
+"share": 0.590068114906834,
+"calls": 33
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "ant",
+"seed": 0,
+"score": 6.09940373752356,
+"food": 6.09940373752356,
+"share": 0.5068899665600003,
+"calls": 56
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "ant",
+"seed": 1,
+"score": 5.6950579264252035,
+"food": 5.6950579264252035,
+"share": 0.7204768066965705,
+"calls": 39
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "ant",
+"seed": 2,
+"score": 5.548681385264194,
+"food": 5.548681385264194,
+"share": 0.5156584631208637,
+"calls": 35
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "flock",
+"seed": 0,
+"score": 6.190199373422861,
+"food": 6.190199373422861,
+"share": 0.5105828911136473,
+"calls": 49
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "flock",
+"seed": 1,
+"score": 5.242265997389787,
+"food": 5.242265997389787,
+"share": 0.7034921517182118,
+"calls": 38
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "flock",
+"seed": 2,
+"score": 6.282544756783492,
+"food": 6.282544756783492,
+"share": 0.5089964745441499,
+"calls": 37
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "coordinator",
+"seed": 0,
+"score": 6.0217886885816885,
+"food": 6.0217886885816885,
+"share": 0.5036886660635513,
+"calls": 16
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "coordinator",
+"seed": 1,
+"score": 5.010305630288801,
+"food": 5.010305630288801,
+"share": 0.6707644539720637,
+"calls": 21
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "coordinator",
+"seed": 2,
+"score": 8.692646162220298,
+"food": 8.692646162220298,
+"share": 0.5892079537365408,
+"calls": 10
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "broadcast",
+"seed": 0,
+"score": 6.102317714464371,
+"food": 6.102317714464371,
+"share": 0.5070093519286767,
+"calls": 55
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "broadcast",
+"seed": 1,
+"score": 5.473921238041561,
+"food": 5.473921238041561,
+"share": 0.712431855083955,
+"calls": 40
+},
+{
+"mission": "compete-flux-vs-hierarchy",
+"design": "broadcast",
+"seed": 2,
+"score": 7.21136691619568,
+"food": 7.21136691619568,
+"share": 0.580482046047748,
+"calls": 36
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "solitary",
+"seed": 0,
+"score": 7.999417151055229,
+"food": 7.999417151055229,
+"share": 0.751397264409966,
+"calls": 44
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "solitary",
+"seed": 1,
+"score": 5.852113794765309,
+"food": 5.852113794765309,
+"share": 0.735043735697578,
+"calls": 36
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "solitary",
+"seed": 2,
+"score": 7.501874614825627,
+"food": 7.501874614825627,
+"share": 0.505569398368217,
+"calls": 33
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "bee",
+"seed": 0,
+"score": 7.954526020177298,
+"food": 7.954526020177298,
+"share": 0.7006593182307493,
+"calls": 54
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "bee",
+"seed": 1,
+"score": 5.532508142602779,
+"food": 5.532508142602779,
+"share": 0.7239626392261277,
+"calls": 37
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "bee",
+"seed": 2,
+"score": 7.501874614825627,
+"food": 7.501874614825627,
+"share": 0.505569398368217,
+"calls": 33
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "ant",
+"seed": 0,
+"score": 7.257400714980484,
+"food": 7.257400714980484,
+"share": 0.6810757903353861,
+"calls": 53
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "ant",
+"seed": 1,
+"score": 5.971442648023604,
+"food": 5.971442648023604,
+"share": 0.7389562788192037,
+"calls": 38
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "ant",
+"seed": 2,
+"score": 5.548681385264194,
+"food": 5.548681385264194,
+"share": 0.43062193871185894,
+"calls": 35
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "flock",
+"seed": 0,
+"score": 5.828003772147538,
+"food": 5.828003772147538,
+"share": 0.6316665272759785,
+"calls": 48
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "flock",
+"seed": 1,
+"score": 5.51865071898819,
+"food": 5.51865071898819,
+"share": 0.7234611833945851,
+"calls": 37
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "flock",
+"seed": 2,
+"score": 6.282544756783492,
+"food": 6.282544756783492,
+"share": 0.4323250360205982,
+"calls": 37
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "coordinator",
+"seed": 0,
+"score": 4.125665843364583,
+"food": 4.125665843364583,
+"share": 0.4803609396599924,
+"calls": 19
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "coordinator",
+"seed": 1,
+"score": 6.035221741186796,
+"food": 6.035221741186796,
+"share": 0.743719213683423,
+"calls": 19
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "coordinator",
+"seed": 2,
+"score": 8.692646162220298,
+"food": 8.692646162220298,
+"share": 0.513079760236237,
+"calls": 10
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "broadcast",
+"seed": 0,
+"score": 6.990361602442098,
+"food": 6.990361602442098,
+"share": 0.6557530104658664,
+"calls": 55
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "broadcast",
+"seed": 1,
+"score": 5.750305959639963,
+"food": 5.750305959639963,
+"share": 0.7316117528006711,
+"calls": 40
+},
+{
+"mission": "compete-flux-vs-broadcast",
+"design": "broadcast",
+"seed": 2,
+"score": 7.21136691619568,
+"food": 7.21136691619568,
+"share": 0.49569613040568017,
+"calls": 36
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "solitary",
+"seed": 0,
+"score": 0.2,
+"food": null,
+"share": null,
+"calls": 95
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "solitary",
+"seed": 1,
+"score": 0.5,
+"food": null,
+"share": null,
+"calls": 70
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "solitary",
+"seed": 2,
+"score": 0.4,
+"food": null,
+"share": null,
+"calls": 79
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "bee",
+"seed": 0,
+"score": 0.2,
+"food": null,
+"share": null,
+"calls": 71
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "bee",
+"seed": 1,
+"score": 0.6,
+"food": null,
+"share": null,
+"calls": 57
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "bee",
+"seed": 2,
+"score": 0.3,
+"food": null,
+"share": null,
+"calls": 68
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "ant",
+"seed": 0,
+"score": 0.4,
+"food": null,
+"share": null,
+"calls": 79
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "ant",
+"seed": 1,
+"score": 0.6,
+"food": null,
+"share": null,
+"calls": 59
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "ant",
+"seed": 2,
+"score": 0.4,
+"food": null,
+"share": null,
+"calls": 58
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "flock",
+"seed": 0,
+"score": 0.0,
+"food": null,
+"share": null,
+"calls": 96
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "flock",
+"seed": 1,
+"score": 0.5,
+"food": null,
+"share": null,
+"calls": 59
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "flock",
+"seed": 2,
+"score": 0.8,
+"food": null,
+"share": null,
+"calls": 84
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "coordinator",
+"seed": 0,
+"score": 1.0,
+"food": null,
+"share": null,
+"calls": 7
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "coordinator",
+"seed": 1,
+"score": 1.0,
+"food": null,
+"share": null,
+"calls": 7
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "coordinator",
+"seed": 2,
+"score": 0.0,
+"food": null,
+"share": null,
+"calls": 12
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "broadcast",
+"seed": 0,
+"score": 0.7,
+"food": null,
+"share": null,
+"calls": 68
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "broadcast",
+"seed": 1,
+"score": 0.9,
+"food": null,
+"share": null,
+"calls": 70
+},
+{
+"mission": "migrate-f30-barrier",
+"design": "broadcast",
+"seed": 2,
+"score": 0.3,
+"food": null,
+"share": null,
+"calls": 93
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "solitary",
+"seed": 0,
+"score": 0.1,
+"food": null,
+"share": null,
+"calls": 109
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "solitary",
+"seed": 1,
+"score": 0.5,
+"food": null,
+"share": null,
+"calls": 94
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "solitary",
+"seed": 2,
+"score": 0.5,
+"food": null,
+"share": null,
+"calls": 82
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "bee",
+"seed": 0,
+"score": 0.1,
+"food": null,
+"share": null,
+"calls": 86
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "bee",
+"seed": 1,
+"score": 0.5,
+"food": null,
+"share": null,
+"calls": 94
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "bee",
+"seed": 2,
+"score": 0.6,
+"food": null,
+"share": null,
+"calls": 75
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "ant",
+"seed": 0,
+"score": 0.4,
+"food": null,
+"share": null,
+"calls": 99
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "ant",
+"seed": 1,
+"score": 0.1,
+"food": null,
+"share": null,
+"calls": 104
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "ant",
+"seed": 2,
+"score": 0.6,
+"food": null,
+"share": null,
+"calls": 77
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "flock",
+"seed": 0,
+"score": 0.0,
+"food": null,
+"share": null,
+"calls": 111
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "flock",
+"seed": 1,
+"score": 0.1,
+"food": null,
+"share": null,
+"calls": 105
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "flock",
+"seed": 2,
+"score": 0.6,
+"food": null,
+"share": null,
+"calls": 69
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "coordinator",
+"seed": 0,
+"score": 1.0,
+"food": null,
+"share": null,
+"calls": 11
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "coordinator",
+"seed": 1,
+"score": 1.0,
+"food": null,
+"share": null,
+"calls": 10
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "coordinator",
+"seed": 2,
+"score": 1.0,
+"food": null,
+"share": null,
+"calls": 8
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "broadcast",
+"seed": 0,
+"score": 0.0,
+"food": null,
+"share": null,
+"calls": 120
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "broadcast",
+"seed": 1,
+"score": 0.0,
+"food": null,
+"share": null,
+"calls": 112
+},
+{
+"mission": "migrate-f30-crosswind",
+"design": "broadcast",
+"seed": 2,
+"score": 0.7,
+"food": null,
+"share": null,
+"calls": 74
+}
+]
+}

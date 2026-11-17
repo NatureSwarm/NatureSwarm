@@ -1,0 +1,10 @@
+design             seed   score  decided by   in round  scouts behind the choice
+solitary agents       0    10.1  plurality           8                       20%
+solitary agents       1    10.5  plurality           8                       20%
+solitary agents       2    18.0  plurality           8                       30%
+bee                   0    76.1  quorum              2                       40%
+bee                   1    74.5  quorum              3                       50%
+bee                   2    90.0  quorum              2                       50%
+
+In the paper's run with language models (four models, three seeds): solitary agents 23.6, bee design 74.1 (score, 0 to 100).
+What to expect: solitary scouts reach no agreement (decided by plurality in the last round) and score low; the bee design reaches a quorum within a few rounds.

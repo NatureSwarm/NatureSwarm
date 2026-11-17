@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the paper it accompanies. The paper is in preparation; this entry is a
+  placeholder for a preprint and will be replaced, with a DOI, on publication.
+title: "NatureSwarm: nature-inspired coordination for multi-agent systems of language models"
+type: software
+authors:
+  - family-names: Zhu
+    given-names: Kunlun
+version: 1.0.0
+date-released: "2026-11-17"
+repository-code: "https://github.com/NatureSwarm/NatureSwarm"
+url: "https://natureswarm.github.io"
+license: MIT
+abstract: >-
+  Test beds (NatureEnv, RescueEnv and a text task), team designs built on mechanisms of natural collectives, the
+  decentralized design NatureSwarm, a span-of-control law and the experiment scripts of the paper "Nature-inspired
+  coordination helps multi-agent language-model systems where central control reaches its limits".
+keywords:
+  - multi-agent systems
+  - large language models
+  - swarm intelligence
+  - collective behaviour
+  - coordination
+preferred-citation:
+  type: unpublished
+  title: "Nature-inspired coordination helps multi-agent language-model systems where central control reaches its limits"
+  authors:
+    - family-names: Zhu
+      given-names: Kunlun
+    - family-names: Du
+      given-names: Hongyi
+    - family-names: Lu
+      given-names: Junyu
+    - family-names: Zhou
+      given-names: Zhongzhu
+    - family-names: Venu
+      given-names: Malavika
+    - family-names: Tang
+      given-names: Xiangru
+    - family-names: Li
+      given-names: Xiaomin
+    - family-names: Lu
+      given-names: Pan
+    - family-names: Zhu
+      given-names: Shang
+    - family-names: You
+      given-names: Jiaxuan
+    - family-names: Zou
+      given-names: James
+    - family-names: Ji
+      given-names: Heng
+    - family-names: Robinson
+      given-names: Gene
+  year: 2026
+  notes: "Manuscript in preparation (placeholder; no DOI assigned yet)."

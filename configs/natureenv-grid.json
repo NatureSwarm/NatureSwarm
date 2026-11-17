@@ -1,0 +1,105 @@
+{
+  "experiment": "natureenv-grid",
+  "letter": "a",
+  "title": "NatureEnv: designs by mission family and model (Fig. 2a-c)",
+  "reproduces": [
+    "Fig. 2a",
+    "Fig. 2b",
+    "Fig. 2c"
+  ],
+  "test_bed": "NatureEnv, the 24 missions",
+  "paper_run": "main set: 3,456 episodes (six designs, eight models, seeds 0 to 2); confirmation set: team-wide NatureSwarm, shared board, bee and solitary agents with four models",
+  "summary": {
+    "designs": "main set: coordinator, solitary, bee, ant, flock, broadcast; confirmation set: coordinator, natureswarm, shared-board, bee, solitary",
+    "models": "main set: Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, Gemma 3 12B, gpt-oss 20B, Qwen3 8B, Llama 3.1 8B Instruct, OLMo 2 7B Instruct, Mistral 7B Instruct v0.3; confirmation set: Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B",
+    "sizes_and_worlds": "the 24 missions of NatureEnv; the confirmation set adds nest-k7-liars, trail-block-early",
+    "seeds": "0-2; confirmation set: 3-5, and 0-2 for gpt-oss 20B and Gemma 3 12B",
+    "episodes": "3,456 (--set main); 1,560 (--set confirmation)"
+  },
+  "command": "natureswarm experiment natureenv-grid",
+  "script": "scripts/a_natureenv_grid.py",
+  "missions": "the 24 missions of NatureEnv (natureswarm missions)",
+  "sets": {
+    "main": {
+      "designs": [
+        "coordinator",
+        "solitary",
+        "bee",
+        "ant",
+        "flock",
+        "broadcast"
+      ],
+      "models": [
+        "gemini-2.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "or/google/gemma-3-12b-it",
+        "or/openai/gpt-oss-20b",
+        "vllm/qwen3-8b",
+        "vllm/llama3.1-8b",
+        "vllm/olmo2-7b",
+        "vllm/mistral-7b"
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "confirmation": {
+      "designs": [
+        "coordinator",
+        "natureswarm",
+        "shared-board",
+        "bee",
+        "solitary"
+      ],
+      "extra_missions": [
+        "nest-k7-liars",
+        "trail-block-early"
+      ],
+      "seeds_by_model": {
+        "gemini-2.5-flash-lite": [
+          3,
+          4,
+          5
+        ],
+        "gemini-3.1-flash-lite": [
+          3,
+          4,
+          5
+        ],
+        "or/openai/gpt-oss-20b": [
+          0,
+          1,
+          2
+        ],
+        "or/google/gemma-3-12b-it": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "smoke": {
+    "missions": [
+      "nest-k4-static",
+      "forage-patchy",
+      "compete-patchy-vs-solitary",
+      "migrate-f30"
+    ],
+    "designs": [
+      "coordinator",
+      "solitary",
+      "bee",
+      "ant",
+      "flock",
+      "broadcast",
+      "shared-board",
+      "natureswarm"
+    ],
+    "seeds": [
+      0
+    ]
+  }
+}

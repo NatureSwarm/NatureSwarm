@@ -1,0 +1,79 @@
+{
+  "experiment": "padding-planner",
+  "letter": "g",
+  "title": "Prompt padding and stronger central designs (Fig. 4d, 4e)",
+  "reproduces": [
+    "Fig. 4d",
+    "Fig. 4e"
+  ],
+  "test_bed": "RescueEnv, district worlds",
+  "paper_run": "padded prompts: 120 episodes, US$9.35; stronger central designs: 188 episodes, US$29.79, and the planner tool: 90 episodes, US$1.11",
+  "summary": {
+    "designs": "padding: the coordinator with prompts padded to their length at 32, 64 and 128 drones (neutral and foreign text); stronger central designs: coordinator, state-table-coordinator, per-district-coordinator, planner-tool-coordinator, two-level-coordinator, greedy-planner, response-threshold",
+    "models": "Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B",
+    "sizes_and_worlds": "padding: 8 drones; stronger central designs: 8, 16, 32, 64, 128 drones; simple and complex world",
+    "seeds": "0-2",
+    "episodes": "696 (126 padding, 570 stronger central designs)"
+  },
+  "command": "natureswarm experiment padding-planner",
+  "script": "scripts/g_padding_planner.py",
+  "models": [
+    "gemini-2.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "or/openai/gpt-oss-20b"
+  ],
+  "worlds": [
+    "simple",
+    "complex"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "padding": {
+    "kinds": [
+      "neutral",
+      "foreign"
+    ],
+    "levels": [
+      32,
+      64,
+      128
+    ],
+    "target_model": "gemini-2.5-flash-lite"
+  },
+  "planner": {
+    "designs": [
+      "coordinator",
+      "state-table-coordinator",
+      "per-district-coordinator",
+      "planner-tool-coordinator",
+      "two-level-coordinator",
+      "greedy-planner",
+      "response-threshold"
+    ],
+    "sizes": [
+      8,
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "smoke": {
+    "worlds": [
+      "simple"
+    ],
+    "levels": [
+      32
+    ],
+    "sizes": [
+      8,
+      16
+    ],
+    "seeds": [
+      0
+    ]
+  }
+}

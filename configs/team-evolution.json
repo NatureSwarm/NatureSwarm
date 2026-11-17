@@ -1,0 +1,88 @@
+{
+  "experiment": "team-evolution",
+  "letter": "j",
+  "title": "Whole-team evolution (Extended Data Fig. 1)",
+  "reproduces": [
+    "Extended Data Fig. 1a",
+    "Extended Data Fig. 1b",
+    "Extended Data Fig. 1e"
+  ],
+  "test_bed": "RescueEnv: 8 drones, 64 drones, and 8 drones with a silent base",
+  "paper_run": "1,398 episodes, US$28.07",
+  "summary": {
+    "designs": "whole-team genomes: central or self-organized control, levels, channel and the switches of each mechanism",
+    "models": "Gemini 2.5 Flash-Lite",
+    "sizes_and_worlds": "three regimes: 8 drones, 64 drones, 8 drones with a silent base; 2 lines of 10 genomes for 5 generations",
+    "seeds": "training seeds drawn per generation (5; 1 with 64 drones); held-out seeds 200-209 (200-204 with 64 drones)",
+    "episodes": "at most 500, 100 and 500 per regime (identical designs share episodes)"
+  },
+  "command": "natureswarm experiment team-evolution",
+  "script": "scripts/j_team_evolution.py",
+  "models": [
+    "gemini-2.5-flash-lite"
+  ],
+  "regimes": [
+    "R0",
+    "R1",
+    "R2"
+  ],
+  "lines": [
+    0,
+    1
+  ],
+  "population": 10,
+  "generations": 5,
+  "train_seeds_per_generation": {
+    "R0": 5,
+    "R1": 1,
+    "R2": 5
+  },
+  "heldout_seeds": {
+    "R0": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209
+    ],
+    "R1": [
+      200,
+      201,
+      202,
+      203,
+      204
+    ],
+    "R2": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209
+    ]
+  },
+  "smoke": {
+    "regimes": [
+      "R0"
+    ],
+    "lines": [
+      0
+    ],
+    "population": 6,
+    "generations": 2,
+    "train_seeds": 1,
+    "heldout_seeds": [
+      200,
+      201
+    ]
+  }
+}
