@@ -1,11 +1,11 @@
 {
   "experiment": "rescue-scaling",
   "letter": "b",
-  "title": "RescueEnv: teams of 8 to 128 and up to 1,024 drones (Fig. 2d, 2f, 2g)",
+  "title": "RescueEnv: teams of 8 to 128 and up to 1,024 drones (Fig. 2f; Fig. 3d, 3e)",
   "reproduces": [
-    "Fig. 2d",
-    "Fig. 2f",
-    "Fig. 2g"
+    "Fig. 3e",
+    "Fig. 3d",
+    "Fig. 2f"
   ],
   "test_bed": "RescueEnv, district worlds of 8 to 1,024 drones",
   "paper_run": "8 to 128 drones: 960 episodes, US$48.84; 128 to 1,024 drones with Gemini 4 Argon as the coordinator: 110 episodes, US$246.06",

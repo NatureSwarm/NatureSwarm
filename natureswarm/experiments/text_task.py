@@ -1,4 +1,4 @@
-"""(i) Text task: does the limit need a map? (paper Fig. 5e)
+"""(i) Text task: does the limit need a map? (paper Supplementary Note 6)
 
 Agents on a ring (4 to 64) each work on one theft case with four suspects. Six short documents settle a case; they
 are split in pairs among the case's agent and its two neighbours, and from 8 agents on a quarter of the cases have one

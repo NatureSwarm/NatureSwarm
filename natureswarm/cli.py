@@ -110,6 +110,8 @@ def cmd_run(a) -> int:
             if a.bed != "rescue" or a.realtime:
                 raise ValueError("--without removes modules of NatureSwarm in RescueEnv (missions and district worlds)")
             design = designs.without(a.design, [m for m in a.without.split(",") if m])
+        if a.bed == "pandemic":
+            return run_pandemic(a)
         if a.bed == "rescue":
             if a.realtime:
                 rec = api.run_rescue_realtime(design, a.model, a.seed, world=a.world or "clustered", n_drones=a.drones or 16,
@@ -144,6 +146,31 @@ def cmd_run(a) -> int:
         print(f"record written to {a.json}")
     if a.trace:
         return write_trace(a, design, rec)
+    return 0
+
+
+def run_pandemic(a) -> int:
+    """natureswarm run pandemic --design detect --counties 64 --seed 400 [--model gemini-2.5-flash-lite]"""
+    from .engine import is_offline
+    from .pandemicenv import run as P
+    design = {"natureswarm": "swarm4", "coordinator": "coordinator", "board": "board-all"}.get(a.design, a.design)
+    model = None if is_offline(a.model) else a.model
+    if design not in P.RULES and model is None:
+        print(f"natureswarm run pandemic: {design} is run by a language model (give --model); programs without a "
+              f"model: {', '.join(P.RULES)}")
+        return 2
+    rec = P.episode(a.counties, design, model=model, seed=a.seed or 400)
+    r = rec["result"]
+    print(f"PandemicEnv | {rec['world']}, {a.counties} counties | design {design} | model {rec['model']} | seed {rec['seed']}")
+    for k in ("variant_infections", "all_infections", "variant_averted", "all_averted", "tests"):
+        if k in r:
+            v = r[k]
+            print(f"  {k.replace('_', ' ')}: {v:,.3f}" if isinstance(v, float) and abs(v) < 10 else f"  {k.replace('_', ' ')}: {v:,.0f}")
+    if rec.get("llm"):
+        print(f"  model calls: {rec['llm'].get('calls', 0)}")
+    if a.json:
+        Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.json).write_text(json.dumps(rec, default=str))
     return 0
 
 
@@ -273,7 +300,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("experiment", help="run one experiment (--smoke for the offline run)", add_help=False)
     p.add_argument("name")
     p = sub.add_parser("run", help="run one episode")
-    p.add_argument("bed", choices=["rescue", "natureenv", "text"])
+    p.add_argument("bed", choices=["rescue", "natureenv", "text", "pandemic"])
     p.add_argument("--design", default="natureswarm")
     p.add_argument("--model", default="classic", help="'classic' (model-free, default) or a model name")
     p.add_argument("--seed", type=int, default=0)
@@ -283,6 +310,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--coupling", type=float, default=0.0, help="rescue, districts: share of victims moved into hotspots")
     p.add_argument("--realtime", default="", choices=["", "realistic", "ideal", "latency"], help="rescue: simulated time")
     p.add_argument("--agents", type=int, default=0, help="natureenv, text: number of agents")
+    p.add_argument("--counties", type=int, default=64, help="pandemic: number of counties (16 to 1,024)")
     p.add_argument("--instance", type=int, default=0, help="text: task instance")
     p.add_argument("--team", type=int, default=0, help="text: team of the instance")
     p.add_argument("--clean", action="store_true", help="text: the generator without cues")
@@ -307,6 +335,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("render", help="export a trace as a GIF, an MP4 or a PNG (needs Node.js, playwright, ffmpeg)")
     from .viz import render
     render.add_arguments(p)
+    from .core import cli as core_cli
+    core_cli.add_arguments(sub)
     return ap
 
 
@@ -333,8 +363,10 @@ def _main(argv=None) -> int:
     if a.cmd == "view" and len(a.traces) > 2:
         print("natureswarm view: give one trace, or two to compare")
         return 2
+    from .core.cli import COMMANDS as core_commands
     return {"designs": cmd_designs, "missions": cmd_missions, "experiments": cmd_experiments, "run": cmd_run,
-            "record": cmd_record, "view": cmd_view, "render": cmd_render, "report": cmd_report}[a.cmd](a)
+            "record": cmd_record, "view": cmd_view, "render": cmd_render, "report": cmd_report,
+            **core_commands}[a.cmd](a)
 
 
 if __name__ == "__main__":

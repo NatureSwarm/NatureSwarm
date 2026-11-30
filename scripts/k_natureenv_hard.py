@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(k) natureenv-hard: NatureEnv: eight harder held-out missions.
 
-  Reproduces     Supplementary Note 18
+  Reproduces     Supplementary Note 17
   Test bed       NatureEnv, eight harder held-out missions
   Designs        coordinator, natureswarm, solitary, bee, ant, flock, broadcast
   Models         Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B

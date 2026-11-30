@@ -1,0 +1,758 @@
+fips,name,state,n_sites,first_date,last_date,jurisdictions
+01003,Baldwin County,AL,1,2025-04-08,2025-09-07,Alabama
+01005,Barbour County,AL,1,2024-11-26,2025-09-07,Alabama
+01015,Calhoun County,AL,1,2024-10-01,2025-09-07,Alabama
+01033,Colbert County,AL,1,2023-11-20,2025-09-07,Alabama
+01047,Dallas County,AL,1,2024-11-19,2025-09-07,Alabama
+01073,Jefferson County,AL,5,2022-07-29,2025-09-07,Alabama
+01081,Lee County,AL,1,2023-12-12,2025-09-07,Alabama
+01087,Macon County,AL,1,2024-11-19,2025-09-07,Alabama
+01089,Madison County,AL,1,2024-09-02,2025-09-07,Alabama
+01095,Marshall County,AL,1,2024-09-02,2025-09-07,Alabama
+01103,Morgan County,AL,1,2024-09-02,2025-09-07,Alabama
+01109,Pike County,AL,1,2024-11-26,2025-09-07,Alabama
+01111,Randolph County,AL,1,2024-12-24,2025-09-07,Alabama
+01119,Sumter County,AL,1,2024-10-27,2025-09-07,Alabama
+01121,Talladega County,AL,1,2025-03-16,2025-09-07,Alabama
+01125,Tuscaloosa County,AL,1,2024-10-27,2025-09-07,Alabama
+02020,,,4,2023-05-10,2025-09-07,Alaska
+02090,,,1,2024-08-06,2025-09-07,Alaska
+02110,,,2,2023-11-22,2025-09-07,Alaska
+04005,Coconino County,AZ,2,2024-10-23,2025-09-07,Arizona
+04012,La Paz County,AZ,2,2024-10-21,2025-09-07,Arizona
+04015,Mohave County,AZ,1,2024-10-21,2025-09-07,Arizona
+04019,Pima County,AZ,3,2024-10-21,2025-09-07,Arizona
+04023,Santa Cruz County,AZ,1,2025-01-29,2025-09-07,Arizona
+04025,Yavapai County,AZ,1,2025-06-24,2025-09-07,Arizona
+04027,Yuma County,AZ,8,2021-01-21,2025-09-07,Arizona
+05007,Benton County,AR,1,2023-11-14,2025-09-07,Arkansas
+05009,Boone County,AR,2,2023-04-09,2025-09-07,Arkansas
+05051,Garland County,AR,1,2024-02-26,2025-09-07,Arkansas
+05055,Greene County,AR,1,2023-12-26,2025-09-07,Arkansas
+05119,Pulaski County,AR,4,2023-11-13,2025-09-07,Arkansas
+06037,Los Angeles County,CA,1,2023-12-05,2025-09-07,California
+08001,Adams County,CO,2,2024-06-13,2025-09-07,Colorado
+08003,Alamosa County,CO,1,2024-06-13,2025-09-07,Colorado
+08005,Arapahoe County,CO,2,2024-06-12,2025-09-07,Colorado
+08013,Boulder County,CO,1,2024-06-13,2025-09-07,Colorado
+08031,Denver County,CO,1,2024-06-13,2025-09-07,Colorado
+08035,Douglas County,CO,3,2022-05-02,2025-09-07,Colorado
+08041,El Paso County,CO,2,2024-06-13,2025-09-07,Colorado
+08045,Garfield County,CO,1,2024-06-13,2025-09-07,Colorado
+08059,Jefferson County,CO,1,2024-06-13,2025-09-07,Colorado
+08067,La Plata County,CO,1,2024-06-13,2025-09-07,Colorado
+08077,Mesa County,CO,1,2024-06-12,2025-09-07,Colorado
+08089,Otero County,CO,1,2024-06-13,2025-09-07,Colorado
+08097,Pitkin County,CO,1,2024-06-13,2025-09-07,Colorado
+08101,Pueblo County,CO,1,2024-06-12,2025-09-07,Colorado
+08107,Routt County,CO,1,2024-06-13,2025-09-07,Colorado
+08113,San Miguel County,CO,1,2024-06-12,2025-09-07,Colorado
+08117,Summit County,CO,1,2024-06-13,2025-09-07,Colorado
+08123,Weld County,CO,1,2024-06-12,2025-09-07,Colorado
+09001,Fairfield County,CT,7,2023-10-13,2025-09-07,Connecticut
+09005,Litchfield County,CT,2,2025-04-24,2025-09-07,Connecticut
+09009,New Haven County,CT,2,2025-05-07,2025-09-07,Connecticut
+09011,New London County,CT,2,2024-01-30,2025-09-07,Connecticut
+09013,Tolland County,CT,1,2025-05-06,2025-09-07,Connecticut
+10001,Kent County,DE,1,2023-05-21,2025-09-07,Delaware
+10003,New Castle County,DE,2,2023-05-21,2025-09-07,Delaware
+10005,Sussex County,DE,6,2023-01-25,2025-09-07,Delaware
+11001,District of Columbia,DC,1,2024-05-14,2025-09-07,District of Columbia
+12033,Escambia County,FL,1,2023-11-13,2025-09-07,Florida
+12073,Leon County,FL,1,2023-06-27,2025-09-07,Florida
+12085,Martin County,FL,1,2024-01-15,2025-09-07,Florida
+12086,Miami-Dade County,FL,4,2023-01-02,2025-09-07,Florida
+12095,Orange County,FL,9,2022-03-20,2025-09-07,Florida
+12099,Palm Beach County,FL,2,2022-08-31,2025-09-07,Florida
+12103,Pinellas County,FL,3,2022-03-20,2025-09-07,Florida
+12115,Sarasota County,FL,1,2024-02-27,2025-09-07,Florida
+12117,Seminole County,FL,1,2023-12-25,2025-09-07,Florida
+13047,Catoosa County,GA,1,2023-05-29,2025-09-07,Tennessee
+13053,Chattahoochee County,GA,1,2022-08-01,2025-09-07,Georgia
+13059,Clarke County,GA,1,2022-12-26,2025-09-07,Georgia
+13063,Clayton County,GA,1,2023-03-23,2025-09-07,Georgia
+13067,Cobb County,GA,2,2022-03-28,2025-09-07,Georgia
+13083,Dade County,GA,1,2023-05-29,2025-09-07,Tennessee
+13095,Dougherty County,GA,1,2023-03-22,2025-09-07,Georgia
+13097,Douglas County,GA,1,2023-05-22,2025-09-07,Georgia
+13115,Floyd County,GA,1,2022-12-26,2025-09-07,Georgia
+13117,Forsyth County,GA,1,2022-10-30,2025-09-07,Georgia
+13121,Fulton County,GA,7,2022-06-12,2025-09-07,Georgia
+13135,Gwinnett County,GA,1,2022-03-28,2025-09-07,Georgia
+13215,Muscogee County,GA,1,2022-08-01,2025-09-07,Georgia
+13217,Newton County,GA,1,2022-06-01,2025-09-07,Georgia
+13223,Paulding County,GA,2,2022-03-27,2025-09-07,Georgia
+13225,Peach County,GA,1,2024-08-15,2025-09-07,Georgia
+13245,Richmond County,GA,1,2024-11-07,2025-09-07,Georgia
+13295,Walker County,GA,1,2023-05-29,2025-09-07,Tennessee
+15001,,,1,2023-11-06,2025-09-07,Hawaii
+15003,,,7,2023-06-12,2025-09-07,Hawaii
+15009,,,3,2024-02-13,2025-09-07,Hawaii
+16001,Ada County,ID,4,2023-01-02,2025-09-07,Idaho
+16055,Kootenai County,ID,1,2022-01-05,2025-09-07,Idaho
+16057,Latah County,ID,1,2024-07-08,2025-09-07,Idaho
+17001,Adams County,IL,1,2022-02-01,2025-09-07,Illinois
+17007,Boone County,IL,1,2022-01-31,2025-09-07,Illinois
+17011,Bureau County,IL,2,2022-02-01,2025-09-07,Illinois
+17015,Carroll County,IL,1,2022-01-27,2025-09-07,Illinois
+17017,Cass County,IL,1,2022-01-30,2025-09-07,Illinois
+17019,Champaign County,IL,2,2022-01-31,2025-09-07,Illinois
+17021,Christian County,IL,1,2022-01-31,2025-09-07,Illinois
+17029,Coles County,IL,1,2025-01-08,2025-09-07,Illinois
+17031,Cook County,IL,15,2022-01-30,2025-09-07,Illinois
+17037,DeKalb County,IL,1,2022-01-31,2025-09-07,Illinois
+17043,DuPage County,IL,10,2022-01-31,2025-09-07,Illinois
+17049,Effingham County,IL,1,2022-01-30,2025-09-07,Illinois
+17057,Fulton County,IL,1,2022-01-31,2025-09-07,Illinois
+17061,Greene County,IL,1,2022-02-01,2025-09-07,Illinois
+17075,Iroquois County,IL,1,2022-12-20,2025-09-07,Illinois
+17085,Jo Daviess County,IL,1,2022-01-31,2025-09-07,Illinois
+17089,Kane County,IL,4,2022-01-31,2025-09-07,Illinois
+17091,Kankakee County,IL,1,2022-01-31,2025-09-07,Illinois
+17093,Kendall County,IL,2,2022-08-24,2025-09-07,Illinois
+17095,Knox County,IL,1,2022-02-01,2025-09-07,Illinois
+17097,Lake County,IL,4,2022-01-31,2025-09-07,Illinois
+17099,LaSalle County,IL,1,2022-02-15,2025-09-07,Illinois
+17103,Lee County,IL,1,2022-01-31,2025-09-07,Illinois
+17109,McDonough County,IL,1,2022-02-02,2025-09-07,Illinois
+17111,McHenry County,IL,5,2022-01-31,2025-09-07,Illinois
+17115,Macon County,IL,1,2022-01-31,2025-09-07,Illinois
+17117,Macoupin County,IL,1,2022-02-02,2025-09-07,Illinois
+17119,Madison County,IL,1,2022-11-28,2025-09-07,Illinois
+17137,Morgan County,IL,1,2022-01-31,2025-09-07,Illinois
+17143,Peoria County,IL,1,2022-01-31,2025-09-07,Illinois
+17145,Perry County,IL,1,2022-01-31,2025-09-07,Illinois
+17157,Randolph County,IL,1,2022-01-31,2025-09-07,Illinois
+17161,Rock Island County,IL,2,2022-01-31,2025-09-07,Illinois
+17163,St. Clair County,IL,4,2022-01-30,2025-09-07,Illinois
+17167,Sangamon County,IL,2,2023-01-31,2025-09-07,Illinois
+17173,Shelby County,IL,1,2022-02-01,2025-09-07,Illinois
+17177,Stephenson County,IL,1,2022-01-31,2025-09-07,Illinois
+17179,Tazewell County,IL,1,2022-01-26,2025-09-07,Illinois
+17183,Vermilion County,IL,1,2022-01-31,2025-09-07,Illinois
+17187,Warren County,IL,1,2022-01-30,2025-09-07,Illinois
+17189,Washington County,IL,1,2022-10-05,2025-09-07,Illinois
+17195,Whiteside County,IL,1,2022-01-31,2025-09-07,Illinois
+17197,Will County,IL,1,2022-06-08,2025-09-07,Illinois
+17201,Winnebago County,IL,1,2022-01-31,2025-09-07,Illinois
+18003,Allen County,IN,1,2025-06-01,2025-09-07,Indiana
+18005,Bartholomew County,IN,1,2025-06-02,2025-09-07,Indiana
+18019,Clark County,IN,2,2022-10-12,2025-09-07,Indiana
+18035,Delaware County,IN,1,2025-06-01,2025-09-07,Indiana
+18037,Dubois County,IN,1,2025-05-28,2025-09-07,Indiana
+18039,Elkhart County,IN,2,2025-06-01,2025-09-07,Indiana
+18057,Hamilton County,IN,3,2023-04-17,2025-09-07,Indiana
+18067,Howard County,IN,1,2025-06-05,2025-09-07,Indiana
+18073,Jasper County,IN,1,2025-06-02,2025-09-07,Indiana
+18085,Kosciusko County,IN,1,2025-05-25,2025-09-07,Indiana
+18089,Lake County,IN,2,2025-05-28,2025-09-07,Indiana
+18093,Lawrence County,IN,1,2025-06-02,2025-09-07,Indiana
+18097,Marion County,IN,1,2025-05-28,2025-09-07,Indiana
+18105,Monroe County,IN,3,2022-08-01,2025-09-07,Indiana
+18113,Noble County,IN,1,2025-06-02,2025-09-07,Indiana
+18141,St. Joseph County,IN,2,2022-08-28,2025-09-07,Indiana
+18157,Tippecanoe County,IN,2,2025-05-18,2025-09-07,Indiana
+18163,Vanderburgh County,IN,2,2025-06-02,2025-09-07,Indiana
+18167,Vigo County,IN,1,2025-06-02,2025-09-07,Indiana
+18173,Warrick County,IN,1,2025-06-02,2025-09-07,Indiana
+18177,Wayne County,IN,1,2025-05-29,2025-09-07,Indiana
+19045,Clinton County,IA,1,2023-01-02,2025-09-07,Iowa
+19063,Emmet County,IA,1,2023-11-20,2025-09-07,Iowa
+19103,Johnson County,IA,3,2023-01-09,2025-09-07,Iowa
+19113,Linn County,IA,1,2023-11-22,2025-09-07,Iowa
+19127,Marshall County,IA,1,2023-01-08,2025-09-07,Iowa
+19139,Muscatine County,IA,1,2022-11-28,2025-09-07,Iowa
+19163,Scott County,IA,1,2023-11-19,2025-09-07,Iowa
+19179,Wapello County,IA,1,2022-12-02,2025-09-07,Iowa
+19193,Woodbury County,IA,1,2023-11-07,2025-09-07,Iowa
+20045,Douglas County,KS,1,2022-07-18,2025-09-07,Kansas
+20091,Johnson County,KS,5,2023-09-03,2025-09-07,Kansas
+20155,Reno County,KS,1,2023-01-22,2025-09-07,Kansas
+20169,Saline County,KS,1,2022-07-25,2025-09-07,Kansas
+20177,Shawnee County,KS,4,2023-10-30,2025-09-07,Kansas
+20209,Wyandotte County,KS,4,2021-03-22,2025-09-07,Kansas;Missouri
+21019,Boyd County,KY,1,2024-06-04,2025-09-07,Kentucky
+21035,Calloway County,KY,1,2024-01-29,2025-09-07,Kentucky
+21043,Carter County,KY,1,2024-06-04,2025-09-07,Kentucky
+21067,Fayette County,KY,1,2024-06-03,2025-09-07,Kentucky
+21071,Floyd County,KY,1,2024-06-05,2025-09-07,Kentucky
+21111,Jefferson County,KY,6,2022-02-10,2025-09-07,Kentucky
+21113,Jessamine County,KY,1,2024-06-03,2025-09-07,Kentucky
+21117,Kenton County,KY,1,2024-04-15,2025-09-07,Kentucky
+21151,Madison County,KY,1,2024-01-29,2025-09-07,Kentucky
+21193,Perry County,KY,1,2024-06-05,2025-09-07,Kentucky
+21195,Pike County,KY,1,2024-06-06,2025-09-07,Kentucky
+21199,Pulaski County,KY,1,2024-01-29,2025-09-07,Kentucky
+21211,Shelby County,KY,1,2024-01-29,2025-09-07,Kentucky
+21227,Warren County,KY,1,2024-01-29,2025-09-07,Kentucky
+22071,Orleans Parish,LA,3,2023-11-13,2025-09-07,Louisiana
+23001,Androscoggin County,ME,1,2023-08-31,2025-09-07,Maine
+23003,Aroostook County,ME,1,2023-11-14,2025-09-07,Maine
+23005,Cumberland County,ME,4,2022-08-19,2025-09-07,Maine;New Hampshire
+23013,Knox County,ME,1,2023-11-14,2025-09-07,Maine
+23015,Lincoln County,ME,1,2023-12-05,2025-09-07,Maine
+23017,Oxford County,ME,2,2023-11-13,2025-09-07,Maine;New Hampshire
+23019,Penobscot County,ME,2,2023-05-01,2025-09-07,Maine
+23021,Piscataquis County,ME,1,2023-11-07,2025-09-07,Maine
+23023,Sagadahoc County,ME,1,2023-11-13,2025-09-07,Maine
+23031,York County,ME,1,2023-10-31,2025-09-07,Maine
+24003,Anne Arundel County,MD,7,2024-02-06,2025-09-07,Maryland
+24023,Garrett County,MD,1,2023-11-13,2025-09-07,Maryland
+24031,Montgomery County,MD,3,2024-05-14,2025-09-07,District of Columbia;Maryland
+24033,Prince George's County,MD,2,2024-05-14,2025-09-07,District of Columbia;Maryland
+24037,St. Mary's County,MD,1,2022-12-21,2025-09-07,Maryland
+24043,Washington County,MD,2,2022-11-30,2025-09-07,Maryland
+25013,Hampden County,MA,1,2023-11-27,2025-09-07,Massachusetts
+25017,Middlesex County,MA,4,2022-11-28,2025-09-07,Massachusetts
+25021,Norfolk County,MA,2,2022-11-28,2025-09-07,Massachusetts
+25023,Plymouth County,MA,1,2022-11-28,2025-09-07,Massachusetts
+25025,Suffolk County,MA,3,2022-11-28,2025-09-07,Massachusetts
+25027,Worcester County,MA,3,2022-11-28,2025-09-07,Massachusetts
+26013,Baraga County,MI,1,2024-03-04,2025-09-07,Michigan
+26041,Delta County,MI,1,2024-03-05,2025-09-07,Michigan
+26043,Dickinson County,MI,2,2024-03-11,2025-09-07,Michigan
+26049,Genesee County,MI,1,2024-03-04,2025-09-07,Michigan
+26053,Gogebic County,MI,1,2024-03-05,2025-09-07,Michigan
+26055,Grand Traverse County,MI,1,2024-03-04,2025-09-07,Michigan
+26061,Houghton County,MI,1,2024-03-05,2025-09-07,Michigan
+26073,Isabella County,MI,1,2024-03-04,2025-09-07,Michigan
+26075,Jackson County,MI,2,2024-03-04,2025-09-07,Michigan
+26081,Kent County,MI,1,2024-03-04,2025-09-07,Michigan
+26091,Lenawee County,MI,1,2024-03-04,2025-09-07,Michigan
+26099,Macomb County,MI,3,2024-03-04,2025-09-07,Michigan
+26101,Manistee County,MI,1,2024-03-04,2025-09-07,Michigan
+26109,Menominee County,MI,1,2024-03-11,2025-09-07,Michigan
+26125,Oakland County,MI,2,2024-03-04,2025-09-07,Michigan
+26161,Washtenaw County,MI,3,2024-03-04,2025-09-07,Michigan
+26163,Wayne County,MI,2,2024-03-04,2025-09-07,Michigan
+27003,Anoka County,MN,2,2022-03-29,2025-09-07,Minnesota
+27009,Benton County,MN,2,2022-03-28,2025-09-07,Minnesota
+27013,Blue Earth County,MN,2,2022-03-28,2025-09-07,Minnesota
+27017,Carlton County,MN,1,2022-03-29,2025-09-07,Minnesota
+27019,Carver County,MN,1,2022-03-29,2025-09-07,Minnesota
+27037,Dakota County,MN,5,2022-03-28,2025-09-07,Minnesota
+27039,Dodge County,MN,1,2022-03-28,2025-09-07,Minnesota
+27047,Freeborn County,MN,1,2022-03-28,2025-09-07,Minnesota
+27049,Goodhue County,MN,1,2023-04-24,2025-09-07,Minnesota
+27053,Hennepin County,MN,4,2022-03-29,2025-09-07,Minnesota
+27065,Kanabec County,MN,1,2022-03-29,2025-09-07,Minnesota
+27079,Le Sueur County,MN,1,2022-03-29,2025-09-07,Minnesota
+27083,Lyon County,MN,1,2022-03-28,2025-09-07,Minnesota
+27095,Mille Lacs County,MN,1,2022-03-29,2025-09-07,Minnesota
+27097,Morrison County,MN,1,2022-03-28,2025-09-07,Minnesota
+27103,Nicollet County,MN,1,2022-08-15,2025-09-07,Minnesota
+27105,Nobles County,MN,1,2022-03-28,2025-09-07,Minnesota
+27109,Olmsted County,MN,2,2022-03-27,2025-09-07,Minnesota
+27111,Otter Tail County,MN,1,2022-03-29,2025-09-07,Minnesota
+27123,Ramsey County,MN,1,2022-03-29,2025-09-07,Minnesota
+27131,Rice County,MN,1,2022-03-28,2025-09-07,Minnesota
+27137,St. Louis County,MN,2,2022-03-28,2025-09-07,Minnesota
+27139,Scott County,MN,2,2022-03-29,2025-09-07,Minnesota
+27141,Sherburne County,MN,3,2022-03-28,2025-09-07,Minnesota
+27145,Stearns County,MN,2,2022-03-28,2025-09-07,Minnesota
+27163,Washington County,MN,3,2022-03-29,2025-09-07,Minnesota
+28049,Hinds County,MS,1,2024-10-02,2025-09-07,Mississippi
+28059,Jackson County,MS,2,2023-10-29,2025-09-07,Mississippi
+28071,Lafayette County,MS,1,2024-09-30,2025-09-07,Mississippi
+29007,Audrain County,MO,1,2020-06-23,2025-09-07,Missouri
+29009,Barry County,MO,2,2020-06-21,2025-09-07,Missouri
+29019,Boone County,MO,1,2020-06-22,2025-09-07,Missouri
+29021,Buchanan County,MO,1,2020-06-23,2025-09-07,Missouri
+29027,Callaway County,MO,1,2020-06-22,2025-09-07,Missouri
+29031,Cape Girardeau County,MO,1,2020-06-22,2025-09-07,Missouri
+29037,Cass County,MO,3,2020-06-21,2025-09-07,Missouri
+29043,Christian County,MO,1,2020-06-22,2025-09-07,Missouri
+29047,Clay County,MO,5,2021-03-08,2025-09-07,Missouri
+29051,Cole County,MO,1,2020-06-22,2025-09-07,Missouri
+29065,Dent County,MO,1,2022-01-27,2025-09-07,Missouri
+29069,Dunklin County,MO,1,2021-07-19,2025-09-07,Missouri
+29071,Franklin County,MO,1,2021-03-25,2025-09-07,Missouri
+29077,Greene County,MO,2,2020-06-22,2025-09-07,Missouri
+29083,Henry County,MO,1,2021-07-19,2025-09-07,Missouri
+29091,Howell County,MO,1,2021-03-21,2025-09-07,Missouri
+29095,Jackson County,MO,4,2020-06-22,2025-09-07,Missouri
+29097,Jasper County,MO,1,2020-06-22,2025-09-07,Missouri
+29099,Jefferson County,MO,3,2020-06-22,2025-09-07,Missouri
+29101,Johnson County,MO,4,2020-06-22,2025-09-07,Missouri
+29105,Laclede County,MO,1,2023-11-06,2025-09-07,Missouri
+29109,Lawrence County,MO,1,2020-06-21,2025-09-07,Missouri
+29113,Lincoln County,MO,1,2020-06-22,2025-09-07,Missouri
+29115,Linn County,MO,1,2020-06-22,2025-09-07,Missouri
+29117,Livingston County,MO,1,2021-06-01,2025-09-07,Missouri
+29121,Macon County,MO,1,2020-06-22,2025-09-07,Missouri
+29123,Madison County,MO,1,2021-05-24,2025-09-07,Missouri
+29143,New Madrid County,MO,1,2020-06-22,2025-09-07,Missouri
+29145,Newton County,MO,2,2020-06-22,2025-09-07,Missouri
+29159,Pettis County,MO,3,2020-06-22,2025-09-07,Missouri
+29165,Platte County,MO,4,2021-03-22,2025-09-07,Missouri
+29167,Polk County,MO,1,2021-03-31,2025-09-07,Missouri
+29183,St. Charles County,MO,3,2020-06-22,2025-09-07,Missouri
+29189,St. Louis County,MO,7,2020-06-22,2025-09-07,Missouri
+29201,Scott County,MO,2,2020-06-22,2025-09-07,Missouri
+29217,Vernon County,MO,1,2020-07-27,2025-09-07,Missouri
+29225,Webster County,MO,1,2020-06-22,2025-09-07,Missouri
+29510,St. Louis city,MO,1,2020-06-22,2025-09-07,Missouri
+30027,Fergus County,MT,1,2025-01-21,2025-09-07,Montana
+30041,Hill County,MT,1,2024-01-10,2025-09-07,Montana
+30049,Lewis and Clark County,MT,2,2020-07-27,2025-09-07,Montana
+30067,Park County,MT,1,2023-08-29,2025-09-07,Montana
+30093,Silver Bow County,MT,1,2024-03-19,2025-09-07,Montana
+31001,Adams County,NE,1,2025-06-18,2025-09-07,Nebraska
+31019,Buffalo County,NE,1,2025-06-19,2025-09-07,Nebraska
+31043,Dakota County,NE,1,2023-11-07,2025-09-07,Iowa
+31045,Dawes County,NE,1,2025-06-19,2025-09-07,Nebraska
+31053,Dodge County,NE,1,2025-06-23,2025-09-07,Nebraska
+31055,Douglas County,NE,2,2025-06-22,2025-09-07,Nebraska
+31079,Hall County,NE,1,2025-06-18,2025-09-07,Nebraska
+31089,Holt County,NE,1,2025-06-24,2025-09-07,Nebraska
+31109,Lancaster County,NE,4,2023-07-19,2025-09-07,Nebraska
+31111,Lincoln County,NE,1,2025-06-23,2025-09-07,Nebraska
+31119,Madison County,NE,1,2025-06-25,2025-09-07,Nebraska
+31127,Nemaha County,NE,1,2025-06-30,2025-09-07,Nebraska
+31141,Platte County,NE,1,2025-06-24,2025-09-07,Nebraska
+31145,Red Willow County,NE,1,2025-06-23,2025-09-07,Nebraska
+31153,Sarpy County,NE,1,2025-06-23,2025-09-07,Nebraska
+31157,Scotts Bluff County,NE,1,2025-06-18,2025-09-07,Nebraska
+31167,Stanton County,NE,1,2025-06-25,2025-09-07,Nebraska
+31185,York County,NE,1,2025-06-19,2025-09-07,Nebraska
+32003,Clark County,NV,4,2023-03-13,2025-09-07,Nevada
+32007,Elko County,NV,1,2025-03-27,2025-09-07,Nevada
+32031,Washoe County,NV,3,2021-08-31,2025-09-07,Nevada
+32510,Carson City,NV,2,2021-12-27,2025-09-07,Nevada
+33001,Belknap County,NH,1,2023-11-13,2025-09-07,New Hampshire
+33003,Carroll County,NH,1,2023-11-13,2025-09-07,New Hampshire
+33005,Cheshire County,NH,1,2024-01-01,2025-09-07,New Hampshire
+33007,Coos County,NH,1,2024-01-02,2025-09-07,New Hampshire
+33009,Grafton County,NH,2,2024-01-03,2025-09-07,New Hampshire
+33011,Hillsborough County,NH,3,2024-01-01,2025-09-07,New Hampshire
+33015,Rockingham County,NH,4,2024-01-02,2025-09-07,New Hampshire
+33017,Strafford County,NH,3,2022-11-14,2025-09-07,New Hampshire
+33019,Sullivan County,NH,2,2023-11-21,2025-09-07,New Hampshire
+34001,Atlantic County,NJ,2,2023-06-29,2025-09-07,New Jersey
+34003,Bergen County,NJ,3,2022-07-22,2025-09-07,New Jersey
+34005,Burlington County,NJ,1,2023-04-18,2025-09-07,New Jersey
+34007,Camden County,NJ,1,2024-09-12,2025-09-07,New Jersey
+34011,Cumberland County,NJ,3,2023-02-23,2025-09-07,New Jersey
+34013,Essex County,NJ,3,2022-07-22,2025-09-07,New Jersey
+34017,Hudson County,NJ,3,2022-07-22,2025-09-07,New Jersey
+34019,Hunterdon County,NJ,1,2023-07-18,2025-09-07,New Jersey
+34023,Middlesex County,NJ,1,2023-01-16,2025-09-07,New Jersey
+34025,Monmouth County,NJ,5,2022-11-21,2025-09-07,New Jersey
+34027,Morris County,NJ,2,2023-05-03,2025-09-07,New Jersey
+34031,Passaic County,NJ,3,2022-07-22,2025-09-07,New Jersey
+34033,Salem County,NJ,1,2023-08-15,2025-09-07,New Jersey
+34035,Somerset County,NJ,3,2023-01-16,2025-09-07,New Jersey
+34037,Sussex County,NJ,1,2023-07-26,2025-09-07,New Jersey
+34039,Union County,NJ,4,2022-07-22,2025-09-07,New Jersey
+35001,Bernalillo County,NM,1,2024-02-25,2025-09-07,New Mexico
+35005,Chaves County,NM,1,2024-02-13,2025-09-07,New Mexico
+35013,Doña Ana County,NM,2,2024-02-12,2025-09-07,New Mexico
+35029,Luna County,NM,1,2024-02-15,2025-09-07,New Mexico
+35043,Sandoval County,NM,1,2024-02-14,2025-09-07,New Mexico
+35049,Santa Fe County,NM,1,2023-11-13,2025-09-07,New Mexico
+36001,Albany County,NY,4,2024-12-23,2025-09-07,New York
+36005,Bronx County,NY,3,2023-02-21,2025-09-07,New York
+36007,Broome County,NY,3,2025-02-18,2025-09-07,New York
+36009,Cattaraugus County,NY,1,2025-05-20,2025-09-07,New York
+36011,Cayuga County,NY,1,2025-04-22,2025-09-07,New York
+36013,Chautauqua County,NY,4,2025-05-19,2025-09-07,New York
+36015,Chemung County,NY,2,2025-04-02,2025-09-07,New York
+36017,Chenango County,NY,1,2025-02-20,2025-09-07,New York
+36019,Clinton County,NY,2,2025-03-17,2025-09-07,New York
+36021,Columbia County,NY,1,2025-01-13,2025-09-07,New York
+36023,Cortland County,NY,1,2025-04-24,2025-09-07,New York
+36025,Delaware County,NY,1,2025-02-19,2025-09-07,New York
+36027,Dutchess County,NY,4,2025-05-19,2025-09-07,New York
+36029,Erie County,NY,6,2025-05-19,2025-09-07,New York
+36031,Essex County,NY,3,2025-03-17,2025-09-07,New York
+36033,Franklin County,NY,1,2025-03-20,2025-09-07,New York
+36037,Genesee County,NY,2,2025-07-30,2025-09-07,New York
+36039,Greene County,NY,1,2025-03-20,2025-09-07,New York
+36043,Herkimer County,NY,1,2025-01-20,2025-09-07,New York
+36045,Jefferson County,NY,2,2025-03-14,2025-09-07,New York
+36047,Kings County,NY,8,2023-02-21,2025-09-07,New York
+36049,Lewis County,NY,1,2025-03-26,2025-09-07,New York
+36051,Livingston County,NY,4,2025-04-22,2025-09-07,New York
+36053,Madison County,NY,2,2025-04-22,2025-09-07,New York
+36055,Monroe County,NY,4,2025-04-22,2025-09-07,New York
+36057,Montgomery County,NY,1,2025-01-09,2025-09-07,New York
+36059,Nassau County,NY,8,2022-12-06,2025-09-07,New York
+36061,New York County,NY,5,2023-02-21,2025-09-07,New York
+36063,Niagara County,NY,3,2025-05-19,2025-09-07,New York
+36065,Oneida County,NY,4,2025-01-02,2025-09-07,New York
+36067,Onondaga County,NY,7,2025-04-01,2025-09-07,New York
+36069,Ontario County,NY,1,2025-05-13,2025-09-07,New York
+36071,Orange County,NY,8,2025-04-29,2025-09-07,New York
+36073,Orleans County,NY,2,2022-01-03,2025-09-07,New York
+36075,Oswego County,NY,4,2023-07-17,2025-09-07,New York
+36077,Otsego County,NY,1,2025-01-30,2025-09-07,New York
+36079,Putnam County,NY,1,2025-05-21,2025-09-07,New York
+36081,Queens County,NY,7,2023-02-21,2025-09-07,New York
+36083,Rensselaer County,NY,2,2024-12-12,2025-09-07,New York
+36085,Richmond County,NY,3,2023-02-21,2025-09-07,New York
+36087,Rockland County,NY,6,2025-05-07,2025-09-07,New York
+36089,St. Lawrence County,NY,5,2025-03-17,2025-09-07,New York
+36091,Saratoga County,NY,1,2024-12-24,2025-09-07,New York
+36093,Schenectady County,NY,1,2024-12-24,2025-09-07,New York
+36095,Schoharie County,NY,1,2025-01-22,2025-09-07,New York
+36097,Schuyler County,NY,1,2025-02-13,2025-09-07,New York
+36099,Seneca County,NY,2,2025-04-29,2025-09-07,New York
+36101,Steuben County,NY,2,2025-01-28,2025-09-07,New York
+36103,Suffolk County,NY,8,2022-03-31,2025-09-07,New York
+36105,Sullivan County,NY,2,2025-05-21,2025-09-07,New York
+36107,Tioga County,NY,1,2025-02-19,2025-09-07,New York
+36109,Tompkins County,NY,2,2023-08-14,2025-09-07,New York
+36111,Ulster County,NY,1,2025-05-21,2025-09-07,New York
+36113,Warren County,NY,1,2024-12-23,2025-09-07,New York
+36115,Washington County,NY,1,2024-12-26,2025-09-07,New York
+36117,Wayne County,NY,2,2025-04-24,2025-09-07,New York
+36119,Westchester County,NY,7,2025-05-14,2025-09-07,New York
+36121,Wyoming County,NY,1,2025-04-22,2025-09-07,New York
+36123,Yates County,NY,1,2025-05-07,2025-09-07,New York
+37021,Buncombe County,NC,1,2023-03-31,2025-09-07,North Carolina
+37031,Carteret County,NC,1,2023-06-16,2025-09-07,North Carolina
+37047,Columbus County,NC,1,2024-08-20,2025-09-07,South Carolina
+37051,Cumberland County,NC,1,2023-02-17,2025-09-07,North Carolina
+37057,Davidson County,NC,1,2022-09-22,2025-09-07,North Carolina
+37061,Duplin County,NC,1,2023-11-22,2025-09-07,North Carolina
+37063,Durham County,NC,3,2022-08-26,2025-09-07,North Carolina
+37067,Forsyth County,NC,3,2022-08-08,2025-09-07,North Carolina
+37081,Guilford County,NC,2,2022-09-22,2025-09-07,North Carolina
+37083,Halifax County,NC,1,2023-06-15,2025-09-07,North Carolina
+37089,Henderson County,NC,1,2023-03-31,2025-09-07,North Carolina
+37099,Jackson County,NC,2,2023-03-31,2025-09-07,North Carolina
+37107,Lenoir County,NC,2,2022-10-03,2025-09-07,North Carolina
+37111,McDowell County,NC,1,2023-03-29,2025-09-07,North Carolina
+37119,Mecklenburg County,NC,4,2023-03-03,2025-09-07,North Carolina
+37129,New Hanover County,NC,2,2023-06-16,2025-09-07,North Carolina
+37131,Northampton County,NC,1,2023-06-15,2025-09-07,North Carolina
+37133,Onslow County,NC,1,2023-06-16,2025-09-07,North Carolina
+37135,Orange County,NC,2,2023-06-16,2025-09-07,North Carolina
+37141,Pender County,NC,1,2023-11-22,2025-09-07,North Carolina
+37147,Pitt County,NC,1,2023-06-22,2025-09-07,North Carolina
+37151,Randolph County,NC,1,2022-09-22,2025-09-07,North Carolina
+37159,Rowan County,NC,2,2023-12-26,2025-09-07,North Carolina
+37165,Scotland County,NC,1,2023-03-29,2025-09-07,North Carolina
+37173,Swain County,NC,1,2024-01-03,2025-09-07,North Carolina
+37183,Wake County,NC,6,2023-06-15,2025-09-07,North Carolina
+37189,Watauga County,NC,1,2023-12-19,2025-09-07,North Carolina
+37195,Wilson County,NC,2,2023-06-15,2025-09-07,North Carolina
+39003,Allen County,OH,1,2024-03-05,2025-09-07,Ohio
+39007,Ashtabula County,OH,1,2024-03-05,2025-09-07,Ohio
+39009,Athens County,OH,1,2024-03-05,2025-09-07,Ohio
+39013,Belmont County,OH,1,2024-03-05,2025-09-07,Ohio
+39017,Butler County,OH,1,2024-03-05,2025-09-07,Ohio
+39019,Carroll County,OH,1,2024-03-06,2025-09-07,Ohio
+39023,Clark County,OH,1,2024-03-06,2025-09-07,Ohio
+39031,Coshocton County,OH,1,2024-03-05,2025-09-07,Ohio
+39033,Crawford County,OH,1,2024-03-05,2025-09-07,Ohio
+39035,Cuyahoga County,OH,3,2024-03-05,2025-09-07,Ohio
+39037,Darke County,OH,1,2024-03-06,2025-09-07,Ohio
+39039,Defiance County,OH,1,2024-03-05,2025-09-07,Ohio
+39043,Erie County,OH,1,2024-03-05,2025-09-07,Ohio
+39047,Fayette County,OH,1,2024-03-05,2025-09-07,Ohio
+39049,Franklin County,OH,2,2024-03-05,2025-09-07,Ohio
+39051,Fulton County,OH,1,2024-03-05,2025-09-07,Ohio
+39057,Greene County,OH,1,2024-03-06,2025-09-07,Ohio
+39061,Hamilton County,OH,2,2024-03-05,2025-09-07,Ohio
+39063,Hancock County,OH,1,2024-03-05,2025-09-07,Ohio
+39065,Hardin County,OH,1,2024-03-06,2025-09-07,Ohio
+39073,Hocking County,OH,1,2024-03-05,2025-09-07,Ohio
+39077,Huron County,OH,1,2024-03-05,2025-09-07,Ohio
+39081,Jefferson County,OH,1,2024-03-05,2025-09-07,Ohio
+39083,Knox County,OH,1,2024-03-05,2025-09-07,Ohio
+39085,Lake County,OH,1,2024-03-05,2025-09-07,Ohio
+39087,Lawrence County,OH,1,2024-09-24,2025-09-07,Ohio
+39089,Licking County,OH,1,2024-03-05,2025-09-07,Ohio
+39093,Lorain County,OH,1,2024-03-05,2025-09-07,Ohio
+39095,Lucas County,OH,2,2024-03-05,2025-09-07,Ohio
+39099,Mahoning County,OH,2,2024-03-05,2025-09-07,Ohio
+39101,Marion County,OH,1,2024-03-06,2025-09-07,Ohio
+39103,Medina County,OH,1,2024-03-05,2025-09-07,Ohio
+39107,Mercer County,OH,1,2024-03-06,2025-09-07,Ohio
+39113,Montgomery County,OH,2,2024-03-06,2025-09-07,Ohio
+39119,Muskingum County,OH,1,2024-03-05,2025-09-07,Ohio
+39123,Ottawa County,OH,1,2024-03-05,2025-09-07,Ohio
+39129,Pickaway County,OH,1,2024-03-05,2025-09-07,Ohio
+39133,Portage County,OH,2,2024-03-06,2025-09-07,Ohio
+39135,Preble County,OH,1,2024-03-10,2025-09-07,Ohio
+39139,Richland County,OH,1,2024-03-05,2025-09-07,Ohio
+39143,Sandusky County,OH,1,2024-03-05,2025-09-07,Ohio
+39145,Scioto County,OH,1,2024-03-06,2025-09-07,Ohio
+39151,Stark County,OH,1,2024-03-05,2025-09-07,Ohio
+39153,Summit County,OH,2,2024-03-05,2025-09-07,Ohio
+39155,Trumbull County,OH,2,2024-03-05,2025-09-07,Ohio;Pennsylvania
+39157,Tuscarawas County,OH,1,2024-03-05,2025-09-07,Ohio
+39159,Union County,OH,1,2024-03-05,2025-09-07,Ohio
+39167,Washington County,OH,1,2024-07-28,2025-09-07,Ohio
+39169,Wayne County,OH,1,2024-03-05,2025-09-07,Ohio
+39171,Williams County,OH,1,2024-03-05,2025-09-07,Ohio
+39173,Wood County,OH,1,2024-03-05,2025-09-07,Ohio
+39175,Wyandot County,OH,1,2024-03-05,2025-09-07,Ohio
+40047,Garfield County,OK,1,2023-11-21,2025-09-07,Oklahoma
+41003,Benton County,OR,1,2020-08-24,2025-09-07,Oregon
+41005,Clackamas County,OR,2,2020-08-26,2025-09-07,Oregon
+41007,Clatsop County,OR,1,2020-09-03,2025-09-07,Oregon
+41009,Columbia County,OR,1,2021-05-25,2025-09-07,Oregon
+41011,Coos County,OR,1,2020-11-18,2025-09-07,Oregon
+41017,Deschutes County,OR,1,2020-08-21,2025-09-07,Oregon
+41019,Douglas County,OR,1,2020-12-10,2025-09-07,Oregon
+41027,Hood River County,OR,1,2020-09-23,2025-09-07,Oregon
+41029,Jackson County,OR,2,2020-09-17,2025-09-07,Oregon
+41033,Josephine County,OR,1,2020-12-07,2025-09-07,Oregon
+41035,Klamath County,OR,1,2020-09-10,2025-09-07,Oregon
+41039,Lane County,OR,2,2020-09-01,2025-09-07,Oregon
+41041,Lincoln County,OR,2,2020-08-19,2025-09-07,Oregon
+41043,Linn County,OR,1,2020-09-09,2025-09-07,Oregon
+41045,Malheur County,OR,1,2020-09-01,2025-09-07,Oregon
+41047,Marion County,OR,4,2020-09-16,2025-09-07,Oregon
+41051,Multnomah County,OR,2,2020-08-25,2025-09-07,Oregon
+41053,Polk County,OR,1,2020-10-26,2025-09-07,Oregon
+41057,Tillamook County,OR,1,2022-09-14,2025-09-07,Oregon
+41059,Umatilla County,OR,2,2020-08-26,2025-09-07,Oregon
+41065,Wasco County,OR,1,2020-09-01,2025-09-07,Oregon
+41067,Washington County,OR,4,2020-08-19,2025-09-07,Oregon
+41071,Yamhill County,OR,1,2020-09-21,2025-09-07,Oregon
+42017,Bucks County,PA,1,2024-07-17,2025-09-07,Pennsylvania
+42019,Butler County,PA,1,2023-11-13,2025-09-07,Pennsylvania
+42027,Centre County,PA,1,2022-09-17,2025-09-07,Pennsylvania
+42029,Chester County,PA,2,2024-09-08,2025-09-07,Pennsylvania
+42041,Cumberland County,PA,1,2024-09-10,2025-09-07,Pennsylvania
+42043,Dauphin County,PA,2,2022-07-19,2025-09-07,Pennsylvania
+42045,Delaware County,PA,2,2022-10-16,2025-09-07,Pennsylvania
+42049,Erie County,PA,2,2024-09-09,2025-09-07,Pennsylvania
+42055,Franklin County,PA,1,2024-09-09,2025-09-07,Pennsylvania
+42063,Indiana County,PA,1,2024-09-09,2025-09-07,Pennsylvania
+42069,Lackawanna County,PA,1,2024-09-09,2025-09-07,Pennsylvania
+42077,Lehigh County,PA,1,2024-09-08,2025-09-07,Pennsylvania
+42083,McKean County,PA,1,2024-09-09,2025-09-07,Pennsylvania
+42085,Mercer County,PA,2,2024-09-09,2025-09-07,Pennsylvania
+42089,Monroe County,PA,2,2024-09-09,2025-09-07,Pennsylvania
+42091,Montgomery County,PA,5,2023-11-21,2025-09-07,Pennsylvania
+42095,Northampton County,PA,1,2024-07-17,2025-09-07,Pennsylvania
+42101,Philadelphia County,PA,3,2023-01-30,2025-09-07,Pennsylvania
+42129,Westmoreland County,PA,1,2024-09-10,2025-09-07,Pennsylvania
+42133,York County,PA,1,2024-09-10,2025-09-07,Pennsylvania
+44001,Bristol County,RI,2,2024-08-28,2025-09-07,Rhode Island
+44003,Kent County,RI,2,2024-08-19,2025-09-07,Rhode Island
+44005,Newport County,RI,1,2024-08-05,2025-09-07,Rhode Island
+44007,Providence County,RI,3,2024-08-19,2025-09-07,Rhode Island
+44009,Washington County,RI,2,2024-05-27,2025-09-07,Rhode Island
+45007,Anderson County,SC,2,2025-07-29,2025-09-07,South Carolina
+45013,Beaufort County,SC,1,2024-08-20,2025-09-07,South Carolina
+45015,Berkeley County,SC,1,2024-08-20,2025-09-07,South Carolina
+45019,Charleston County,SC,1,2024-08-20,2025-09-07,South Carolina
+45035,Dorchester County,SC,1,2024-08-20,2025-09-07,South Carolina
+45043,Georgetown County,SC,2,2024-01-03,2025-09-07,South Carolina
+45047,Greenwood County,SC,2,2023-12-26,2025-09-07,South Carolina
+45049,Hampton County,SC,1,2024-12-31,2025-09-07,South Carolina
+45051,Horry County,SC,5,2024-08-20,2025-09-07,South Carolina
+45053,Jasper County,SC,1,2024-08-20,2025-09-07,South Carolina
+45055,Kershaw County,SC,1,2024-08-20,2025-09-07,South Carolina
+45057,Lancaster County,SC,1,2024-08-19,2025-09-07,South Carolina
+45063,Lexington County,SC,1,2024-08-19,2025-09-07,South Carolina
+45067,Marion County,SC,2,2024-08-19,2025-09-07,South Carolina
+45069,Marlboro County,SC,1,2024-08-19,2025-09-07,South Carolina
+45077,Pickens County,SC,1,2025-07-29,2025-09-07,South Carolina
+45079,Richland County,SC,2,2024-08-19,2025-09-07,South Carolina
+45091,York County,SC,1,2024-08-20,2025-09-07,South Carolina
+46005,Beadle County,SD,1,2023-12-27,2025-09-07,South Dakota
+46083,Lincoln County,SD,1,2025-04-28,2025-09-07,South Dakota
+46099,Minnehaha County,SD,1,2025-04-28,2025-09-07,South Dakota
+46127,Union County,SD,1,2023-11-07,2025-09-07,Iowa
+46135,Yankton County,SD,1,2023-04-11,2025-09-07,South Dakota
+47065,Hamilton County,TN,1,2023-05-29,2025-09-07,Tennessee
+47157,Shelby County,TN,1,2023-07-16,2025-09-07,Tennessee
+48001,Anderson County,TX,1,2024-05-22,2025-09-07,Texas
+48003,Andrews County,TX,1,2024-05-28,2025-09-07,Texas
+48041,Brazos County,TX,1,2024-10-15,2025-09-07,Texas
+48085,Collin County,TX,1,2024-08-19,2025-09-07,Texas
+48097,Cooke County,TX,1,2022-12-08,2025-09-07,Texas
+48113,Dallas County,TX,13,2022-02-13,2025-09-07,Texas
+48121,Denton County,TX,1,2025-01-21,2025-09-07,Texas
+48165,Gaines County,TX,1,2025-03-18,2025-09-07,Texas
+48167,Galveston County,TX,3,2024-01-16,2025-09-07,Texas
+48183,Gregg County,TX,1,2024-03-31,2025-09-07,Texas
+48199,Hardin County,TX,1,2024-05-28,2025-09-07,Texas
+48201,Harris County,TX,30,2023-06-01,2025-09-07,Texas
+48209,Hays County,TX,2,2024-05-14,2025-09-07,Texas
+48213,Henderson County,TX,1,2024-05-21,2025-09-07,Texas
+48215,Hidalgo County,TX,2,2024-05-28,2025-09-07,Texas
+48245,Jefferson County,TX,1,2024-05-28,2025-09-07,Texas
+48257,Kaufman County,TX,1,2024-08-19,2025-09-07,Texas
+48303,Lubbock County,TX,2,2025-04-08,2025-09-07,Texas
+48309,McLennan County,TX,1,2024-04-30,2025-09-07,Texas
+48339,Montgomery County,TX,2,2023-02-06,2025-09-07,Texas
+48375,Potter County,TX,2,2022-11-20,2025-09-07,Texas
+48381,Randall County,TX,2,2022-11-20,2025-09-07,Texas
+48423,Smith County,TX,2,2024-03-24,2025-09-07,Texas
+48439,Tarrant County,TX,1,2024-05-07,2025-09-07,Texas
+48441,Taylor County,TX,1,2024-05-21,2025-09-07,Texas
+48453,Travis County,TX,2,2023-11-27,2025-09-07,Texas
+48469,Victoria County,TX,1,2024-05-28,2025-09-07,Texas
+48479,Webb County,TX,5,2022-11-28,2025-09-07,Texas
+48485,Wichita County,TX,1,2022-11-21,2025-09-07,Texas
+49003,Box Elder County,UT,2,2024-10-30,2025-09-07,Utah
+49005,Cache County,UT,2,2024-10-30,2025-09-07,Utah
+49007,Carbon County,UT,1,2024-10-30,2025-09-07,Utah
+49011,Davis County,UT,5,2024-10-30,2025-09-07,Utah
+49013,Duchesne County,UT,1,2024-10-31,2025-09-07,Utah
+49019,Grand County,UT,1,2024-10-30,2025-09-07,Utah
+49021,Iron County,UT,1,2024-10-30,2025-09-07,Utah
+49035,Salt Lake County,UT,6,2022-10-17,2025-09-07,Utah
+49037,San Juan County,UT,1,2024-10-30,2025-09-07,Utah
+49043,Summit County,UT,2,2024-10-31,2025-09-07,Utah
+49045,Tooele County,UT,1,2024-10-30,2025-09-07,Utah
+49047,Uintah County,UT,1,2024-10-30,2025-09-07,Utah
+49049,Utah County,UT,9,2022-09-05,2025-09-07,Utah
+49051,Wasatch County,UT,2,2024-10-30,2025-09-07,Utah
+49053,Washington County,UT,2,2024-10-30,2025-09-07,Utah
+49057,Weber County,UT,2,2024-10-30,2025-09-07,Utah
+50001,Addison County,VT,1,2024-08-27,2025-09-07,Vermont
+50007,Chittenden County,VT,3,2023-02-17,2025-09-07,Vermont
+50023,Washington County,VT,1,2023-02-20,2025-09-07,Vermont
+50027,Windsor County,VT,1,2024-02-06,2025-09-07,Vermont
+51003,Albemarle County,VA,1,2025-02-24,2025-09-07,Virginia
+51005,Alleghany County,VA,2,2024-03-07,2025-09-07,Virginia
+51009,Amherst County,VA,1,2025-02-24,2025-09-07,Virginia
+51013,Arlington County,VA,2,2024-05-14,2025-09-07,District of Columbia;Virginia
+51019,Bedford County,VA,2,2025-02-24,2025-09-07,Virginia
+51021,Bland County,VA,1,2025-02-24,2025-09-07,Virginia
+51023,Botetourt County,VA,1,2025-02-24,2025-09-07,Virginia
+51031,Campbell County,VA,1,2025-02-24,2025-09-07,Virginia
+51049,Cumberland County,VA,1,2025-02-24,2025-09-07,Virginia
+51059,Fairfax County,VA,5,2024-05-14,2025-09-07,District of Columbia;Virginia
+51061,Fauquier County,VA,1,2025-02-24,2025-09-07,Virginia
+51067,Franklin County,VA,1,2025-02-24,2025-09-07,Virginia
+51069,Frederick County,VA,2,2023-11-07,2025-09-07,Virginia
+51073,Gloucester County,VA,1,2025-02-24,2025-09-07,Virginia
+51075,Goochland County,VA,1,2025-02-24,2025-09-07,Virginia
+51087,Henrico County,VA,2,2025-02-23,2025-09-07,Virginia
+51089,Henry County,VA,1,2024-01-29,2025-09-07,Virginia
+51093,Isle of Wight County,VA,1,2025-02-24,2025-09-07,Virginia
+51095,James City County,VA,2,2025-02-24,2025-09-07,Virginia
+51107,Loudoun County,VA,3,2024-05-14,2025-09-07,District of Columbia;Virginia
+51115,Mathews County,VA,1,2025-02-24,2025-09-07,Virginia
+51121,Montgomery County,VA,2,2025-02-24,2025-09-07,Virginia
+51127,New Kent County,VA,1,2025-02-24,2025-09-07,Virginia
+51147,Prince Edward County,VA,1,2025-02-24,2025-09-07,Virginia
+51153,Prince William County,VA,3,2025-02-24,2025-09-07,Virginia
+51155,Pulaski County,VA,1,2025-02-24,2025-09-07,Virginia
+51161,Roanoke County,VA,1,2025-02-24,2025-09-07,Virginia
+51165,Rockingham County,VA,1,2025-02-24,2025-09-07,Virginia
+51167,Russell County,VA,1,2025-02-25,2025-09-07,Virginia
+51179,Stafford County,VA,4,2023-02-15,2025-09-07,Virginia
+51185,Tazewell County,VA,1,2025-02-24,2025-09-07,Virginia
+51191,Washington County,VA,1,2025-02-24,2025-09-07,Virginia
+51195,Wise County,VA,1,2025-02-24,2025-09-07,Virginia
+51199,York County,VA,3,2025-02-24,2025-09-07,Virginia
+51510,Alexandria city,VA,2,2025-02-24,2025-09-07,Virginia
+51540,Charlottesville city,VA,1,2025-02-24,2025-09-07,Virginia
+51550,Chesapeake city,VA,3,2025-02-24,2025-09-07,Virginia
+51600,Fairfax city,VA,1,2025-02-24,2025-09-07,Virginia
+51610,Falls Church city,VA,1,2025-02-24,2025-09-07,Virginia
+51650,Hampton city,VA,3,2025-02-24,2025-09-07,Virginia
+51660,Harrisonburg city,VA,1,2025-02-24,2025-09-07,Virginia
+51680,Lynchburg city,VA,1,2025-02-24,2025-09-07,Virginia
+51683,Manassas city,VA,1,2025-02-24,2025-09-07,Virginia
+51685,Manassas Park city,VA,1,2025-02-24,2025-09-07,Virginia
+51690,Martinsville city,VA,1,2024-01-29,2025-09-07,Virginia
+51700,Newport News city,VA,4,2025-02-24,2025-09-07,Virginia
+51710,Norfolk city,VA,2,2025-02-24,2025-09-07,Virginia
+51720,Norton city,VA,1,2025-02-24,2025-09-07,Virginia
+51730,Petersburg city,VA,1,2023-11-01,2025-09-07,Virginia
+51735,Poquoson city,VA,1,2025-02-24,2025-09-07,Virginia
+51740,Portsmouth city,VA,2,2025-02-24,2025-09-07,Virginia
+51750,Radford city,VA,1,2025-02-24,2025-09-07,Virginia
+51760,Richmond city,VA,1,2025-02-24,2025-09-07,Virginia
+51770,Roanoke city,VA,1,2025-02-24,2025-09-07,Virginia
+51775,Salem city,VA,1,2025-02-24,2025-09-07,Virginia
+51800,Suffolk city,VA,1,2025-02-24,2025-09-07,Virginia
+51810,Virginia Beach city,VA,2,2025-02-24,2025-09-07,Virginia
+51830,Williamsburg city,VA,1,2025-02-24,2025-09-07,Virginia
+51840,Winchester city,VA,1,2023-11-07,2025-09-07,Virginia
+53005,Benton County,WA,1,2023-08-09,2025-09-07,Washington
+53007,Chelan County,WA,1,2023-07-31,2025-09-07,Washington
+53011,Clark County,WA,3,2023-09-19,2025-09-07,Washington
+53021,Franklin County,WA,1,2023-08-09,2025-09-07,Washington
+53025,Grant County,WA,1,2023-08-09,2025-09-07,Washington
+53029,Island County,WA,2,2023-08-07,2025-09-07,Washington
+53031,Jefferson County,WA,1,2023-08-07,2025-09-07,Washington
+53033,King County,WA,3,2023-09-04,2025-09-07,Washington
+53037,Kittitas County,WA,1,2023-08-07,2025-09-07,Washington
+53053,Pierce County,WA,3,2023-08-07,2025-09-07,Washington
+53057,Skagit County,WA,1,2023-09-19,2025-09-07,Washington
+53061,Snohomish County,WA,7,2023-09-04,2025-09-07,Washington
+53063,Spokane County,WA,2,2023-08-07,2025-09-07,Washington
+53067,Thurston County,WA,1,2023-08-06,2025-09-07,Washington
+53071,Walla Walla County,WA,1,2023-08-07,2025-09-07,Washington
+53075,Whitman County,WA,1,2023-08-07,2025-09-07,Washington
+53077,Yakima County,WA,1,2023-08-07,2025-09-07,Washington
+54005,Boone County,WV,1,2022-04-20,2025-09-07,West Virginia
+54011,Cabell County,WV,4,2022-02-26,2025-09-07,West Virginia
+54017,Doddridge County,WV,1,2021-12-31,2025-09-07,West Virginia
+54019,Fayette County,WV,1,2023-07-18,2025-09-07,West Virginia
+54033,Harrison County,WV,1,2022-01-10,2025-09-07,West Virginia
+54037,Jefferson County,WV,1,2021-11-28,2025-09-07,West Virginia
+54039,Kanawha County,WV,2,2022-03-01,2025-09-07,West Virginia
+54041,Lewis County,WV,1,2022-05-09,2025-09-07,West Virginia
+54049,Marion County,WV,2,2022-02-01,2025-09-07,West Virginia
+54051,Marshall County,WV,1,2021-10-28,2025-09-07,West Virginia
+54053,Mason County,WV,1,2022-07-10,2025-09-07,West Virginia
+54057,Mineral County,WV,1,2021-11-12,2025-09-07,West Virginia
+54061,Monongalia County,WV,2,2020-10-18,2025-09-07,West Virginia
+54069,Ohio County,WV,2,2021-09-05,2025-09-07,West Virginia
+54073,Pleasants County,WV,1,2021-12-30,2025-09-07,West Virginia
+54077,Preston County,WV,1,2021-12-06,2025-09-07,West Virginia
+54079,Putnam County,WV,1,2023-03-07,2025-09-07,West Virginia
+54083,Randolph County,WV,1,2022-05-18,2025-09-07,West Virginia
+54091,Taylor County,WV,1,2022-01-27,2025-09-07,West Virginia
+54099,Wayne County,WV,1,2022-02-26,2025-09-07,West Virginia
+54107,Wood County,WV,1,2021-11-29,2025-09-07,West Virginia
+55003,Ashland County,WI,1,2022-01-16,2025-09-07,Wisconsin
+55009,Brown County,WI,2,2024-07-20,2025-09-07,Wisconsin
+55015,Calumet County,WI,1,2022-01-13,2025-09-07,Wisconsin
+55017,Chippewa County,WI,1,2022-01-13,2025-09-07,Wisconsin
+55021,Columbia County,WI,2,2022-01-17,2025-09-07,Wisconsin
+55025,Dane County,WI,3,2022-01-13,2025-09-07,Wisconsin
+55027,Dodge County,WI,2,2022-01-16,2025-09-07,Wisconsin
+55031,Douglas County,WI,1,2022-01-16,2025-09-07,Wisconsin
+55033,Dunn County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55035,Eau Claire County,WI,1,2022-01-13,2025-09-07,Wisconsin
+55039,Fond du Lac County,WI,1,2023-09-19,2025-09-07,Wisconsin
+55043,Grant County,WI,1,2024-02-27,2025-09-07,Wisconsin
+55045,Green County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55053,Jackson County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55055,Jefferson County,WI,2,2022-01-16,2025-09-07,Wisconsin
+55057,Juneau County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55059,Kenosha County,WI,1,2022-01-13,2025-09-07,Wisconsin
+55061,Kewaunee County,WI,1,2024-07-20,2025-09-07,Wisconsin
+55063,La Crosse County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55069,Lincoln County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55071,Manitowoc County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55073,Marathon County,WI,3,2022-01-14,2025-09-07,Wisconsin
+55075,Marinette County,WI,2,2022-01-16,2025-09-07,Wisconsin
+55079,Milwaukee County,WI,2,2023-01-04,2025-09-07,Wisconsin
+55087,Outagamie County,WI,1,2022-01-13,2025-09-07,Wisconsin
+55089,Ozaukee County,WI,2,2023-01-04,2025-09-07,Wisconsin
+55093,Pierce County,WI,1,2022-01-24,2025-09-07,Wisconsin
+55097,Portage County,WI,1,2022-01-14,2025-09-07,Wisconsin
+55101,Racine County,WI,2,2023-01-04,2025-09-07,Wisconsin
+55105,Rock County,WI,1,2022-01-14,2025-09-07,Wisconsin
+55109,St. Croix County,WI,2,2022-01-13,2025-09-07,Wisconsin
+55111,Sauk County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55117,Sheboygan County,WI,1,2022-01-14,2025-09-07,Wisconsin
+55123,Vernon County,WI,1,2022-01-17,2025-09-07,Wisconsin
+55127,Walworth County,WI,1,2022-10-24,2025-09-07,Wisconsin
+55131,Washington County,WI,2,2022-01-17,2025-09-07,Wisconsin
+55133,Waukesha County,WI,3,2022-01-17,2025-09-07,Wisconsin
+55135,Waupaca County,WI,2,2022-01-13,2025-09-07,Wisconsin
+55139,Winnebago County,WI,2,2022-01-13,2025-09-07,Wisconsin
+55141,Wood County,WI,1,2022-01-17,2025-09-07,Wisconsin
+56001,Albany County,WY,1,2024-05-14,2025-09-07,Wyoming
+56007,Carbon County,WY,1,2023-10-17,2025-09-07,Wyoming
+56021,Laramie County,WY,1,2023-09-27,2025-09-07,Wyoming
+56033,Sheridan County,WY,2,2023-07-25,2025-09-07,Wyoming
+56037,Sweetwater County,WY,3,2023-09-21,2025-09-07,Wyoming
+56039,Teton County,WY,2,2023-10-30,2025-09-07,Wyoming
+66010,,,3,2024-12-29,2025-09-07,Guam

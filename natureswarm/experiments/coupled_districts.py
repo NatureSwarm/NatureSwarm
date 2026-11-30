@@ -1,4 +1,4 @@
-"""(h) Coupled districts: what if work crosses districts? (paper Fig. 4f)
+"""(h) Coupled districts: what if work crosses districts? (paper Supplementary Note 6)
 
 One district in four becomes a hotspot, and every other district moves a share c of its victims, as whole sites, into
 its nearest hotspot (c = 0, 0.25, 0.5 or 0.75). Designs that act within a district should lose as c grows; designs

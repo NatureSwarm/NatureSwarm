@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(a) natureenv-grid: NatureEnv: designs by mission family and model.
 
-  Reproduces     Fig. 2a, Fig. 2b, Fig. 2c
+  Reproduces     Fig. 3a, Fig. 3b, Fig. 3c
   Test bed       NatureEnv, the 24 missions
   Designs        main set: coordinator, solitary, bee, ant, flock, broadcast; confirmation set: coordinator,
                  natureswarm, shared-board, bee, solitary

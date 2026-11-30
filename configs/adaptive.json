@@ -1,10 +1,10 @@
 {
   "experiment": "adaptive",
   "letter": "e",
-  "title": "Adaptive NatureSwarm (Fig. 2e, 3f)",
+  "title": "Adaptive NatureSwarm (Supplementary Note 16)",
   "reproduces": [
-    "Fig. 2e",
-    "Fig. 3f"
+    "Supplementary Note 16",
+    "Supplementary Note 16"
   ],
   "test_bed": "RescueEnv, district worlds and four single-base missions",
   "paper_run": "498 episodes, US$14.82 (Gemini 2.5 Flash-Lite); replication 186 episodes, list price US$17.22",

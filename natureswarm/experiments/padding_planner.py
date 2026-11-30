@@ -1,6 +1,6 @@
-"""(g) Why a coordinator falls behind: prompt padding and stronger central designs (paper Fig. 4d, 4e).
+"""(g) Why a coordinator falls behind: prompt padding and stronger central designs (paper Fig. 4b, 4c).
 
-  --part padding  (Fig. 4d) Is the limit in reading? The 8-drone coordinator keeps its drones, options and orders,
+  --part padding  (Fig. 4b) Is the limit in reading? The 8-drone coordinator keeps its drones, options and orders,
                   and its prompt is padded to the length the same model's coordinator reads with 32, 64 or 128 drones:
                   with reports of other teams ("foreign") or with unrelated text ("neutral", the opening chapters of
                   Pride and Prejudice). Target lengths per model are in natureswarm/data/read_padding/targets.json
@@ -8,7 +8,7 @@
                   Foreign reports are taken from the coordinator prompts of 128-drone episodes of the same model
                   (--foreign-sources 6 as in the paper; they are run first, or replayed from the call cache if
                   "rescue-scaling" ran them).
-  --part planner  (Fig. 4e) Do stronger central designs remove the limit? The raw-report coordinator, the
+  --part planner  (Fig. 4c) Do stronger central designs remove the limit? The raw-report coordinator, the
                   state-table coordinator, the per-district coordinator, the coordinator with the planner tool, the
                   two-level coordinator, the greedy planner (no model) and response-threshold drones, 8 to 128 drones.
 

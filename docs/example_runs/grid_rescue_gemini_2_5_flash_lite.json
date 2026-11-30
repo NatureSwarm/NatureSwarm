@@ -1,0 +1,170 @@
+{
+ "what": "natureswarm.core on GridRescue with Gemini 2.5 Flash-Lite (temperature 0.7), seeds 0 to 2, horizon 30; run on 30 November 2026",
+ "command": "see docs/use_in_your_project.md, section 'A run with a language model'",
+ "runs": {
+  "8 drones, 4 by 4 areas, 8 sites": {
+   "NatureSwarm: neighbour sharing, stigmergy (fade 10), claims (mark), first-hand reports (quorum 2)": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "calls_per_episode": 194.3,
+    "usd_per_episode": 0.0491,
+    "areas_searched": [
+     16,
+     16,
+     16
+    ],
+    "wasted_trips": [
+     110,
+     130,
+     125
+    ]
+   },
+   "central coordinator": {
+    "scores": [
+     0.7222,
+     1.0,
+     1.0
+    ],
+    "mean": 0.9074,
+    "calls_per_episode": 30.0,
+    "usd_per_episode": 0.0194,
+    "areas_searched": [
+     14,
+     16,
+     15
+    ],
+    "wasted_trips": [
+     187,
+     155,
+     110
+    ]
+   },
+   "message board": {
+    "scores": [
+     0.7222,
+     0.8421,
+     0.85
+    ],
+    "mean": 0.8048,
+    "calls_per_episode": 238.0,
+    "usd_per_episode": 0.0267,
+    "areas_searched": [
+     12,
+     12,
+     9
+    ],
+    "wasted_trips": [
+     206,
+     193,
+     200
+    ]
+   },
+   "solitary agents": {
+    "scores": [
+     0.9444,
+     0.8421,
+     1.0
+    ],
+    "mean": 0.9288,
+    "calls_per_episode": 219.3,
+    "usd_per_episode": 0.0382,
+    "areas_searched": [
+     16,
+     16,
+     16
+    ],
+    "wasted_trips": [
+     147,
+     159,
+     175
+    ]
+   }
+  },
+  "32 drones, 8 by 8 areas, 30 sites": {
+   "NatureSwarm: neighbour sharing, stigmergy (fade 10), claims (mark), first-hand reports (quorum 2)": {
+    "scores": [
+     0.9733,
+     0.9136,
+     1.0
+    ],
+    "mean": 0.9623,
+    "calls_per_episode": 698.7,
+    "usd_per_episode": 0.1722,
+    "areas_searched": [
+     64,
+     64,
+     64
+    ],
+    "wasted_trips": [
+     571,
+     535,
+     532
+    ]
+   },
+   "central coordinator": {
+    "scores": [
+     0.92,
+     0.4444,
+     0.3086
+    ],
+    "mean": 0.5577,
+    "calls_per_episode": 30.0,
+    "usd_per_episode": 0.0617,
+    "areas_searched": [
+     59,
+     43,
+     21
+    ],
+    "wasted_trips": [
+     566,
+     739,
+     750
+    ]
+   },
+   "message board": {
+    "scores": [
+     0.3067,
+     0.2346,
+     0.284
+    ],
+    "mean": 0.2751,
+    "calls_per_episode": 956.0,
+    "usd_per_episode": 0.2022,
+    "areas_searched": [
+     18,
+     19,
+     20
+    ],
+    "wasted_trips": [
+     911,
+     921,
+     911
+    ]
+   },
+   "solitary agents": {
+    "scores": [
+     0.5867,
+     0.4691,
+     0.7407
+    ],
+    "mean": 0.5988,
+    "calls_per_episode": 913.0,
+    "usd_per_episode": 0.1736,
+    "areas_searched": [
+     42,
+     46,
+     45
+    ],
+    "wasted_trips": [
+     803,
+     827,
+     787
+    ]
+   }
+  }
+ }
+}

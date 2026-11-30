@@ -1,9 +1,9 @@
 {
   "experiment": "coupled-districts",
   "letter": "h",
-  "title": "Coupled districts (Fig. 4f)",
+  "title": "Coupled districts (Supplementary Note 6)",
   "reproduces": [
-    "Fig. 4f"
+    "Supplementary Note 6"
   ],
   "test_bed": "RescueEnv, district worlds with victims moved into hotspot districts",
   "paper_run": "546 episodes, US$40.13; planner tool 54 episodes, US$0.74",

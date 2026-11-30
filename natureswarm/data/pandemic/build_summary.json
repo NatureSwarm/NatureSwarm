@@ -1,0 +1,1033 @@
+{
+ "built": "2026-11-19T18:40:59Z",
+ "steps": {
+  "counties": {
+   "gazetteer_rows": 3221,
+   "contiguous_counties": 3108,
+   "pop_total": 329316728,
+   "pep_v2021_counties_not_in_gazetteer_contiguous": [],
+   "no_pop_v2020": []
+  },
+  "commuting": {
+   "rows_kept": 119161,
+   "workers_kept": 153579419,
+   "workplace_foreign_rows": 1295,
+   "workplace_foreign_workers": 84375,
+   "workplace_puerto_rico_rows": 84,
+   "workplace_puerto_rico_workers": 1860,
+   "residence_puerto_rico_rows": 1795,
+   "residence_puerto_rico_workers": 1000096,
+   "contiguous_counties_without_residence_rows": [
+    "09001",
+    "09003",
+    "09005",
+    "09007",
+    "09009",
+    "09011",
+    "09013",
+    "09015"
+   ],
+   "residence_fips_not_in_counties_csv_contiguous": [
+    "09110",
+    "09120",
+    "09130",
+    "09140",
+    "09150",
+    "09160",
+    "09170",
+    "09180",
+    "09190"
+   ]
+  },
+  "cases": {
+   "rows": 3258,
+   "county_rows_contiguous": 3108,
+   "days": 274,
+   "contiguous_counties_without_jhu_row": [],
+   "contiguous_counties_zero_throughout": [
+    "25007",
+    "25019",
+    "49001",
+    "49003",
+    "49005",
+    "49007",
+    "49009",
+    "49013",
+    "49015",
+    "49017",
+    "49019",
+    "49021",
+    "49023",
+    "49025",
+    "49027",
+    "49029",
+    "49031",
+    "49033",
+    "49039",
+    "49041",
+    "49047",
+    "49053",
+    "49055",
+    "49057"
+   ],
+   "negative_county_days": 14626,
+   "counties_with_negative_days": 2336,
+   "negative_cases_total": -101322
+  },
+  "nwss": {
+   "metric_rows_in_extract": 14331,
+   "metric_rows_date_end_in_window": 10426,
+   "sites_2021": 89,
+   "counties_2021": 60,
+   "counties_2021_overlap_rule": 62,
+   "jurisdictions_2021": [
+    "Arizona",
+    "Missouri",
+    "Montana",
+    "Oregon",
+    "West Virginia"
+   ],
+   "rows_with_comma_separated_fips_2021": 1807,
+   "counties_2021_not_contiguous": [],
+   "sites_alltime": 1187,
+   "counties_alltime": 757,
+   "texas_counties_alltime": 29,
+   "texas_first_date": "2022-02-13"
+  },
+  "airports": {
+   "check": {
+    "faa_large_hubs": 30,
+    "bts_top_same_set": true,
+    "rank_differences_faa_bts": {
+     "MIA": [
+      10,
+      11
+     ],
+     "SEA": [
+      11,
+      10
+     ],
+     "SAN": [
+      24,
+      25
+     ],
+     "LGA": [
+      25,
+      24
+     ]
+    },
+    "max_rel_diff_faa_bts": 0.010922560776837953,
+    "first_medium": "DAL"
+   },
+   "airports": 30,
+   "airport_county_rows": 36,
+   "straddling": {
+    "ATL": [
+     "13063",
+     "13121"
+    ],
+    "DFW": [
+     "48439",
+     "48113"
+    ],
+    "ORD": [
+     "17031",
+     "17043"
+    ],
+    "EWR": [
+     "34013",
+     "34039"
+    ],
+    "PHL": [
+     "42045",
+     "42101"
+    ],
+    "IAD": [
+     "51107",
+     "51059"
+    ]
+   },
+   "notes": {
+    "ATL": {
+     "tiger_name": "The William B Hartsfield Atlanta International",
+     "tiger_polygons": 3,
+     "grid_points": 7791,
+     "shares": {
+      "13063": 0.8271,
+      "13121": 0.1729
+     }
+    },
+    "DFW": {
+     "tiger_name": "Dallas Fort Worth International",
+     "tiger_polygons": 2,
+     "grid_points": 35619,
+     "shares": {
+      "48439": 0.6287,
+      "48113": 0.3713
+     }
+    },
+    "DEN": {
+     "tiger_name": "Denver Intl Arprt",
+     "tiger_polygons": 1,
+     "grid_points": 49941,
+     "shares": {
+      "08031": 1.0
+     }
+    },
+    "ORD": {
+     "tiger_name": "P Chicago Ohare International",
+     "tiger_polygons": 2,
+     "grid_points": 13662,
+     "shares": {
+      "17031": 0.8337,
+      "17043": 0.1663
+     }
+    },
+    "LAX": {
+     "tiger_name": "Los Angeles International",
+     "tiger_polygons": 1,
+     "grid_points": 7235,
+     "shares": {
+      "06037": 1.0
+     }
+    },
+    "CLT": {
+     "tiger_name": "Charlotte Douglas International Arprt",
+     "tiger_polygons": 1,
+     "grid_points": 7458,
+     "shares": {
+      "37119": 1.0
+     }
+    },
+    "MCO": {
+     "tiger_name": "Orlando Intl",
+     "tiger_polygons": 1,
+     "grid_points": 10481,
+     "shares": {
+      "12095": 1.0
+     }
+    },
+    "LAS": {
+     "tiger_name": "McCarran International",
+     "tiger_polygons": 1,
+     "grid_points": 4358,
+     "shares": {
+      "32003": 1.0
+     }
+    },
+    "PHX": {
+     "tiger_name": "Phoenix Sky Harbor International",
+     "tiger_polygons": 1,
+     "grid_points": 4453,
+     "shares": {
+      "04013": 1.0
+     }
+    },
+    "MIA": {
+     "tiger_name": "Miami International",
+     "tiger_polygons": 1,
+     "grid_points": 5670,
+     "shares": {
+      "12086": 1.0
+     }
+    },
+    "SEA": {
+     "tiger_name": "Seattle-Tacoma International",
+     "tiger_polygons": 1,
+     "grid_points": 4114,
+     "shares": {
+      "53033": 1.0
+     }
+    },
+    "IAH": {
+     "tiger_name": "George Bush Intercontinental",
+     "tiger_polygons": 1,
+     "grid_points": 24044,
+     "shares": {
+      "48201": 1.0
+     }
+    },
+    "JFK": {
+     "tiger_name": "John F Kennedy International",
+     "tiger_polygons": 1,
+     "grid_points": 9602,
+     "shares": {
+      "36081": 1.0
+     }
+    },
+    "EWR": {
+     "tiger_name": "Newark Liberty International Airport (Ewr)",
+     "tiger_polygons": 2,
+     "grid_points": 3580,
+     "shares": {
+      "34013": 0.5411,
+      "34039": 0.4589
+     }
+    },
+    "FLL": {
+     "tiger_name": "Ft Lauderdale Hollywood International",
+     "tiger_polygons": 1,
+     "grid_points": 3211,
+     "shares": {
+      "12011": 1.0
+     }
+    },
+    "MSP": {
+     "tiger_name": "Minneapolis-St Paul International",
+     "tiger_polygons": 1,
+     "grid_points": 6962,
+     "shares": {
+      "27053": 1.0
+     }
+    },
+    "SFO": {
+     "tiger_name": "San Francisco International",
+     "tiger_polygons": 1,
+     "grid_points": 4098,
+     "shares": {
+      "06081": 1.0
+     }
+    },
+    "DTW": {
+     "tiger_name": "Detroit Metropolitan Wayne International",
+     "tiger_polygons": 1,
+     "grid_points": 9852,
+     "shares": {
+      "26163": 1.0
+     }
+    },
+    "BOS": {
+     "tiger_name": "General Edward Lawrence Logan International",
+     "tiger_polygons": 1,
+     "grid_points": 3472,
+     "shares": {
+      "25025": 1.0
+     }
+    },
+    "SLC": {
+     "tiger_name": "Salt Lake City International",
+     "tiger_polygons": 1,
+     "grid_points": 13358,
+     "shares": {
+      "49035": 1.0
+     }
+    },
+    "PHL": {
+     "tiger_name": "Philadelphia International",
+     "tiger_polygons": 2,
+     "grid_points": 5437,
+     "shares": {
+      "42045": 0.7241,
+      "42101": 0.2759
+     }
+    },
+    "BWI": {
+     "tiger_name": "Baltimore-Washington International",
+     "tiger_polygons": 1,
+     "grid_points": 6449,
+     "shares": {
+      "24003": 1.0
+     }
+    },
+    "TPA": {
+     "tiger_name": "Tampa International",
+     "tiger_polygons": 1,
+     "grid_points": 5082,
+     "shares": {
+      "12057": 1.0
+     }
+    },
+    "SAN": {
+     "tiger_name": "San Diego International-Lindbergh Fld",
+     "tiger_polygons": 1,
+     "grid_points": 1445,
+     "shares": {
+      "06073": 1.0
+     }
+    },
+    "LGA": {
+     "tiger_name": "Laguardia",
+     "tiger_polygons": 1,
+     "grid_points": 1369,
+     "shares": {
+      "36081": 1.0
+     }
+    },
+    "MDW": {
+     "tiger_name": "Chicago Midway",
+     "tiger_polygons": 1,
+     "grid_points": 1525,
+     "shares": {
+      "17031": 1.0
+     }
+    },
+    "BNA": {
+     "tiger_name": "Nashville International",
+     "tiger_polygons": 1,
+     "grid_points": 8081,
+     "shares": {
+      "47037": 1.0
+     }
+    },
+    "IAD": {
+     "tiger_name": "Washington Dulles International",
+     "tiger_polygons": 2,
+     "grid_points": 21138,
+     "shares": {
+      "51107": 0.9184,
+      "51059": 0.0816
+     }
+    },
+    "DCA": {
+     "tiger_name": "Ronald Reagan Washington National",
+     "tiger_polygons": 1,
+     "grid_points": 1515,
+     "shares": {
+      "51013": 1.0
+     }
+    },
+    "AUS": {
+     "tiger_name": "Austin-Bergstrom Intl Arprt",
+     "tiger_polygons": 1,
+     "grid_points": 6844,
+     "shares": {
+      "48453": 1.0
+     }
+    }
+   }
+  }
+ },
+ "fits": {
+  "delay": {
+   "all": {
+    "records": 6714324,
+    "report_date_missing": 192119,
+    "negative_delay_dropped": 2114,
+    "over_60_days_dropped": 1913035,
+    "over_365_days": 693253,
+    "kept": 4607056,
+    "fit": {
+     "mean": 7.0437864448643275,
+     "shape": 0.3652895960732867,
+     "scale": 19.282745855841892,
+     "n": 4607056,
+     "mean_of_fitted_pmf_0_to_dmax": 6.4958141331324395,
+     "sample_mean_days": 6.491631532154156,
+     "sample_sd_days": 10.048223849143602,
+     "share_0_days": 0.3094698653543608,
+     "neg_log_lik": 12932041.059741005,
+     "converged": true,
+     "discretisation": "round",
+     "truncation_days": 60
+    },
+    "fit_floor": {
+     "mean": 7.224517983091175,
+     "shape": 0.46674613136218834,
+     "scale": 15.4784742660996,
+     "n": 4607056,
+     "mean_of_fitted_pmf_0_to_dmax": 6.491888832230304,
+     "sample_mean_days": 6.491631532154156,
+     "sample_sd_days": 10.048223849143602,
+     "share_0_days": 0.3094698653543608,
+     "neg_log_lik": 12891845.763146233,
+     "converged": true,
+     "discretisation": "floor",
+     "truncation_days": 60
+    },
+    "histogram_0_60": [
+     1425745,
+     414869,
+     347524,
+     325874,
+     301979,
+     271454,
+     179389,
+     141153,
+     112277,
+     85768,
+     99798,
+     135544,
+     66391,
+     54279,
+     50807,
+     45190,
+     37095,
+     34958,
+     32983,
+     30954,
+     29395,
+     27705,
+     25990,
+     18990,
+     17238,
+     16005,
+     14643,
+     14034,
+     13337,
+     13538,
+     10788,
+     11066,
+     11105,
+     10680,
+     9700,
+     9457,
+     9926,
+     8922,
+     9475,
+     9485,
+     9466,
+     8449,
+     8882,
+     9440,
+     9143,
+     9819,
+     7947,
+     6730,
+     4857,
+     4733,
+     4802,
+     3784,
+     3728,
+     3885,
+     3948,
+     3759,
+     4042,
+     4257,
+     3287,
+     3261,
+     3327
+    ]
+   },
+   "clin": {
+    "records": 4674565,
+    "report_date_missing": 0,
+    "negative_delay_dropped": 1905,
+    "over_60_days_dropped": 1389149,
+    "over_365_days": 555541,
+    "kept": 3283511,
+    "fit": {
+     "mean": 8.711892803048686,
+     "shape": 0.6805614565935156,
+     "scale": 12.801037611878904,
+     "n": 3283511,
+     "mean_of_fitted_pmf_0_to_dmax": 8.454422229639635,
+     "sample_mean_days": 8.457018112623956,
+     "sample_sd_days": 10.784706702446618,
+     "share_0_days": 0.10875523182349625,
+     "neg_log_lik": 10400195.66552946,
+     "converged": true,
+     "discretisation": "round",
+     "truncation_days": 60
+    },
+    "fit_floor": {
+     "mean": 9.093335867008298,
+     "shape": 0.8332036301223154,
+     "scale": 10.913701690994055,
+     "n": 3283511,
+     "mean_of_fitted_pmf_0_to_dmax": 8.458033037590658,
+     "sample_mean_days": 8.457018112623956,
+     "sample_sd_days": 10.784706702446618,
+     "share_0_days": 0.10875523182349625,
+     "neg_log_lik": 10446664.258883689,
+     "converged": true,
+     "discretisation": "floor",
+     "truncation_days": 60
+    },
+    "histogram_0_60": [
+     357099,
+     397176,
+     336460,
+     300923,
+     252778,
+     206355,
+     165411,
+     134231,
+     107481,
+     82251,
+     96219,
+     131900,
+     62177,
+     50314,
+     46873,
+     41992,
+     34100,
+     32192,
+     30780,
+     29022,
+     27648,
+     25895,
+     24418,
+     17626,
+     16176,
+     14948,
+     13543,
+     12947,
+     12431,
+     12866,
+     10174,
+     10339,
+     10398,
+     10061,
+     9198,
+     8969,
+     9470,
+     8537,
+     9121,
+     9144,
+     9068,
+     8053,
+     8520,
+     9019,
+     8721,
+     9428,
+     7527,
+     6251,
+     4369,
+     4303,
+     4410,
+     3441,
+     3417,
+     3574,
+     3622,
+     3448,
+     3699,
+     3899,
+     2988,
+     3028,
+     3083
+    ]
+   },
+   "no_clinical_date": {
+    "kept": 1323545,
+    "share_0_days": 0.8074119127041393
+   },
+   "column_counts": {
+    "records_earliest_dt_in_window": 6714324,
+    "cdc_report_dt_non_null": 6522205,
+    "onset_dt_non_null": 3445774,
+    "pos_spec_dt_non_null": 3043893
+   }
+  },
+  "weekday": {
+   "Mon": 0.552,
+   "Tue": 1.5795,
+   "Wed": 1.1758,
+   "Thu": 1.0488,
+   "Fri": 1.054,
+   "Sat": 1.0417,
+   "Sun": 0.5482,
+   "order": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "raw_median_ratio": [
+    0.5543,
+    1.586,
+    1.1807,
+    1.0531,
+    1.0584,
+    1.046,
+    0.5505
+   ],
+   "n_days_per_weekday": [
+    18,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "counties": 254,
+   "state_new_cases_in_window": 592181
+  },
+  "backlog": {
+   "weekly_probability": 0.046,
+   "events": 114,
+   "start_weekday_counts": {
+    "Mon": 0,
+    "Tue": 1,
+    "Wed": 10,
+    "Thu": 7,
+    "Fri": 4,
+    "Sat": 58,
+    "Sun": 34
+   },
+   "weekly_probability_runs_starting_mon_to_fri": 0.00888,
+   "events_starting_2021-02-10_to_2021-02-21_winter_storm": 19,
+   "eligible_county_days": 17346,
+   "county_weeks": 2478.0,
+   "eligible_counties": 226,
+   "counties": 254,
+   "hold_lengths": {
+    "3": 69,
+    "4": 18,
+    "5": 13,
+    "6": 13,
+    "7": 1
+   },
+   "runs_3_7_failing_release": {
+    "3": 329,
+    "4": 141,
+    "5": 77,
+    "6": 62,
+    "7": 24
+   },
+   "zero_runs_by_length_at_eligible_starts": {
+    "1": 1202,
+    "2": 991,
+    "3": 398,
+    "4": 159,
+    "5": 90,
+    "6": 75,
+    "7": 25,
+    "8": 18,
+    "9": 21,
+    "10": 10,
+    "11": 9,
+    "12": 11,
+    "13": 5,
+    "14": 4,
+    "15": 2,
+    "16": 1,
+    "17": 2,
+    "18": 1,
+    "19": 1,
+    "20": 3,
+    "21": 1,
+    "25": 1,
+    "28": 1,
+    "30": 1,
+    "39": 1
+   },
+   "counties_with_events": 60
+  },
+  "wastewater": {
+   "value": 0.6866,
+   "units": "natural log of concentration",
+   "n_sites": 79,
+   "n_samples": 1516,
+   "scope": "all sites: the archived concentration data have no Texas sample before 27 February 2022 (none in February to May 2021); the 2021 sites are in AZ, MO, MT, OR and WV",
+   "flag": "not Texas: Texas is absent from the 2021 data; a Texas 2024 sensitivity is given below",
+   "method": "per site: residuals of ln(pcr_conc_lin) from the centred 3-sample moving median (interior samples; one value per site and day), sd with ddof=1, sites with at least 5 residuals; value = median over sites",
+   "texas_sites_2021_feb_may": 0,
+   "all_sites_2021": {
+    "3sample": {
+     "median_site_sd": 0.6866,
+     "n_sites": 79,
+     "n_samples": 1516,
+     "iqr_site_sd": [
+      0.4881,
+      0.8823
+     ]
+    },
+    "7day": {
+     "median_site_sd": 0.4301,
+     "n_sites": 2,
+     "n_samples": 139,
+     "iqr_site_sd": [
+      0.3272,
+      0.5329
+     ]
+    },
+    "sites_in_extract": 84,
+    "samples_in_extract": 1538,
+    "jurisdictions": [
+     "az",
+     "mo",
+     "mt",
+     "or",
+     "wv"
+    ]
+   },
+   "sensitivity_texas_2024_feb_may": {
+    "3sample": {
+     "median_site_sd": 0.7581,
+     "n_sites": 25,
+     "n_samples": 968,
+     "iqr_site_sd": [
+      0.6635,
+      0.9632
+     ]
+    },
+    "7day": {
+     "median_site_sd": 0.6937,
+     "n_sites": 13,
+     "n_samples": 626,
+     "iqr_site_sd": [
+      0.5088,
+      0.9034
+     ]
+    },
+    "sites_in_extract": 31,
+    "samples_in_extract": 991,
+    "jurisdictions": [
+     "tx"
+    ]
+   },
+   "median3_scale_under_iid_normal_noise": 0.888,
+   "value_iid_normal_equivalent": 0.7732,
+   "value_log10": 0.2982
+  }
+ },
+ "raw_files": {
+  "2020_Gaz_counties_national.zip": {
+   "bytes": 141524,
+   "sha256": "02ef546e4c4f9c032c19616eabb9526caa016f778f41ede3b8c9755dacce20ef",
+   "mtime_utc": "2026-11-19T18:06:21Z"
+  },
+  "acs2016_2020_commuting_table1.xlsx": {
+   "bytes": 6082366,
+   "sha256": "1dbf52bede8af185ec487e193903e19332c9633cbb3da689afcc382fef7317ee",
+   "mtime_utc": "2026-11-19T18:06:21Z"
+  },
+  "bts_2ydv-qfge_top50_2021.csv": {
+   "bytes": 2871,
+   "sha256": "c4b9daa83e7c35d44709b08d1229e722b2316e6365f2b1420090f012125ecbe9",
+   "mtime_utc": "2026-11-19T18:19:46Z"
+  },
+  "bts_xnub-2sc4_air_largehub.csv": {
+   "bytes": 429561,
+   "sha256": "b399f8627ae3325b02e212d74008f4e54cfcff43ef4f9fa4f76bfd40cddf025f",
+   "mtime_utc": "2026-11-19T18:17:06Z"
+  },
+  "co-est2020-alldata.csv": {
+   "bytes": 4012355,
+   "sha256": "983708e1b68c8e7c4ecbef4d45137bea34ee286abe07662ccc0d6dfc6411fe83",
+   "mtime_utc": "2026-11-19T18:06:21Z"
+  },
+  "co-est2021-alldata.csv": {
+   "bytes": 645814,
+   "sha256": "684883133405a88edbd43156382ccd7771fe1d6608b7ea1b992cb28bb6d31c83",
+   "mtime_utc": "2026-11-19T18:06:21Z"
+  },
+  "meta_2ew6-ywp6.json": {
+   "bytes": 33798,
+   "sha256": "82bc6e8f129c300e78be94c9a55a3b90e7e7f20921cfd84aef408a18d4c42052",
+   "mtime_utc": "2026-11-19T18:06:22Z"
+  },
+  "meta_bts_2ydv-qfge.json": {
+   "bytes": 13349,
+   "sha256": "c1238db25439592644e387ccce5edab89de2264d407675cf5aac42277979b92b",
+   "mtime_utc": "2026-11-19T18:16:48Z"
+  },
+  "meta_bts_xnub-2sc4.json": {
+   "bytes": 33224,
+   "sha256": "9e3add0078f569785784e0f7db9165b8e353982ba0ccc95cf4404acdc1d9e026",
+   "mtime_utc": "2026-11-19T18:16:48Z"
+  },
+  "meta_g653-rqe2.json": {
+   "bytes": 12197,
+   "sha256": "7e1ec72af2386555c995fabeea1cd77f09f429945662ddd3dd6d055a85926b0a",
+   "mtime_utc": "2026-11-19T18:06:24Z"
+  },
+  "meta_n8mc-b4w4.json": {
+   "bytes": 40827,
+   "sha256": "4f83ba8ec74d983d6d1ff6158d51699576dc79700365e99621175b38d703ffa5",
+   "mtime_utc": "2026-11-19T18:06:21Z"
+  },
+  "meta_vbim-akqf.json": {
+   "bytes": 35496,
+   "sha256": "8cb4b4698616b37740fa735617ff790b83d6e3fe59a32d812324a743cd94e8f7",
+   "mtime_utc": "2026-11-19T18:06:21Z"
+  },
+  "nwss_conc_g653-rqe2_2021-01_2021-06.csv": {
+   "bytes": 221861,
+   "sha256": "fbe37729c1b34ef73695956a2d57e77df0bebc92e8a13aa5065f16f9a3f3680a",
+   "mtime_utc": "2026-11-19T18:07:38Z"
+  },
+  "nwss_conc_g653-rqe2_tx_2024-01-15_2024-06-15.csv": {
+   "bytes": 124328,
+   "sha256": "272818d881a1bb34d4900ff527adbd2d241bdf833118f0b62fccb80d393445ff",
+   "mtime_utc": "2026-11-19T18:33:07Z"
+  },
+  "nwss_metric_2ew6-ywp6_2021-03-15_2021-08-15.csv": {
+   "bytes": 2530333,
+   "sha256": "bb7d130a0bfa71a785bf7713f6f3d1f4f5c8c6853d2655972101ec5784ae892a",
+   "mtime_utc": "2026-11-19T18:07:40Z"
+  },
+  "nwss_metric_2ew6-ywp6_sites_alltime.csv": {
+   "bytes": 117650,
+   "sha256": "ceaf91bc33bf477f2ff7ca4c18cd1fba735d7aa432ef20a14bb754c4420e2655",
+   "mtime_utc": "2026-11-19T18:08:18Z"
+  },
+  "tiger2020/tl_2020_04_arealm.zip": {
+   "bytes": 893013,
+   "sha256": "a37e742939ec90b81d526aecc6911ca7df243a3fe188f8f57491456519822139",
+   "mtime_utc": "2026-11-19T18:24:39Z"
+  },
+  "tiger2020/tl_2020_06_arealm.zip": {
+   "bytes": 5435102,
+   "sha256": "9d2dcbb0ef09489b6f33c82349521797deeab27b31efe6ce2b8fce58ffc52a05",
+   "mtime_utc": "2026-11-19T18:24:39Z"
+  },
+  "tiger2020/tl_2020_08_arealm.zip": {
+   "bytes": 711286,
+   "sha256": "c075bf0e60219602c7883182866fd80c1885900861bc5b74e5328d3f567db46c",
+   "mtime_utc": "2026-11-19T18:24:39Z"
+  },
+  "tiger2020/tl_2020_12_arealm.zip": {
+   "bytes": 1254930,
+   "sha256": "b9f1acb090c2430ba2e12e0c5fc47527bf21f25831a571352628d56c25dce060",
+   "mtime_utc": "2026-11-19T18:24:40Z"
+  },
+  "tiger2020/tl_2020_13_arealm.zip": {
+   "bytes": 1073722,
+   "sha256": "ce98a4e05472d37736d5ef0e9453a2bc7be878f73ec755213e5a3608deb867a0",
+   "mtime_utc": "2026-11-19T18:24:40Z"
+  },
+  "tiger2020/tl_2020_17_arealm.zip": {
+   "bytes": 1675473,
+   "sha256": "489ee4f688b5ec4a0dfdf6cb0a4a5fd095f7806556720551483e4618d901feda",
+   "mtime_utc": "2026-11-19T18:24:41Z"
+  },
+  "tiger2020/tl_2020_24_arealm.zip": {
+   "bytes": 971996,
+   "sha256": "b03a6b7f10b6670950895997d80fbfe2ed534db8160517ddf46dade957b02918",
+   "mtime_utc": "2026-11-19T18:24:41Z"
+  },
+  "tiger2020/tl_2020_25_arealm.zip": {
+   "bytes": 633718,
+   "sha256": "79965e66dad04a2673cc193ae2bc8b2c347b58aa74ce19cd4613de4b0766aa71",
+   "mtime_utc": "2026-11-19T18:24:41Z"
+  },
+  "tiger2020/tl_2020_26_arealm.zip": {
+   "bytes": 811740,
+   "sha256": "083238e26e7341ed370f9c14e8e99da119d4202176bd66cd1e2cc7bce624e351",
+   "mtime_utc": "2026-11-19T18:24:42Z"
+  },
+  "tiger2020/tl_2020_27_arealm.zip": {
+   "bytes": 1572425,
+   "sha256": "83bc810ba6d81bb08d51e104e04765cb4f8526cf7e85e3d827cbfd2a348a9ef9",
+   "mtime_utc": "2026-11-19T18:24:42Z"
+  },
+  "tiger2020/tl_2020_32_arealm.zip": {
+   "bytes": 166857,
+   "sha256": "6d5db62507a8b8814d82d4526c0e43cc06a5baefc9e17f10e1974cab6b0683af",
+   "mtime_utc": "2026-11-19T18:24:43Z"
+  },
+  "tiger2020/tl_2020_34_arealm.zip": {
+   "bytes": 619941,
+   "sha256": "bef634dc11dd10de3d424d61f791638770946a9399aba26ff70334cd4a544fb4",
+   "mtime_utc": "2026-11-19T18:24:43Z"
+  },
+  "tiger2020/tl_2020_36_arealm.zip": {
+   "bytes": 1872364,
+   "sha256": "66e853c4be1b3447f68ecfaf5bbc5095846ccb19cc49caf854503d7aa5d11bb3",
+   "mtime_utc": "2026-11-19T18:24:43Z"
+  },
+  "tiger2020/tl_2020_37_arealm.zip": {
+   "bytes": 912639,
+   "sha256": "235fb2cad25dfb4a5f2b41a78bdbe8eba5ed45c175254c1880c7265df22c458d",
+   "mtime_utc": "2026-11-19T18:24:44Z"
+  },
+  "tiger2020/tl_2020_42_arealm.zip": {
+   "bytes": 1739122,
+   "sha256": "11f4e321bef205dd6dd15ab8b8773007a1644e441476d1d086ef5ffaf35283ef",
+   "mtime_utc": "2026-11-19T18:24:44Z"
+  },
+  "tiger2020/tl_2020_47_arealm.zip": {
+   "bytes": 1337118,
+   "sha256": "a8116a8efea3343b44e4dad7ab0aaec4e89afce563f1a2da0f9f57ea7d27934d",
+   "mtime_utc": "2026-11-19T18:24:45Z"
+  },
+  "tiger2020/tl_2020_48_arealm.zip": {
+   "bytes": 1970518,
+   "sha256": "10eec2b706b00a461f67a0a6613d01c40ec44e6b4ec105810913cc3275837d69",
+   "mtime_utc": "2026-11-19T18:24:45Z"
+  },
+  "tiger2020/tl_2020_49_arealm.zip": {
+   "bytes": 928035,
+   "sha256": "48198f68b03f5e93007531377cb3c6b7b2c7dda7e29320e517b67d0e14a43009",
+   "mtime_utc": "2026-11-19T18:24:45Z"
+  },
+  "tiger2020/tl_2020_51_arealm.zip": {
+   "bytes": 1296369,
+   "sha256": "dc4ff77d973db3bcd5b09d69891760f6d19a173727053d7a6e33d80a1036c8a3",
+   "mtime_utc": "2026-11-19T18:24:45Z"
+  },
+  "tiger2020/tl_2020_53_arealm.zip": {
+   "bytes": 1630747,
+   "sha256": "56c6d25a7122c10cc57ddffc32aa05bdfec0d651c32ac2b9ff34d0b13c34d9cd",
+   "mtime_utc": "2026-11-19T18:24:45Z"
+  },
+  "tiger2020/tl_2020_us_county.zip": {
+   "bytes": 80644766,
+   "sha256": "a490d33145b8cd308b0b53113d4bb31575b84a2b4cf6ec28fa5855be37559d8d",
+   "mtime_utc": "2026-11-19T18:24:39Z"
+  },
+  "time_series_covid19_confirmed_US.csv": {
+   "bytes": 17801222,
+   "sha256": "e8fe5837b1a7ce09e6187ef778bf69fdcfa9fcd7015b1ba597f248b0736d8cf3",
+   "mtime_utc": "2026-11-19T18:06:21Z"
+  },
+  "wiki/busiest_current.wikitext": {
+   "bytes": 36965,
+   "sha256": "5be927400741c91527111a97edba86e84a85c06fd2a792df04bd325cb0ea2e42",
+   "mtime_utc": "2026-11-19T18:18:07Z"
+  },
+  "wiki/busiest_oldid_1153261960.wikitext": {
+   "bytes": 114898,
+   "sha256": "742df6ba471aa3b78cdb28ee6d5125aa8b0a0731fff14fd84f355ed3e5319740",
+   "mtime_utc": "2026-11-19T18:19:15Z"
+  },
+  "wiki/busiest_oldid_1172214485.wikitext": {
+   "bytes": 116693,
+   "sha256": "f27793551454bcc5660d34e5eb8860cd8e3f3a82bf03c4f3becaf1113881bf2d",
+   "mtime_utc": "2026-11-19T18:19:00Z"
+  },
+  "wiki/hist_2023-06.html": {
+   "bytes": 128670,
+   "sha256": "fe757886a4dd398f2352b1662f1361bd993e67eee088cd0dfc093f9ac12f4ee2",
+   "mtime_utc": "2026-11-19T18:19:08Z"
+  },
+  "wiki/hist_2023-08.html": {
+   "bytes": 156242,
+   "sha256": "b1ffc7ae46ff2e11827424d2e140f4b356d273495873121c97ed300e7bf0541c",
+   "mtime_utc": "2026-11-19T18:18:53Z"
+  },
+  "cdc_case_delay/*.json": {
+   "files": 360,
+   "bytes": 2106938
+  }
+ },
+ "processed_files": {
+  "counties.csv": {
+   "bytes": 250345,
+   "sha256": "f9991619bb9d8b5ac90bb9a08dc829476f749c335e128e891e2dcc57ae7b1654"
+  },
+  "commuting_2016_2020.csv.gz": {
+   "bytes": 484169,
+   "sha256": "70f7cf21140ee5b212d2be06f681cc86a4b79d13b0850cf7d3a1c48577fa5ae3"
+  },
+  "jhu_confirmed_us_2020-12_2021-08.csv.gz": {
+   "bytes": 1418463,
+   "sha256": "27ff723aee61de0f0e5d28fce3adb3ed2846cdf1435d0afef611257b6f4a0412"
+  },
+  "jhu_negative_diffs_2020-12_2021-08.csv.gz": {
+   "bytes": 117373,
+   "sha256": "0ade7d799bb6b0dde42536f16e302ddabbe593f89619404ab541b02eb159b7ed"
+  },
+  "nwss_counties_2021.csv": {
+   "bytes": 8029,
+   "sha256": "e1112314ae3e315f52813952cce1379cc7531ef42b8a7a1d07cd809cca369dee"
+  },
+  "nwss_counties_alltime.csv": {
+   "bytes": 43514,
+   "sha256": "088282c1d5d8d3149de9d5589fd1f8db344e58e1cb2f29bfb84c6fc4890a5a9f"
+  },
+  "airport_counties_cy2021.csv": {
+   "bytes": 5619,
+   "sha256": "45bc65709a4e0fe174e565f311d61fa722566b7ee84ddbe24b3132e78736b3c9"
+  },
+  "reporting_params.json": {
+   "bytes": 27108,
+   "sha256": "d1a2bb9b7a562cdde0f44c0c943631820d8c26161e7d48596a7a57f3529273de"
+  }
+ }
+}

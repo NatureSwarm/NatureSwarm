@@ -1,5 +1,5 @@
 {
- "what": "Summary of the paper's run of the eight harder held-out NatureEnv missions (Supplementary Note 18): mean normalized score (0 to 1) over four models and three seeds, and paired differences with 95% intervals from a two-way cluster bootstrap over missions and models.",
+ "what": "Summary of the paper's run of the eight harder held-out NatureEnv missions (Supplementary Note 17): mean normalized score (0 to 1) over four models and three seeds, and paired differences with 95% intervals from a two-way cluster bootstrap over missions and models.",
  "episodes": 672,
  "seeds": [
   20,

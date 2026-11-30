@@ -1,9 +1,9 @@
 {
   "experiment": "natureenv-hard",
   "letter": "k",
-  "title": "NatureEnv: eight harder held-out missions (Supplementary Note 18)",
+  "title": "NatureEnv: eight harder held-out missions (Supplementary Note 17)",
   "reproduces": [
-    "Supplementary Note 18"
+    "Supplementary Note 17"
   ],
   "test_bed": "NatureEnv, eight harder held-out missions",
   "paper_run": "672 episodes (seven designs, four models, seeds 20 to 22), US$3.76 at list prices",

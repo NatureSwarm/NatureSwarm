@@ -6,3 +6,9 @@ per-file-ignores =
     # GEO and the map names of rescueenv/world.py are bound when the mission classes are cloned for a map with D
     # districts (Geometry.patch); the module-level imports of the same names serve the one-district case.
     natureswarm/rescueenv/span.py: F821, F811
+    # modules added in 2.0.0 keep the research code as it ran (release_sync.py); their unused names stay
+    natureswarm/pandemicenv/data.py: F841
+    natureswarm/pandemicenv/model.py: F401
+    natureswarm/rescueenv/r14_x2.py: F401
+    natureswarm/surgeenv/data.py: F401
+    natureswarm/surgeenv/designs.py: F401

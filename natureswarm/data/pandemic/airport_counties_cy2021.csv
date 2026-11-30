@@ -1,0 +1,37 @@
+airport_code,airport_name,state,county_fips,county_name,area_share,contains_reference_point,hub_cy2021,rank_cy2021,enplanements_cy2021,enplanements_2021_bts,reference_lat,reference_lon,tiger_airport_name
+ATL,Hartsfield–Jackson Atlanta International Airport,GA,13063,Clayton County,0.8271,True,L,1,36676010,36665770,33.63666667,-84.42777778,The William B Hartsfield Atlanta International
+ATL,Hartsfield–Jackson Atlanta International Airport,GA,13121,Fulton County,0.1729,False,L,1,36676010,36665770,33.63666667,-84.42777778,The William B Hartsfield Atlanta International
+DFW,Dallas/Fort Worth International Airport,TX,48439,Tarrant County,0.6287,True,L,2,30005266,30000592,32.89722222,-97.03777778,Dallas Fort Worth International
+DFW,Dallas/Fort Worth International Airport,TX,48113,Dallas County,0.3713,False,L,2,30005266,30000592,32.89722222,-97.03777778,Dallas Fort Worth International
+DEN,Denver International Airport,CO,08031,Denver County,1.0,True,L,3,28645527,28628494,39.86166667,-104.67305556,Denver Intl Arprt
+ORD,O'Hare International Airport,IL,17031,Cook County,0.8337,True,L,4,26350976,26360630,41.97694444,-87.90805556,P Chicago Ohare International
+ORD,O'Hare International Airport,IL,17043,DuPage County,0.1663,False,L,4,26350976,26360630,41.97694444,-87.90805556,P Chicago Ohare International
+LAX,Los Angeles International Airport,CA,06037,Los Angeles County,1.0,True,L,5,23663410,23628646,33.9425,-118.40805556,Los Angeles International
+CLT,Charlotte Douglas International Airport,NC,37119,Mecklenburg County,1.0,True,L,6,20900875,20889436,35.21361111,-80.94916667,Charlotte Douglas International Arprt
+MCO,Orlando International Airport,FL,12095,Orange County,1.0,True,L,7,19618838,19612255,28.42944444,-81.30888889,Orlando Intl
+LAS,Harry Reid International Airport,NV,32003,Clark County,1.0,True,L,8,19160342,18951062,36.08,-115.15222222,McCarran International
+PHX,Phoenix Sky Harbor International Airport,AZ,04013,Maricopa County,1.0,True,L,9,18940287,18909415,33.43416667,-112.01166667,Phoenix Sky Harbor International
+MIA,Miami International Airport,FL,12086,Miami-Dade County,1.0,True,L,10,17500096,17347798,25.79527778,-80.29,Miami International
+SEA,Seattle–Tacoma International Airport,WA,53033,King County,1.0,True,L,11,17430195,17385171,47.45,-122.31166667,Seattle-Tacoma International
+IAH,George Bush Intercontinental Airport,TX,48201,Harris County,1.0,True,L,12,16242821,16231716,29.98444444,-95.34138889,George Bush Intercontinental
+JFK,John F. Kennedy International Airport,NY,36081,Queens County,1.0,True,L,13,15273342,15298439,40.64,-73.77861111,John F Kennedy International
+EWR,Newark Liberty International Airport,NJ,34013,Essex County,0.5411,True,L,14,14514049,14507261,40.6925,-74.16861111,Newark Liberty International Airport (Ewr)
+EWR,Newark Liberty International Airport,NJ,34039,Union County,0.4589,False,L,14,14514049,14507261,40.6925,-74.16861111,Newark Liberty International Airport (Ewr)
+FLL,Fort Lauderdale–Hollywood International Airport,FL,12011,Broward County,1.0,True,L,15,13598994,13583261,26.07166667,-80.14972222,Ft Lauderdale Hollywood International
+MSP,Minneapolis–Saint Paul International Airport,MN,27053,Hennepin County,1.0,True,L,16,12211409,12187341,44.88194444,-93.22166667,Minneapolis-St Paul International
+SFO,San Francisco International Airport,CA,06081,San Mateo County,1.0,True,L,17,11725347,11725536,37.61888889,-122.37555556,San Francisco International
+DTW,Detroit Metropolitan Airport,MI,26163,Wayne County,1.0,True,L,18,11517696,11498633,42.2125,-83.35333333,Detroit Metropolitan Wayne International
+BOS,Logan International Airport,MA,25025,Suffolk County,1.0,True,L,19,10909817,10917523,42.36305556,-71.00638889,General Edward Lawrence Logan International
+SLC,Salt Lake City International Airport,UT,49035,Salt Lake County,1.0,True,L,20,10795906,10783765,40.78833333,-111.97777778,Salt Lake City International
+PHL,Philadelphia International Airport,PA,42045,Delaware County,0.7241,True,L,21,9820222,9792156,39.87194444,-75.24055556,Philadelphia International
+PHL,Philadelphia International Airport,PA,42101,Philadelphia County,0.2759,False,L,21,9820222,9792156,39.87194444,-75.24055556,Philadelphia International
+BWI,Baltimore/Washington International Airport,MD,24003,Anne Arundel County,1.0,True,L,22,9253561,9176706,39.17583333,-76.66888889,Baltimore-Washington International
+TPA,Tampa International Airport,FL,12057,Hillsborough County,1.0,True,L,23,8847197,8800090,27.97555556,-82.53333333,Tampa International
+SAN,San Diego International Airport,CA,06073,San Diego County,1.0,True,L,24,7836360,7808782,32.73361111,-117.18972222,San Diego International-Lindbergh Fld
+LGA,LaGuardia Airport,NY,36081,Queens County,1.0,True,L,25,7827307,7847030,40.77722222,-73.8725,Laguardia
+MDW,Midway International Airport,IL,17031,Cook County,1.0,True,L,26,7680617,7669456,41.78583333,-87.7525,Chicago Midway
+BNA,Nashville International Airport,TN,47037,Davidson County,1.0,True,L,27,7594049,7577165,36.12444444,-86.67805556,Nashville International
+IAD,Washington Dulles International Airport,VA,51107,Loudoun County,0.9184,True,L,28,7227875,7188307,38.9475,-77.46,Washington Dulles International
+IAD,Washington Dulles International Airport,VA,51059,Fairfax County,0.0816,False,L,28,7227875,7188307,38.9475,-77.46,Washington Dulles International
+DCA,Ronald Reagan Washington National Airport,VA,51013,Arlington County,1.0,True,L,29,6731737,6731997,38.85138889,-77.03777778,Ronald Reagan Washington National
+AUS,Austin–Bergstrom International Airport,TX,48453,Travis County,1.0,True,L,30,6666215,6656778,30.19444444,-97.67,Austin-Bergstrom Intl Arprt

@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "natureswarm"
-version = "1.0.0"
-description = "Nature-inspired coordination for multi-agent systems of language models: test beds, designs and experiments"
+version = "2.0.0"
+description = "Nature-inspired coordination for multi-agent systems of language models: a library for any task, and the test beds, designs and experiments of the paper"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Kunlun Zhu" }]
-keywords = ["multi-agent systems", "large language models", "swarm intelligence", "collective behaviour", "coordination"]
+keywords = ["multi-agent systems", "LLM agents", "epidemic response", "large language models", "swarm intelligence", "collective behaviour", "coordination"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
@@ -26,6 +26,7 @@ dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",
     "requests>=2.31",
+    "pandas>=2.0",          # PandemicEnv reads its data with pandas
 ]
 
 [project.optional-dependencies]
@@ -36,7 +37,8 @@ dev = ["pytest>=7.0", "flake8>=7.0", "build>=1.0"]
 natureswarm = "natureswarm.cli:main"
 
 [tool.setuptools]
-packages = ["natureswarm", "natureswarm.natureenv", "natureswarm.rescueenv", "natureswarm.textenv",
+packages = ["natureswarm", "natureswarm.core", "natureswarm.natureenv", "natureswarm.rescueenv", "natureswarm.textenv",
+            "natureswarm.pandemicenv", "natureswarm.surgeenv", "natureswarm.data.pandemic", "natureswarm.data.pandemic.calibration",
             "natureswarm.experiments", "natureswarm.viz", "natureswarm.data", "natureswarm.data.read_padding",
             "natureswarm.configs"]
 
@@ -45,6 +47,8 @@ packages = ["natureswarm", "natureswarm.natureenv", "natureswarm.rescueenv", "na
 
 [tool.setuptools.package-data]
 "natureswarm.data" = ["*.csv", "*.json"]
+"natureswarm.data.pandemic" = ["*.csv", "*.json", "README.md"]
+"natureswarm.data.pandemic.calibration" = ["*.json"]
 "natureswarm.data.read_padding" = ["*"]
 "natureswarm.configs" = ["*.json"]
 

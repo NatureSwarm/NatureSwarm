@@ -1,12 +1,12 @@
-"""(b) RescueEnv: growing teams, 8 to 128 drones and up to 1,024 (paper Fig. 2d, 2f, 2g).
+"""(b) RescueEnv: growing teams, 8 to 128 drones and up to 1,024 (paper Fig. 2f; Fig. 3d, 3e).
 
 A team of N drones works in N / 8 districts, each a copy of the standard world with its own fire, victims and base;
 the base stations form one network, so the coordinator hears and orders every drone at every size. Two worlds:
 simple (clustered victims) and complex (wildfire, half the victims trapped, six more appearing at time step 25).
 
-  --range small    8, 16, 32, 64, 128 drones; the three smaller models run every design (Fig. 2d; seeds 0-2)
+  --range small    8, 16, 32, 64, 128 drones; the three smaller models run every design (Fig. 3e; seeds 0-2)
   --range large    128, 256, 512, 1,024 drones; Gemini 4 Argon's coordinator against response-threshold drones and
-                   neighbour-only NatureSwarm (reports fade after 10 time steps) run by Gemini 2.5 Flash-Lite (Fig. 2g)
+                   neighbour-only NatureSwarm (reports fade after 10 time steps) run by Gemini 2.5 Flash-Lite (Fig. 2f)
 
 Designs of the small range: coordinator, its matched control (district options and a decision at every time step),
 response-threshold drones, team-wide and neighbour-only NatureSwarm, bee, solitary and the two-level coordinator.

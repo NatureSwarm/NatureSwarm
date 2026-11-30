@@ -1,9 +1,9 @@
 {
   "experiment": "text-task",
   "letter": "i",
-  "title": "Text task on a ring of agents (Fig. 5e)",
+  "title": "Text task on a ring of agents (Supplementary Note 6)",
   "reproduces": [
-    "Fig. 5e"
+    "Supplementary Note 6"
   ],
   "test_bed": "text task: theft cases on a ring of 4 to 64 agents",
   "paper_run": "3,082 episodes, US$14.90; replication without generator cues (--clean): 3,456 episodes, US$13.25",

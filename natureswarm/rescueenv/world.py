@@ -167,6 +167,9 @@ def fire_timeline(cfg, seed: int) -> np.ndarray:
     return ign
 
 
+SITE_SPACING = 4    # least Chebyshev distance between victim sites (the shared-area study's 64-drone worlds use 3)
+
+
 def make_sites(cfg, seed: int, ign: np.ndarray, rubble: np.ndarray):
     """Victim sites: clusters of several victims and single victims, spread over the map at least 4 cells apart
     and at least 4 cells from base; no site starts inside the fire's first ten ticks. A share of the victims is
@@ -177,7 +180,7 @@ def make_sites(cfg, seed: int, ign: np.ndarray, rubble: np.ndarray):
     def spot(lo: int, hi: int):
         for _ in range(5000):
             p = (rng.randint(-R + 1, R - 1), rng.randint(-R + 1, R - 1))
-            if not lo <= cheb(p, (0, 0)) <= hi or any(cheb(p, q) < 4 for q in taken):
+            if not lo <= cheb(p, (0, 0)) <= hi or any(cheb(p, q) < SITE_SPACING for q in taken):
                 continue
             if ign[ix(p)] < cfg.fire_start + 10:
                 continue

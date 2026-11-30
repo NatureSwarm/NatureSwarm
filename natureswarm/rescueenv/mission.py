@@ -42,6 +42,7 @@ HEAT_COST = 6           # path planning: a step into a cell next to the flames c
 TASKS = ("search", "rescue", "relay")
 SITE_SRC = {"self", "mate", "base"}
 CHANNEL_SRC = {"bee": {"advert"}, "flock": {"neighbour"}, "school": {"neighbour"}, "broadcast": {"message"},
+               "board": {"message"},
                "firefly": {"message"}, "threshold": {"base"}, "slime": {"link"}, "ant": set(), "wolf": set(),
                "solitary": set(), "hierarchy": {"base"}}
 
@@ -372,7 +373,7 @@ class RescueMission:
                         del self.tubes[sid]
                 elif p == 0:
                     del self.tubes[sid]
-        if kind in ("broadcast", "firefly"):
+        if kind in ("broadcast", "firefly", "board"):
             for d in self.drones:
                 d.inbox = [m for m in d.inbox if t - m[0] <= self.cfg.inbox_ticks]
         if kind == "firefly":
@@ -564,6 +565,8 @@ class RescueMission:
                 if sid is not None and sid not in offered:
                     offered.add(sid)
                     places.append(("site", (sid, self.sites[sid].pos, "message"), self.goto_label(d, sid, "message", f"drone {a}")))
+        elif kind == "board":
+            text = self.board_text(d, t, places, offered)
         elif kind == "threshold":
             text = self.threshold_text(d, t, places, offered)
         elif kind == "wolf":
@@ -742,6 +745,8 @@ class RescueMission:
                     ask = f"SIGNAL: <0-10, how strongly you mark the trail to the site {place(k.pos)}>\n"
             if self.org.kind == "broadcast":
                 want, ask = True, ask + "MESSAGE: <one short sentence for the drones connected to you>\n"
+            if self.org.kind == "board":
+                want, ask = True, ask + "MESSAGE: <one short sentence for the message board, which every drone reads>\n"
             if self.org.kind == "firefly" and d.budget > 0:
                 want, ask = True, ask + "MESSAGE: <one short report for the team, or NONE to stay silent>\n"
             body = (f"Tick {t} of {self.cfg.ticks}. Battery: {int(d.battery)} ticks of flight left.\n"
@@ -761,6 +766,48 @@ class RescueMission:
                                  choice[1][2] if choice[0] == "site" else "", int(out.get("parsed", True))))
             self.post(d, out, ad, mk, t)
             self.assign(d, choice, t)
+            if self.org.kind == "board":
+                self.board_post(d, out, t)
+
+    # ================================================================ message board (round 39)
+    def board_post(self, d: Drone, out: dict, t: int):
+        """Message board (round 39, rescueenv/orgs.py "board"): after its decision a drone posts on the board its new
+        task, the victim site it sees itself nearest to it (if any) and the short message its model wrote. The board
+        is the shared store of the radio network: every drone connected to the poster receives the post (in the
+        district worlds the base network reaches every drone). Posts older than inbox_ticks leave the board."""
+        msg = (out.get("message") or "").strip() or "(no text)"
+        focus = [(cheb(d.pos, k.pos), sid) for sid, k in d.known.items() if k.src == "self" and k.waiting > 0]
+        sid = min(focus)[1] if focus else None
+        about = ""
+        if sid is not None:
+            k = d.known[sid]
+            about = f"; at the site {place(k.pos)} it sees {self.counts_text(k.normal, k.trapped)}"
+        post = (t, d.aid, sid, f"{self.status(d)}{about}", msg[:160])
+        self.counts["messages"] += 1
+        for o in self.drones:
+            if self.same_net(d, o):
+                o.inbox.append(post)
+                self.counts["deliveries"] += 1
+
+    def board_text(self, d: Drone, t: int, places: list, offered: set) -> str:
+        """Every post on the board that this drone can read: the latest post of each drone in the last inbox_ticks
+        ticks, newest first (org.show > 0 keeps only that many, the capped board). Each posted site is an option."""
+        latest = {}
+        for m in d.inbox:
+            if t - m[0] <= self.cfg.inbox_ticks and m[1] != d.aid and (m[1] not in latest or m[0] >= latest[m[1]][0]):
+                latest[m[1]] = m
+        posts = sorted(latest.values(), key=lambda m: (-m[0], m[1]))
+        if self.org.show:
+            posts = posts[:self.org.show]
+        if not posts:
+            return f"The message board has no posts from the last {self.cfg.inbox_ticks} ticks.\n"
+        lines = [f"- drone {a} at tick {tk}, {status}: {msg}" for tk, a, sid, status, msg in posts]
+        for tk, a, sid, status, msg in posts:
+            if sid is not None and sid not in offered:
+                offered.add(sid)
+                places.append(("site", (sid, self.sites[sid].pos, "message"), self.goto_label(d, sid, "message", f"drone {a}")))
+        shown = "" if not self.org.show else f", the {len(posts)} newest"
+        return f"Message board ({len(posts)} posts from the last {self.cfg.inbox_ticks} ticks{shown}):\n" + "\n".join(lines) + "\n"
 
     def post(self, d: Drone, out: dict, ad, mk, t: int):
         """What a drone's decision puts into its channel: an advertisement, a trail, a message or a report."""

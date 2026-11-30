@@ -15,8 +15,17 @@ names, and `natureswarm designs` prints the table from the code.
 | bee | `bee` | `bee` | same |
 | ant | `ant` | `ant` | same |
 | flock | `flock` | `flock` | same |
-| shared board | `shared-board` | `board` | `natureenv/common.py`; under slow links `rescueenv/realtime.py` |
+| message board (NatureEnv; the base-station board under slow links) | `shared-board` | `board` | `natureenv/common.py`; under slow links `rescueenv/realtime.py` |
 | response-threshold drones | `response-threshold` | `threshold2-v2` | `rescueenv/fixes.py` |
+| message board (RescueEnv, round 39) | `board` in `natureswarm run rescue --design board` | `board` | `rescueenv/orgs.py`, `rescueenv/mission.py` (`board_post`, `board_text`) |
+| message board (PandemicEnv) | `board-all` | `board-all` | `pandemicenv/designs_board.py` (`GlobalBoard`) |
+| district coordinators | | `district-coord` | `rescueenv/district_coord.py` |
+| consensus-based auction | | `auction` | `rescueenv/auction.py` |
+| NatureSwarm with a coordinator (study X-2, Fig. 2d,e) | | `natureswarm-frozen-coord` | `rescueenv/r14_x2.py` (`FrozenCoordRescue`) |
+| NatureSwarm, default setting (neighbour sharing, fading after 10 time steps) | `natureswarm-neighbour-fade10` | `mosaic-11101-con-f10` | `rescueenv/evo_regimes.py`, `rescueenv/mosaic_adapt.py` (`make_con_f10`) |
+| NatureSwarm with network-wide sharing | `natureswarm` | `roost-v1` (RescueEnv), `roost-v3` (NatureEnv) | `rescueenv/roost.py`, `natureenv/roost.py` |
+| NatureSwarm in PandemicEnv (general alerts by case load) | `swarm4` | `swarm4` | `pandemicenv/designs_v4.py` (`Swarm4`) |
+| state coordinator (PandemicEnv) | `coordinator` | `coordinator` | `pandemicenv/designs.py` (`Coordinator`) |
 | response-threshold drones, first build | `response-threshold-original` | `threshold` | `rescueenv/orgs.py` |
 | wolf, school, slime, firefly | the same names | the same names | `rescueenv/orgs.py`, `rescueenv/mission.py` |
 | team-wide NatureSwarm | `natureswarm` | `roost-v1` (RescueEnv), `roost-v3` (NatureEnv) | `rescueenv/roost.py`, `natureenv/roost.py` |
@@ -67,7 +76,7 @@ other drones' reports fade (0 = never). `mosaic-11101-net-f0` is team-wide Natur
 |---|---|
 | `natureenv/nest.py`, `forage.py`, `migrate.py`, `missions.py`, `common.py`, `run.py` | NatureEnv's 24 missions, the designs, the reply parser and the grid runner |
 | `natureenv/classic.py` | rule-based NatureEnv agents |
-| `natureenv/hard.py` | the eight harder held-out missions of NatureEnv (Supplementary Note 18) and their rule-based policy |
+| `natureenv/hard.py` | the eight harder held-out missions of NatureEnv (Supplementary Note 17) and their rule-based policy |
 | `natureenv/roost.py`, `router.py`, `router_veto.py` | NatureSwarm in NatureEnv; the earlier switching design |
 | `natureenv/fixes.py` | corrected bee, ant and flock designs |
 | `natureenv/scaling.py`, `span.py` | NatureEnv with 10 to 200 agents; the two-level coordinator |

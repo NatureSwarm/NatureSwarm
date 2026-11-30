@@ -15,7 +15,7 @@ NatureSwarm: Nature-Inspired Coordination for Multi-Agent Systems of Language Mo
 </h1>
 
 <p align="center">
-Three test beds, every design and every experiment of the paper: where a central coordinator reaches its limits, teams of language-model agents coordinate as honeybee swarms, ant colonies and bird flocks do.
+A library that puts the coordination mechanisms of animal collectives into teams of language-model agents, on any task, and the three test beds, designs and experiments of the paper.
 </p>
 
 <div align="center">
@@ -67,25 +67,79 @@ Three test beds, every design and every experiment of the paper: where a central
 
 ## Overview
 
-Multi-agent systems of large language models are growing from a few agents to thousands. Many rely on a
-**coordinator**, one agent that reads every report and gives every order, whereas honeybee swarms, ant colonies and
-bird flocks coordinate through local interactions, with no one directing the whole. This repository holds the code of
-the paper *"Nature-inspired coordination helps multi-agent language-model systems where central control reaches its
-limits"*: three test beds with up to 1,024 agents, the designs built on mechanisms of natural collectives,
-**NatureSwarm**, a decentralized design that combines several of these mechanisms, the eleven experiments of the
-paper, and a viewer that replays recorded episodes.
+Multi-agent systems of large language models are growing from a few agents to thousands, and many rely on a
+**central coordinator**: one agent that reads every report and gives every order. Animal groups coordinate without
+one. Birds in a flock attend to a few neighbours, honeybee scouts recruit only to nest sites they have inspected, and
+ants mark finished work with trails that fade. This repository holds two things:
 
-**Contents:** [Core design](#core-design) · [News](#news-and-updates) · [Setup](#setup) · [Quick start](#quick-start) ·
+- **NatureSwarm as a library for any task.** Describe your environment in six methods, and NatureSwarm, a central
+  coordinator, a message board and solitary agents run on it, with a language model or without one. A search chooses
+  NatureSwarm's mechanisms for your task on development worlds and tests the choice on new ones.
+- **Everything behind the paper** *"Nature-inspired coordination helps multi-agent language-model systems where
+  central control reaches its limits"*: three test beds with up to 1,024 agents (collective decisions of animal
+  groups, a drone rescue and an epidemic response), every design, every experiment and the scripts that draw the
+  figures, and a viewer that replays recorded episodes.
+
+**Contents:** [Ways to use this repository](#ways-to-use-this-repository) ·
+[NatureSwarm on your own task](#natureswarm-on-your-own-task) · [Core design](#core-design) ·
+[News](#news-and-updates) · [Setup](#setup) · [Quick start](#quick-start) ·
 [Check before you run](#check-before-you-run) · [Evaluation modes](#evaluation-modes) ·
 [Reading the scores](#reading-the-scores) · [Watching a run](#watching-a-run) ·
 [Reproducing the paper](#reproducing-the-paper) · [Customization](#customization) ·
 [Results at a glance](#results-at-a-glance) · [Repository layout](#repository-layout) · [Team](#team) ·
 [Citation](#citation)
 
+## Ways to use this repository
+
+| You want to | Start here | Needs |
+|---|---|---|
+| put NatureSwarm on your own multi-agent task and let it choose its mechanisms | [docs/use_in_your_project.md](docs/use_in_your_project.md), `examples/custom_task.py` | Python; a model key for language-model agents |
+| compare a central coordinator, a message board and NatureSwarm on a task | `natureswarm compare` | nothing for model-free agents |
+| rerun an experiment of the paper or redraw a figure | [REPRODUCE.md](REPRODUCE.md), [paper/README.md](paper/README.md) | Python; keys and a budget for model runs; the data deposit for redrawing |
+| extend the paper's test beds with a design or a mission | [docs/customization.md](docs/customization.md) | Python |
+| watch recorded episodes | `natureswarm view` | a browser |
+
+## NatureSwarm on your own task
+
+```python
+from natureswarm.core import Task, Option, Fact, StepResult, SwarmConfig, compare, search
+
+class MyTask(Task):                      # six methods: agents, describe, observe, options, step, score
+    ...                                  # (complete examples: natureswarm/core/toy.py, examples/custom_task.py)
+
+# 1. compare organizations on your task (model=None: model-free agents, no key)
+compare(MyTask, {c.label(): (lambda c=c: c.build("gemini-2.5-flash-lite")) for c in
+                 [SwarmConfig.natureswarm(), SwarmConfig.central(), SwarmConfig.board()]}, seeds=range(5))
+
+# 2. let NatureSwarm choose its mechanisms on development seeds, then keep the choice
+result = search(MyTask, dev_seeds=range(4), model="gemini-2.5-flash-lite", max_episodes=60)
+result.best.save("my_task.natureswarm.json")
+```
+
+```bash
+natureswarm compare grid-rescue --seeds 0-9                                      # a built-in task, no key
+natureswarm adapt my_pkg.my_task:MyTask --model gemini-2.5-flash-lite \
+    --propose-with gemini-2.5-flash --dev-seeds 0-3 --test-seeds 100-103 --out my_task.natureswarm.json
+```
+
+An agent under NatureSwarm decides only for itself, from what it sees and from a record that the task's mechanisms
+build: finished work leaves its options (stigmergy), records pass between neighbours (flocks), second-hand reports
+count once enough agents saw them first hand (honeybee scouts), tasks are taken up by response thresholds (social
+insects), and a coordinator, if there is one, is followed only while it serves the agents promptly. The mechanisms
+are chosen once for each task; while the team runs, every agent keeps deciding from what it currently knows. See
+[docs/use_in_your_project.md](docs/use_in_your_project.md) for the interface, the mechanisms, the search and its
+cost, and [docs/architecture.md](docs/architecture.md) for how the library is organized.
+
+On the small rescue task that ships with the library, with 32 drones run by Gemini 2.5 Flash-Lite (three seeds),
+NatureSwarm rescued 91% to 100% of the people, the central coordinator 31% to 92%, solitary drones 47% to 74% and a
+message board 24% to 31%, whose drones left most of the map unsearched
+([docs/use_in_your_project.md](docs/use_in_your_project.md#a-run-with-a-language-model)).
+
 ## Core design
 
-A coordinator gathers the team's reports in one place. NatureSwarm keeps no such place: every agent carries a record
-of the team's finds, relays it, and decides for itself.
+The paper compares a central coordinator with designs that each use one mechanism of an animal collective, with a
+message board that every agent reads, and with NatureSwarm, which adopts such mechanisms by task and follows a
+coordinator only while it serves the team promptly.
 
 <p align="center">
   <img src="assets/overview.png" alt="Overview of the study: from natural collectives to coordination mechanisms, the three test beds, and NatureSwarm" width="88%">
@@ -96,41 +150,39 @@ of the team's finds, relays it, and decides for itself.
 | Test bed | Task | Size | Score |
 |---|---|---|---|
 | **NatureEnv** | 24 missions from field biology in four families: nest-site selection (bees), foraging and trails (ants), competition between colonies, migration (birds); plus eight harder held-out missions | teams of about ten agents | the mission's score, normalized to 0 to 100 |
-| **RescueEnv** | drones search a burning area and rescue victims; one base with 8 drones, or districts of eight drones each | 8 to 1,024 drones | victims rescued (%) |
-| **Text task** | agents on a ring hold documents of theft cases and answer who did it | 4 to 64 agents | cases answered correctly (%) |
+| **RescueEnv** | drones search a burning area and rescue victims; one base with 8 drones, or districts of eight drones each; disruptions (false reports, radio loss, a silent base) and simulated time | 8 to 1,024 drones | victims rescued (%) |
+| **PandemicEnv** | a variant 1.8 times as transmissible as the resident strain spreads along commuting links around Dallas; county health departments place testing teams and raise alerts for 90 days, built from public data | 16 to 1,024 counties | infections averted (%), of the variant and of all infections |
+
+The text task of the Supplementary Information (agents on a ring answer who committed a theft) is also included.
 
 **Designs** (`natureswarm designs`, [docs/designs.md](docs/designs.md))
 
 | Design | Borrowed from | Whom an agent hears from, and who decides |
 |---|---|---|
-| `coordinator` | central control | one agent reads every report and gives every order; the baseline of every comparison |
-| `bee` | honeybee swarms: waggle dance, quorum, stop signal | agents advertise what they inspected themselves; recruits inspect before they commit |
-| `ant` | ant colonies: trail pheromones | agents leave anonymous marks that are reinforced by use and evaporate |
-| `flock` | bird flocks: alignment with nearest neighbours | each agent sees the choices of its nearest neighbours |
-| `response-threshold` | division of labour in social insects | each drone takes a task when its stimulus passes the drone's own threshold |
-| `natureswarm` and its forms | several of the above, combined | every agent carries the team's record and decides for itself |
+| central coordinator (`coordinator`) | central control | one agent reads every report and, in one reply, gives every idle agent its order |
+| district and two-level coordinators | management | a coordinator per district, under a top coordinator or alone |
+| consensus-based auction | multi-robot task allocation, no language model | each group of drones connected by radio pools its records and assigns its idle drones as such auctions converge, the nearest pair of drone and task first |
+| message board (`board`) | shared message pools of LLM multi-agent systems | every agent posts what it is doing and what it sees, reads every post and decides for itself |
+| bee, ant, flock, response threshold, and four more | honeybees, ants, birds, social insects, fish, wolves, slime moulds, fireflies | each design uses one mechanism of one collective |
+| **NatureSwarm** (`natureswarm`) | several of the above, chosen by task | every agent decides for itself from a record the task's mechanisms build |
 
-**NatureSwarm's modules**, each matched to one way in which gathering a team's reports in one place can fail
+**NatureSwarm in each test bed**
 
-| Module | Borrowed from |
+| Test bed | Mechanisms, chosen on development worlds before testing |
 |---|---|
-| a record of the team's finds that every agent carries and relays, with no central store | ravens at a communal roost can learn from roost-mates where food is |
-| reports state what their sender saw | bees dance only for sites they inspected |
-| newer reports replace older ones | stop signals of honeybees; evaporating trails |
-| scouts recheck a site before the team commits | quorum sensing at a nest site |
-| a drone waiting at a trapped victim calls a second drone | wolves need several hunters for large prey |
-| relay only between radio neighbours (large teams) | each starling tracks its six or seven nearest neighbours |
-| fading: another drone's report stops being offered after 10 or 20 time steps (large teams) | the trail pheromones of ants evaporate |
-
-NatureSwarm comes in three forms: **team-wide** (`natureswarm`), **neighbour-only** (`natureswarm-neighbour`,
-`natureswarm-neighbour-fade10`) and **adaptive** (`natureswarm-adaptive`), which begins with a coordinator in charge
-and hands control to NatureSwarm when the team observes signs that the coordinator is overloaded or has failed.
+| RescueEnv (default setting) | each drone keeps a record of the areas already searched (stigmergy) and of first-hand reports, and passes it only to neighbours in radio range (flocks); other drones' reports fade after 10 time steps; a drone waiting at a trapped victim calls a second drone (wolves). The network-wide setting passes records through the whole radio network |
+| RescueEnv with a coordinator | the team follows a coordinator while it serves the drones promptly and decides alone once nine idle drones wait, half of a reply's orders cannot be used or the base is silent for six time steps (honeybee foragers that wait too long to unload) |
+| PandemicEnv | counties call partners on first-hand findings, keep a map of where they have already tested, and raise general alerts by response thresholds paced by a shared budget |
+| NatureEnv | first-hand evidence, quorum, rechecks, fading and pooled headings, per mission family |
 
 ## News and updates
 
-- **[2026.11.17]** Release 1.0.0, the submission release: the three test beds, all designs, experiments (a) to (k)
-  with offline smoke runs, the harder held-out missions of NatureEnv, `natureswarm report`, traces written by a run
-  (`--trace`), GIF and MP4 export, and the episode viewer with 17 recorded episodes. See [CHANGELOG.md](CHANGELOG.md).
+- **[2026.11.30]** Release 2.0.0: NatureSwarm as a library for any task (`natureswarm.core`, `natureswarm compare`,
+  `natureswarm adapt`), PandemicEnv and the hospital-transfer task, the message board, the district coordinators and
+  the auction, the studies added since 1.0.0, the scripts that produced the paper's results and draw its figures
+  (`paper/`), and a reproduction guide for the current version of the paper. See [CHANGELOG.md](CHANGELOG.md).
+- **[2026.11.17]** Release 1.0.0, the submission release: NatureEnv, RescueEnv and the text task, all designs,
+  experiments (a) to (k) with offline smoke runs, `natureswarm report`, GIF and MP4 export, and the episode viewer.
 - Project page with the demo video and a hosted episode viewer: <https://natureswarm.github.io>. The link to the
   paper will be added to the badge above when the paper is public.
 
@@ -218,6 +270,20 @@ With a language model (a key is needed; about US$0.01 and 30 seconds):
 natureswarm run rescue --design natureswarm-neighbour --world simple --drones 8 --model gemini-2.5-flash-lite
 ```
 
+An epidemic response in PandemicEnv, with the detection program of the paper's study P6 (no model, about 3 seconds):
+
+```bash
+natureswarm run pandemic --design detect --counties 16 --seed 400      # variant infections: 61,475, as stored
+natureswarm run pandemic --design natureswarm --counties 64 --model gemini-2.5-flash-lite      # needs a key
+```
+
+The general layer on a built-in task (no key, a few seconds):
+
+```bash
+natureswarm compare grid-rescue --seeds 0-9
+python examples/custom_task.py
+```
+
 More short scripts, each with its expected output, are in [`examples/`](examples/README.md).
 
 ## Check before you run
@@ -226,15 +292,17 @@ Each line checks one part of the installation. All of them run offline; times ar
 
 | Check | Command | Expected output | Time |
 |---|---|---|---|
-| the package | `natureswarm --version` | `natureswarm 1.0.0` | under 1 s |
+| the package | `natureswarm --version` | `natureswarm 2.0.0` | under 1 s |
 | one episode | `python examples/quickstart.py` | the three lines above | 2 s |
 | two designs, three seeds | `python examples/two_designs_one_mission.py` | bee design ahead of solitary agents on `nest-k12-rival` | under 1 s |
 | an experiment end to end | `natureswarm experiment rescue-scaling --smoke` | `rescue-scaling: 10 episodes in results/rescue-scaling-smoke (0 failed)` and a table | 5 s |
 | a result of the paper without a model | `natureswarm experiment span-law` | the law fitted for seven models; `12 of 14 larger teams inside the interval` | 1 s |
 | the paper's stored summary | `natureswarm experiment natureenv-hard --paper` | `all eight` row: coordinator 73.4, team-wide NatureSwarm 70.0 | under 1 s |
 | reading results | `natureswarm report results/rescue-scaling-smoke` | scores by design and the coordinator advantage | under 1 s |
+| PandemicEnv against a stored episode | `natureswarm run pandemic --design detect --counties 16 --seed 400` | `variant infections: 61,475` | 3 s |
+| the general layer | `natureswarm compare grid-rescue --seeds 0-9` | NatureSwarm, central coordinator, message board, solitary agents | 3 s |
 | the viewer | `natureswarm view` | a browser page with 17 recorded episodes | 1 s |
-| the test suite | `python -m pytest -q` | `2021 passed, 1273 deselected` | 7 min |
+| the test suite | `python -m pytest -q` | `2054 passed, 1273 deselected` | 9 min |
 
 ## Evaluation modes
 
@@ -358,9 +426,12 @@ node viewer/tools/capture_ui.js --url "http://127.0.0.1:8770/#hard-ridge" --out 
 
 ## Reproducing the paper
 
-[`REPRODUCE.md`](REPRODUCE.md) maps every figure and table to a command, with the models, seeds, number of episodes
-and cost of the original study. Every experiment has a script in `scripts/`, a settings file in `configs/` and a
-smoke mode that runs a small grid offline:
+[`REPRODUCE.md`](REPRODUCE.md) maps every figure, Results claim and Supplementary Note of version 84 of the paper to a
+command, with the models and cost of the original study, and says how to redraw every figure from the stored results.
+Two kinds of code serve it: eleven packaged experiments, each with a script in `scripts/`, a settings file in
+`configs/` and a smoke mode that runs a small grid offline; and the studies' own runner, analysis and figure scripts
+in [`paper/`](paper/README.md), for everything the packaged experiments do not cover (PandemicEnv, the message board,
+the studies X-1 to X-5, the law's fifth test, the wider evolution).
 
 ```bash
 natureswarm experiments                                   # the list
@@ -370,30 +441,30 @@ natureswarm experiment rescue-scaling --plan              # the episodes of the 
 
 | | Experiment | Paper item | Smoke run |
 |---|---|---|---|
-| a | `natureenv-grid` | Fig. 2a-c | 32 episodes, 2 s |
-| b | `rescue-scaling` | Fig. 2d, 2f, 2g | 10 episodes, 5 s |
-| c | `hub-failures` | Fig. 3a-c | 16 episodes, 4 s |
-| d | `realtime` | Fig. 3d, 3e | 8 episodes, 6 s |
-| e | `adaptive` | Fig. 2e, 3f | 15 episodes, 7 s |
-| f | `span-law` | Fig. 4a-c | 16 s |
-| g | `padding-planner` | Fig. 4d, 4e | 17 episodes, 13 s |
-| h | `coupled-districts` | Fig. 4f | 12 episodes, 10 s |
-| i | `text-task` | Fig. 5e | 20 episodes, 1 s |
-| j | `team-evolution` | Extended Data Fig. 1 | 12 s |
-| k | `natureenv-hard` | Supplementary Note 18 | 28 episodes, 2 s |
+| a | `natureenv-grid` | Fig. 3a-c | 32 episodes, 2 s |
+| b | `rescue-scaling` | Fig. 2f; Fig. 3d, 3e | 10 episodes, 5 s |
+| c | `hub-failures` | Fig. 6a, 6b | 16 episodes, 4 s |
+| d | `realtime` | Fig. 6c, 6d | 8 episodes, 6 s |
+| e | `adaptive` | Supplementary Note 16 | 15 episodes, 7 s |
+| f | `span-law` | Supplementary Note 11 | 16 s |
+| g | `padding-planner` | Fig. 4b, 4c | 17 episodes, 13 s |
+| h | `coupled-districts` | Supplementary Note 6 | 12 episodes, 10 s |
+| i | `text-task` | Supplementary Note 6 | 20 episodes, 1 s |
+| j | `team-evolution` | Fig. 5c,d | 12 s |
+| k | `natureenv-hard` | Supplementary Note 17 | 28 episodes, 2 s |
 
 <details>
-<summary><b>(a) natureenv-grid</b>: NatureEnv: designs by mission family and model (Fig. 2a-c)</summary>
+<summary><b>(a) natureenv-grid</b>: NatureEnv: designs by mission family and model (Fig. 3a-c)</summary>
 
 ```bash
 natureswarm experiment natureenv-grid --smoke      # offline: 32 episodes, 2 s
 natureswarm experiment natureenv-grid --plan      # the default grid
-natureswarm experiment natureenv-grid --set confirmation      # Fig. 2b
+natureswarm experiment natureenv-grid --set confirmation      # Fig. 3b
 ```
 
 | | |
 |---|---|
-| Reproduces | Fig. 2a, Fig. 2b, Fig. 2c |
+| Reproduces | Fig. 3a, Fig. 3b, Fig. 3c |
 | Test bed | NatureEnv, the 24 missions |
 | Designs | main set: coordinator, solitary, bee, ant, flock, broadcast; confirmation set: coordinator, natureswarm, shared-board, bee, solitary |
 | Models | main set: Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, Gemma 3 12B, gpt-oss 20B, Qwen3 8B, Llama 3.1 8B Instruct, OLMo 2 7B Instruct, Mistral 7B Instruct v0.3; confirmation set: Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B |
@@ -406,17 +477,17 @@ natureswarm experiment natureenv-grid --set confirmation      # Fig. 2b
 </details>
 
 <details>
-<summary><b>(b) rescue-scaling</b>: RescueEnv: teams of 8 to 128 and up to 1,024 drones (Fig. 2d, 2f, 2g)</summary>
+<summary><b>(b) rescue-scaling</b>: RescueEnv: teams of 8 to 128 and up to 1,024 drones (Fig. 2f; Fig. 3d, 3e)</summary>
 
 ```bash
 natureswarm experiment rescue-scaling --smoke      # offline: 10 episodes, 5 s
 natureswarm experiment rescue-scaling --plan      # the default grid
-natureswarm experiment rescue-scaling --range large --frontier-budget      # Fig. 2g
+natureswarm experiment rescue-scaling --range large --frontier-budget      # Fig. 2f
 ```
 
 | | |
 |---|---|
-| Reproduces | Fig. 2d, Fig. 2f, Fig. 2g |
+| Reproduces | Fig. 3e, Fig. 3d, Fig. 2f |
 | Test bed | RescueEnv, district worlds of 8 to 1,024 drones |
 | Designs | 8 to 128 drones: coordinator, matched-coordinator, response-threshold, natureswarm, natureswarm-neighbour, bee, solitary, two-level-coordinator; 128 to 1,024 drones (--range large): coordinator, response-threshold, natureswarm-neighbour-fade10 |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B; with --range large: Gemini 2.5 Flash-Lite for the drones and Gemini 4 Argon for the coordinator |
@@ -429,7 +500,7 @@ natureswarm experiment rescue-scaling --range large --frontier-budget      # Fig
 </details>
 
 <details>
-<summary><b>(c) hub-failures</b>: Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 3a-c)</summary>
+<summary><b>(c) hub-failures</b>: Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 6a, 6b)</summary>
 
 ```bash
 natureswarm experiment hub-failures --smoke      # offline: 16 episodes, 4 s
@@ -438,7 +509,7 @@ natureswarm experiment hub-failures --plan      # the default grid
 
 | | |
 |---|---|
-| Reproduces | Fig. 3a, Fig. 3b, Fig. 3c |
+| Reproduces | Fig. 6a, Fig. 6a, Fig. 6b |
 | Test bed | RescueEnv single-base missions and NatureEnv missions in which a hub can fail |
 | Designs | coordinator, natureswarm |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B |
@@ -451,17 +522,17 @@ natureswarm experiment hub-failures --plan      # the default grid
 </details>
 
 <details>
-<summary><b>(d) realtime</b>: Simulated real time and slow, lossy links (Fig. 3d, 3e)</summary>
+<summary><b>(d) realtime</b>: Simulated real time and slow, lossy links (Fig. 6c, 6d)</summary>
 
 ```bash
 natureswarm experiment realtime --smoke      # offline: 8 episodes, 6 s
 natureswarm experiment realtime --plan      # the default grid
-natureswarm experiment realtime --study links      # Fig. 3d
+natureswarm experiment realtime --study links      # Fig. 6c
 ```
 
 | | |
 |---|---|
-| Reproduces | Fig. 3d, Fig. 3e |
+| Reproduces | Fig. 6c, Fig. 6d |
 | Test bed | RescueEnv in simulated time (model calls take time; mesh radio) |
 | Designs | simulated time: coordinator, two-level-coordinator, response-threshold, natureswarm-neighbour-fade10; slow, lossy links (--study links): coordinator, two-level-coordinator, solitary, bee, ant, flock, broadcast, shared-board, natureswarm |
 | Models | simulated time: Gemini 2.5 Flash-Lite for the drones, Gemini 4 Argon for the coordinator and the two-level coordinator; links: Gemini 2.5 and 3.1 Flash-Lite |
@@ -474,17 +545,17 @@ natureswarm experiment realtime --study links      # Fig. 3d
 </details>
 
 <details>
-<summary><b>(e) adaptive</b>: Adaptive NatureSwarm (Fig. 2e, 3f)</summary>
+<summary><b>(e) adaptive</b>: Adaptive NatureSwarm (Supplementary Note 16)</summary>
 
 ```bash
 natureswarm experiment adaptive --smoke      # offline: 15 episodes, 7 s
 natureswarm experiment adaptive --plan      # the default grid
-natureswarm experiment adaptive --part missions      # Fig. 3f
+natureswarm experiment adaptive --part missions      # Supplementary Note 16
 ```
 
 | | |
 |---|---|
-| Reproduces | Fig. 2e, Fig. 3f |
+| Reproduces | Supplementary Note 16, Supplementary Note 16 |
 | Test bed | RescueEnv, district worlds and four single-base missions |
 | Designs | coordinator, natureswarm-adaptive, natureswarm, natureswarm-neighbour-fade10, response-threshold |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite |
@@ -497,7 +568,7 @@ natureswarm experiment adaptive --part missions      # Fig. 3f
 </details>
 
 <details>
-<summary><b>(f) span-law</b>: Span-of-control law: fit on small teams, predict larger ones (Fig. 4a-c)</summary>
+<summary><b>(f) span-law</b>: Span-of-control law: fit on small teams, predict larger ones (Supplementary Note 11)</summary>
 
 ```bash
 natureswarm experiment span-law --smoke      # offline: 16 s
@@ -507,10 +578,10 @@ natureswarm experiment span-law --runs results/rescue-scaling      # the law on 
 
 | | |
 |---|---|
-| Reproduces | Fig. 4a, Fig. 4b, Fig. 4c |
+| Reproduces | Supplementary Note 11, Supplementary Note 11, Supplementary Note 11 |
 | Test bed | no episode is run: the law is fitted to stored D(N) points, or to the episodes of rescue-scaling |
 | Designs | the coordinator against the best decentralized design per cell (bee, natureswarm, response-threshold) |
-| Models | the stored D(N) points of the seven models of Fig. 4a; with --runs DIR, the models of your own rescue-scaling run |
+| Models | the stored D(N) points of the seven models of Supplementary Note 11; with --runs DIR, the models of your own rescue-scaling run |
 | Team sizes and worlds | fitted on 8, 16 and 32 drones; predicts 64 drones and more |
 | Seeds | none: no episode is run |
 | Episodes of the default grid | none |
@@ -520,17 +591,17 @@ natureswarm experiment span-law --runs results/rescue-scaling      # the law on 
 </details>
 
 <details>
-<summary><b>(g) padding-planner</b>: Prompt padding and stronger central designs (Fig. 4d, 4e)</summary>
+<summary><b>(g) padding-planner</b>: Prompt padding and stronger central designs (Fig. 4b, 4c)</summary>
 
 ```bash
 natureswarm experiment padding-planner --smoke      # offline: 17 episodes, 13 s
 natureswarm experiment padding-planner --plan      # the default grid
-natureswarm experiment padding-planner --part planner      # Fig. 4e
+natureswarm experiment padding-planner --part planner      # Fig. 4c
 ```
 
 | | |
 |---|---|
-| Reproduces | Fig. 4d, Fig. 4e |
+| Reproduces | Fig. 4b, Fig. 4c |
 | Test bed | RescueEnv, district worlds |
 | Designs | padding: the coordinator with prompts padded to their length at 32, 64 and 128 drones (neutral and foreign text); stronger central designs: coordinator, state-table-coordinator, per-district-coordinator, planner-tool-coordinator, two-level-coordinator, greedy-planner, response-threshold |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B |
@@ -543,7 +614,7 @@ natureswarm experiment padding-planner --part planner      # Fig. 4e
 </details>
 
 <details>
-<summary><b>(h) coupled-districts</b>: Coupled districts (Fig. 4f)</summary>
+<summary><b>(h) coupled-districts</b>: Coupled districts (Supplementary Note 6)</summary>
 
 ```bash
 natureswarm experiment coupled-districts --smoke      # offline: 12 episodes, 10 s
@@ -552,7 +623,7 @@ natureswarm experiment coupled-districts --plan      # the default grid
 
 | | |
 |---|---|
-| Reproduces | Fig. 4f |
+| Reproduces | Supplementary Note 6 |
 | Test bed | RescueEnv, district worlds with victims moved into hotspot districts |
 | Designs | coordinator, state-table-coordinator, planner-tool-coordinator, response-threshold, natureswarm-neighbour, natureswarm, natureswarm-adaptive, greedy-planner, district-planner |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B; the two planners use no model |
@@ -565,7 +636,7 @@ natureswarm experiment coupled-districts --plan      # the default grid
 </details>
 
 <details>
-<summary><b>(i) text-task</b>: Text task on a ring of agents (Fig. 5e)</summary>
+<summary><b>(i) text-task</b>: Text task on a ring of agents (Supplementary Note 6)</summary>
 
 ```bash
 natureswarm experiment text-task --smoke      # offline: 20 episodes, 1 s
@@ -575,7 +646,7 @@ natureswarm experiment text-task --clean      # the replication without generato
 
 | | |
 |---|---|
-| Reproduces | Fig. 5e |
+| Reproduces | Supplementary Note 6 |
 | Test bed | text task: theft cases on a ring of 4 to 64 agents |
 | Designs | coordinator, shared-board, neighbour-exchange, evidence-threshold, solitary; --clean adds per-case-coordinator |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B |
@@ -588,7 +659,7 @@ natureswarm experiment text-task --clean      # the replication without generato
 </details>
 
 <details>
-<summary><b>(j) team-evolution</b>: Whole-team evolution (Extended Data Fig. 1)</summary>
+<summary><b>(j) team-evolution</b>: Whole-team evolution (Fig. 5c,d)</summary>
 
 ```bash
 natureswarm experiment team-evolution --smoke      # offline: 12 s
@@ -598,7 +669,7 @@ natureswarm experiment team-evolution --heldout      # winners on held-out seeds
 
 | | |
 |---|---|
-| Reproduces | Extended Data Fig. 1a, Extended Data Fig. 1b, Extended Data Fig. 1e |
+| Reproduces | Fig. 5c,d, Fig. 5c,d, Fig. 5c,d |
 | Test bed | RescueEnv: 8 drones, 64 drones, and 8 drones with a silent base |
 | Designs | whole-team genomes: central or self-organized control, levels, channel and the switches of each mechanism |
 | Models | Gemini 2.5 Flash-Lite |
@@ -611,7 +682,7 @@ natureswarm experiment team-evolution --heldout      # winners on held-out seeds
 </details>
 
 <details>
-<summary><b>(k) natureenv-hard</b>: NatureEnv: eight harder held-out missions (Supplementary Note 18)</summary>
+<summary><b>(k) natureenv-hard</b>: NatureEnv: eight harder held-out missions (Supplementary Note 17)</summary>
 
 ```bash
 natureswarm experiment natureenv-hard --smoke      # offline: 28 episodes, 2 s
@@ -621,7 +692,7 @@ natureswarm experiment natureenv-hard --paper      # the stored summary of the p
 
 | | |
 |---|---|
-| Reproduces | Supplementary Note 18 |
+| Reproduces | Supplementary Note 17 |
 | Test bed | NatureEnv, eight harder held-out missions |
 | Designs | coordinator, natureswarm, solitary, bee, ant, flock, broadcast |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B |
@@ -655,20 +726,24 @@ From the paper's abstract; the figures and their intervals are in the paper.
 
 | | |
 |---|---|
-| **1,024** | agents in the largest teams, across three test beds |
-| **41% and 79%** | of victims saved with 128 drones in a simulated wildfire rescue: coordinators run by smaller language models, and drones using insect-inspired mechanisms |
-| **15 of 17** | results inside the range predicted by a span-of-control law fitted on small teams |
-| **under a third** | of the price of a frontier model's coordinator, for NatureSwarm run by a small model that came close to it with 1,024 drones |
+| **1,024** | agents in the largest teams, in three test beds: collective decisions of animal groups, a drone rescue and an epidemic response |
+| **41% and 79%** | of victims saved with 128 drones in a wildfire rescue: coordinators run by smaller language models, and drones that took tasks by response thresholds, a model of how social insects divide labour |
+| **six of seven** | models whose decline a span-of-control law, fitted on small teams, predicted |
+| **under a third** | of the price per episode of a frontier model's coordinator, for NatureSwarm run by a smaller model that came close to it with 1,024 drones |
+| **9.9 to 46.9 points** | more victims rescued by NatureSwarm than by each of the strongest central designs tested, when radio range was cut or the base fell silent |
 
-Once model calls took time, NatureSwarm outperformed even that coordinator. NatureSwarm also kept teams working
-when radio links or the base failed, and an adaptive version hands control from a coordinator to NatureSwarm when
-the coordinator is overloaded or fails.
+Control experiments traced the decline to assigning every drone among the whole team's tasks in one reply. Once the
+world kept moving during model calls, NatureSwarm outperformed even the frontier model's coordinator in teams of 32
+and 64 drones. In the epidemic response, NatureSwarm's counties averted more of a new variant's infections and of all
+infections than state coordinators run by the same models. When organizations evolved, smaller models' populations
+dropped the coordinator, and the frontier model's, with 16 drones, kept it.
 
 ## Repository layout
 
 ```
 natureswarm/             the Python package
-  designs.py             every design under its paper name; NatureSwarm's modules; one builder per test bed
+  core/                  NatureSwarm for any task: Task interface, records, mechanisms, organizations, search
+  designs.py             every design of the paper under its paper name; one builder per test bed
   api.py                 run_rescue, run_natureenv, run_text, run_rescue_realtime: one episode, one record
   engine.py              decision engines with the paper's settings (language model or model-free)
   policies.py            model-free policies for offline runs
@@ -676,20 +751,24 @@ natureswarm/             the Python package
   law.py                 the span-of-control law: fit, prediction, intervals, breakpoints
   report.py              tables and paired comparisons from a results directory
   natureenv/             NatureEnv: 24 missions and eight harder held-out missions
-  rescueenv/             RescueEnv: single base, districts, coupled districts, simulated time, evolution
+  rescueenv/             RescueEnv: single base, districts, coupled districts, simulated time, message board,
+                         district coordinators, auction, NatureSwarm with a coordinator, evolution
+  pandemicenv/           PandemicEnv: county metapopulation model, testing task, designs, the P6 runner
+  surgeenv/              the hospital-transfer task of the Supplementary Information
   textenv/               the text task
-  experiments/           the eleven experiments (a) to (k), each with a smoke mode
+  experiments/           experiments (a) to (k), each with a smoke mode
   viz/                   trace recorder, trace schema, packing, GIF and MP4 export
   cli.py                 the natureswarm command
-  data/                  D(N) points of the span law, padding text, summary of the harder missions
+  data/                  D(N) points of the span law, padding text, harder-mission summary, PandemicEnv data
+paper/                   the scripts that produced the paper's results: runners, analyses, figure scripts
 configs/                 one settings file per experiment: paper item, designs, models, team sizes, worlds, seeds
 scripts/                 one launcher per experiment (python scripts/b_rescue_scaling.py --smoke)
 examples/                short runnable scripts with their expected output
-viewer/                  the episode viewer (static page), 17 recorded episodes, render and screenshot tools
-docs/                    evaluation modes, reading scores, customization, designs, environments, names, models
+viewer/                  the episode viewer (static page), recorded episodes, render and screenshot tools
+docs/                    using NatureSwarm in your project, architecture, evaluation, scores, customization, names
 tests/                   the test suite (offline)
 assets/                  pictures of this page
-REPRODUCE.md             figure-by-figure reproduction guide
+REPRODUCE.md             figure-by-figure reproduction guide for the current version of the paper
 CHANGELOG.md, CITATION.cff, LICENSE, .env.example
 ```
 
@@ -700,7 +779,7 @@ code. `natureswarm.designs` translates, and [docs/name_mapping.md](docs/name_map
 ## Tests
 
 ```bash
-python -m pytest -q                           # the default suite: 2,021 tests, about 7 minutes
+python -m pytest -q                           # the default suite: 2,054 tests, about 9 minutes
 python -m pytest -q -m "slow or not slow"     # everything, including the large grids of pinned episodes
 uv tool run flake8 natureswarm scripts examples tests      # or: flake8, after pip install -e ".[dev]"
 ```
@@ -712,10 +791,14 @@ client is tested with a fake transport. `.github/workflows/tests.yml` runs the s
 
 ## Data availability
 
-The episode records, decision logs and analysis outputs behind the paper's figures are not in this repository. They
-will be deposited in a public archive on publication; no DOI has been assigned yet. This repository ships what its
-code needs: the D(N) points of the span law, the padding text (the opening chapters of *Pride and Prejudice*, public
-domain) with the measured prompt lengths, the summary of the harder missions, and the recorded episodes of the viewer.
+The episode records, decision logs and analysis outputs behind the paper's figures (about 3 GB, and a 12 GB call
+cache for exact replays) are not in this repository. They will be deposited in a public archive on publication; no
+DOI has been assigned yet. [`paper/data_manifest.tsv`](paper/data_manifest.tsv) lists the files each figure script
+reads. This repository ships what its code needs: the processed public data of PandemicEnv (about 2.4 MB: county
+populations, commuting flows, case reports and wastewater sites, with their sources and licences in
+`natureswarm/data/pandemic/README.md`) and its stored calibration, the D(N) points of the span law, the padding text
+(the opening chapters of *Pride and Prejudice*, public domain) with the measured prompt lengths, the summary of the
+harder missions, and the recorded episodes of the viewer.
 
 ## Team
 
@@ -724,7 +807,9 @@ domain) with the measured prompt lengths, the summary of the harder missions, an
 | Team lead | [Kunlun Zhu](https://kunlun-zhu.github.io/) | University of Illinois Urbana-Champaign |
 | Core contributors | [Hongyi Du](https://www.hongyidu.ai/) | University of Illinois Urbana-Champaign |
 | | Junyu Lu | University of Illinois Urbana-Champaign |
-| Contributors | [Zhongzhu Zhou](https://www.zhongzhuzhou.org/) | Together AI |
+| Contributors | Zhenhailong Wang | University of Illinois Urbana-Champaign |
+| | Cheng Qian | University of Illinois Urbana-Champaign |
+| | [Zhongzhu Zhou](https://www.zhongzhuzhou.org/) | Together AI |
 | | Malavika Venu | University of Illinois Urbana-Champaign |
 | | [Xiangru Tang](https://scholar.google.com/citations?user=gGcRkpYAAAAJ) | Google |
 | | Xiaomin Li | MatrAIx; Harvard University |
@@ -740,8 +825,8 @@ the code are welcome as issues on this repository.
 
 ## Acknowledgements
 
-<!-- To be written by the authors: funding, computing resources and colleagues to thank. -->
-*To be added by the authors.*
+We thank Together AI for its academic grant sponsorship.
+<!-- Further acknowledgements and funding: to be added by the authors, as in the paper. -->
 
 ## Citation
 
@@ -749,7 +834,7 @@ If you use this code, please cite the paper. A DOI will be added on publication;
 
 ```bibtex
 @unpublished{zhu2026natureswarm,
-  author = {Zhu, Kunlun and Du, Hongyi and Lu, Junyu and Zhou, Zhongzhu and Venu, Malavika and Tang, Xiangru and Li, Xiaomin and Lu, Pan and Zhu, Shang and You, Jiaxuan and Zou, James and Ji, Heng and Robinson, Gene},
+  author = {Zhu, Kunlun and Du, Hongyi and Lu, Junyu and Wang, Zhenhailong and Qian, Cheng and Zhou, Zhongzhu and Venu, Malavika and Tang, Xiangru and Li, Xiaomin and Lu, Pan and Zhu, Shang and You, Jiaxuan and Zou, James and Ji, Heng and Robinson, Gene},
   title  = {Nature-inspired coordination helps multi-agent language-model systems where central control reaches its limits},
   year   = {2026},
   note   = {Manuscript in preparation}

@@ -1,0 +1,9 @@
+organization                                                                                          score       95% interval    calls  US$/episode
+central coordinator                                                                                   0.773  [ 0.739,  0.807]        0       0.0000
+message board                                                                                         0.591  [ 0.564,  0.618]        0       0.0000
+NatureSwarm: neighbour sharing, stigmergy (fade 10), claims (mark), first-hand reports (quorum 2)     0.580  [ 0.533,  0.627]        0       0.0000
+solitary agents                                                                                       0.531  [ 0.508,  0.555]        0       0.0000
+
+chosen on development seeds: central coordinator
+
+What to expect: a coordinator without a model reads and assigns perfectly and instantly, so it leads here; it is the upper bound of central control. NatureSwarm's record and claims beat solitary robots. Run with a model (python examples/custom_task.py gemini-2.5-flash-lite) to compare with a coordinator run by a language model.

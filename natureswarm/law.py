@@ -15,7 +15,7 @@ teams of 8, 16 and 32 drones and predicts teams of 64 drones and more.
 
 The functions are those of the registered out-of-sample tests of the paper (fit, prediction, the prediction interval
 ``point +/- 1.96 * sqrt(se_fit^2 + tau^2 (x - 2)^2)`` with x = log2(N / 8), and the breakpoint read from observed
-D(N) by interpolation on log2 N). ``paper_points()`` returns the D(N) of the seven models of the paper's Fig. 4a, as
+D(N) by interpolation on log2 N). ``paper_points()`` returns the D(N) of the seven models of the paper's Supplementary Note 11s
 printed in the results ledger of the research repository (file ``natureswarm/data/span_law_points.csv``).
 """
 from __future__ import annotations
@@ -179,7 +179,7 @@ def describe_nstar(value: float, kind: str, largest: int = 128) -> str:
 
 
 def paper_points(path=None, roles: bool = False):
-    """{model: {N: D(N)}} for the seven models of the paper's Fig. 4a (both worlds pooled; see the file's header).
+    """{model: {N: D(N)}} for the seven models of the paper's Supplementary Note 11 (both worlds pooled; see the file's header).
     roles=True also returns {model: role} (stored, test-1 or test-2)."""
     out, role = {}, {}
     with open(path or POINTS_FILE, newline="") as fh:

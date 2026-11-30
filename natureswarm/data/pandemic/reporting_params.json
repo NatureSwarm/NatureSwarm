@@ -1,0 +1,1276 @@
+{
+ "generated": "2026-11-19",
+ "registration": "paper_nc/notes/prereg_pandemic_pilot.md (World: Reporting, Wastewater); fitted before any model episode",
+ "delay": {
+  "mean": 7.0438,
+  "shape": 0.3653,
+  "scale": 19.2827,
+  "n": 4607056,
+  "mean_of_fitted_daily_pmf_0_60": 6.4958,
+  "scope": "NATIONAL. The registration asks for Texas, but the line list with day-level dates (vbim-akqf) has no geography and the geography version (n8mc-b4w4) has only case_month and week-level intervals to onset and specimen (no report date), so no Texas day-level source exists",
+  "definition": "delay = date_diff_d(cdc_report_dt, cdc_case_earliest_dt) in days, records whose cdc_case_earliest_dt is 2021-02-01 to 2021-05-31; negative delays and delays over 60 days dropped; gamma by maximum likelihood, right-truncated at 60 days, discretised by rounding (P(d) = F(d + 1/2) - F(d - 1/2), as pandemicenv.task.gamma_pmf draws it)",
+  "sample": {
+   "records": 6714324,
+   "report_date_missing": 192119,
+   "negative_delay_dropped": 2114,
+   "over_60_days_dropped": 1913035,
+   "over_365_days": 693253,
+   "kept": 4607056
+  },
+  "fit_floor_discretisation": {
+   "mean": 7.2245,
+   "shape": 0.4667
+  },
+  "caveat": "cdc_report_dt is deprecated by CDC and is the date a record was first submitted to the CDC database, not the date the county published the case; 28.5% of the window's records reached CDC more than 60 days after their earliest date (dropped by the registered rule), and records with neither onset nor specimen date have earliest date = report date by construction (80.7% of the kept ones have delay 0), which piles mass at 0",
+  "proposed_alternative_not_applied": {
+   "definition": "the same, restricted to records with an onset or positive-specimen date (onset_dt IS NOT NULL OR pos_spec_dt IS NOT NULL), so the earliest date is a clinical date and not the report date itself",
+   "mean": 8.7119,
+   "shape": 0.6806,
+   "scale": 12.801,
+   "n": 3283511,
+   "mean_of_fitted_daily_pmf_0_60": 8.4544,
+   "sample": {
+    "records": 4674565,
+    "negative_delay_dropped": 1905,
+    "over_60_days_dropped": 1389149,
+    "kept": 3283511
+   },
+   "fit_floor_discretisation": {
+    "mean": 9.0933,
+    "shape": 0.8332
+   }
+  },
+  "column_counts": {
+   "records_earliest_dt_in_window": 6714324,
+   "cdc_report_dt_non_null": 6522205,
+   "onset_dt_non_null": 3445774,
+   "pos_spec_dt_non_null": 3043893
+  },
+  "source": {
+   "dataset": "CDC COVID-19 Case Surveillance Public Use Data, data.cdc.gov vbim-akqf (Public Domain U.S. Government)",
+   "query_per_day": {
+    "counts": "https://data.cdc.gov/resource/vbim-akqf.json?%24select=count%28%2A%29%20as%20n%2C%20count%28cdc_report_dt%29%20as%20n_rep%2C%20count%28onset_dt%29%20as%20n_onset%2C%20count%28pos_spec_dt%29%20as%20n_spec&%24where=cdc_case_earliest_dt%20%3D%20%272021-02-01T00%3A00%3A00%27",
+    "all": "https://data.cdc.gov/resource/vbim-akqf.json?%24select=date_diff_d%28cdc_report_dt%2C%20cdc_case_earliest_dt%29%20as%20d%2C%20count%28%2A%29%20as%20n&%24group=d&%24order=d&%24limit=50000&%24where=cdc_case_earliest_dt%20%3D%20%272021-02-01T00%3A00%3A00%27",
+    "clin": "https://data.cdc.gov/resource/vbim-akqf.json?%24select=date_diff_d%28cdc_report_dt%2C%20cdc_case_earliest_dt%29%20as%20d%2C%20count%28%2A%29%20as%20n&%24group=d&%24order=d&%24limit=50000&%24where=cdc_case_earliest_dt%20%3D%20%272021-02-01T00%3A00%3A00%27%20AND%20%28onset_dt%20IS%20NOT%20NULL%20OR%20pos_spec_dt%20IS%20NOT%20NULL%29"
+   },
+   "days": "2021-02-01 to 2021-05-31, one query set per cdc_case_earliest_dt",
+   "raw": "data/pandemic/raw/cdc_case_delay/<day>_{counts,all,clin}.json"
+  },
+  "histogram_0_60_all": [
+   1425745,
+   414869,
+   347524,
+   325874,
+   301979,
+   271454,
+   179389,
+   141153,
+   112277,
+   85768,
+   99798,
+   135544,
+   66391,
+   54279,
+   50807,
+   45190,
+   37095,
+   34958,
+   32983,
+   30954,
+   29395,
+   27705,
+   25990,
+   18990,
+   17238,
+   16005,
+   14643,
+   14034,
+   13337,
+   13538,
+   10788,
+   11066,
+   11105,
+   10680,
+   9700,
+   9457,
+   9926,
+   8922,
+   9475,
+   9485,
+   9466,
+   8449,
+   8882,
+   9440,
+   9143,
+   9819,
+   7947,
+   6730,
+   4857,
+   4733,
+   4802,
+   3784,
+   3728,
+   3885,
+   3948,
+   3759,
+   4042,
+   4257,
+   3287,
+   3261,
+   3327
+  ],
+  "histogram_0_60_clinical": [
+   357099,
+   397176,
+   336460,
+   300923,
+   252778,
+   206355,
+   165411,
+   134231,
+   107481,
+   82251,
+   96219,
+   131900,
+   62177,
+   50314,
+   46873,
+   41992,
+   34100,
+   32192,
+   30780,
+   29022,
+   27648,
+   25895,
+   24418,
+   17626,
+   16176,
+   14948,
+   13543,
+   12947,
+   12431,
+   12866,
+   10174,
+   10339,
+   10398,
+   10061,
+   9198,
+   8969,
+   9470,
+   8537,
+   9121,
+   9144,
+   9068,
+   8053,
+   8520,
+   9019,
+   8721,
+   9428,
+   7527,
+   6251,
+   4369,
+   4303,
+   4410,
+   3441,
+   3417,
+   3574,
+   3622,
+   3448,
+   3699,
+   3899,
+   2988,
+   3028,
+   3083
+  ]
+ },
+ "weekday_factors": {
+  "Mon": 0.552,
+  "Tue": 1.5795,
+  "Wed": 1.1758,
+  "Thu": 1.0488,
+  "Fri": 1.054,
+  "Sat": 1.0417,
+  "Sun": 0.5482,
+  "definition": "Texas (254 county rows of JHU CSSE), daily new cases = differences of cumulative confirmed cases with negative differences set to 0, summed over counties; for each day 2021-02-01 to 2021-05-31 the state total divided by its centred 7-day mean (days t-3..t+3, using data outside the window at the edges); factor = median over weeks of the ratios of each weekday, normalised to average 1",
+  "order": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat",
+   "Sun"
+  ],
+  "raw_median_ratio": [
+   0.5543,
+   1.586,
+   1.1807,
+   1.0531,
+   1.0584,
+   1.046,
+   0.5505
+  ],
+  "n_days_per_weekday": [
+   18,
+   17,
+   17,
+   17,
+   17,
+   17,
+   17
+  ],
+  "counties": 254,
+  "state_new_cases_in_window": 592181,
+  "source": "data/pandemic/jhu_confirmed_us_2020-12_2021-08.csv.gz (JHU CSSE time_series_covid19_confirmed_US.csv, CC BY 4.0)"
+ },
+ "backlog": {
+  "weekly_probability": 0.046,
+  "events": 114,
+  "start_weekday_counts": {
+   "Mon": 0,
+   "Tue": 1,
+   "Wed": 10,
+   "Thu": 7,
+   "Fri": 4,
+   "Sat": 58,
+   "Sun": 34
+  },
+  "weekly_probability_runs_starting_mon_to_fri": 0.00888,
+  "events_starting_2021-02-10_to_2021-02-21_winter_storm": 19,
+  "eligible_county_days": 17346,
+  "county_weeks": 2478.0,
+  "eligible_counties": 226,
+  "counties": 254,
+  "hold_lengths": {
+   "3": 69,
+   "4": 18,
+   "5": 13,
+   "6": 13,
+   "7": 1
+  },
+  "runs_3_7_failing_release": {
+   "3": 329,
+   "4": 141,
+   "5": 77,
+   "6": 62,
+   "7": 24
+  },
+  "zero_runs_by_length_at_eligible_starts": {
+   "1": 1202,
+   "2": 991,
+   "3": 398,
+   "4": 159,
+   "5": 90,
+   "6": 75,
+   "7": 25,
+   "8": 18,
+   "9": 21,
+   "10": 10,
+   "11": 9,
+   "12": 11,
+   "13": 5,
+   "14": 4,
+   "15": 2,
+   "16": 1,
+   "17": 2,
+   "18": 1,
+   "19": 1,
+   "20": 3,
+   "21": 1,
+   "25": 1,
+   "28": 1,
+   "30": 1,
+   "39": 1
+  },
+  "counties_with_events": 60,
+  "rule": "Texas county rows of JHU CSSE, daily new cases x (negative differences set to 0). A run is a maximal stretch of L consecutive days with x = 0, starting on day s (x[s-1] > 0) and ending at the release day r = s + L (x[r] > 0). Its trailing mean m = mean(x[s-28..s-1]). An event is a run with s in 2021-02-01..2021-05-31, 3 <= L <= 7, m >= 2 and x[r] >= m * L. Eligible county-days: days t in the window with mean(x[t-28..t-1]) >= 2; county-weeks = eligible county-days / 7; weekly probability = events / county-weeks",
+  "event_list": [
+   {
+    "fips": "48001",
+    "start": "2021-04-17",
+    "length": 6,
+    "release": "2021-04-23",
+    "released": 54,
+    "trailing_mean": 3.14
+   },
+   {
+    "fips": "48001",
+    "start": "2021-04-24",
+    "length": 6,
+    "release": "2021-04-30",
+    "released": 38,
+    "trailing_mean": 4.07
+   },
+   {
+    "fips": "48005",
+    "start": "2021-02-24",
+    "length": 3,
+    "release": "2021-02-27",
+    "released": 116,
+    "trailing_mean": 33.57
+   },
+   {
+    "fips": "48005",
+    "start": "2021-03-18",
+    "length": 5,
+    "release": "2021-03-23",
+    "released": 113,
+    "trailing_mean": 14.11
+   },
+   {
+    "fips": "48005",
+    "start": "2021-04-10",
+    "length": 4,
+    "release": "2021-04-14",
+    "released": 38,
+    "trailing_mean": 9.29
+   },
+   {
+    "fips": "48013",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 269,
+    "trailing_mean": 33.71
+   },
+   {
+    "fips": "48019",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 77,
+    "trailing_mean": 10.07
+   },
+   {
+    "fips": "48027",
+    "start": "2021-04-03",
+    "length": 3,
+    "release": "2021-04-06",
+    "released": 95,
+    "trailing_mean": 30.43
+   },
+   {
+    "fips": "48027",
+    "start": "2021-04-17",
+    "length": 3,
+    "release": "2021-04-20",
+    "released": 100,
+    "trailing_mean": 26.29
+   },
+   {
+    "fips": "48027",
+    "start": "2021-05-01",
+    "length": 3,
+    "release": "2021-05-04",
+    "released": 90,
+    "trailing_mean": 24.36
+   },
+   {
+    "fips": "48029",
+    "start": "2021-04-03",
+    "length": 3,
+    "release": "2021-04-06",
+    "released": 2172,
+    "trailing_mean": 295.71
+   },
+   {
+    "fips": "48029",
+    "start": "2021-05-30",
+    "length": 5,
+    "release": "2021-06-04",
+    "released": 1186,
+    "trailing_mean": 193.29
+   },
+   {
+    "fips": "48057",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 230,
+    "trailing_mean": 9.32
+   },
+   {
+    "fips": "48057",
+    "start": "2021-03-28",
+    "length": 3,
+    "release": "2021-03-31",
+    "released": 17,
+    "trailing_mean": 5.21
+   },
+   {
+    "fips": "48057",
+    "start": "2021-05-15",
+    "length": 3,
+    "release": "2021-05-18",
+    "released": 17,
+    "trailing_mean": 4.07
+   },
+   {
+    "fips": "48057",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 17,
+    "trailing_mean": 4.75
+   },
+   {
+    "fips": "48061",
+    "start": "2021-04-03",
+    "length": 3,
+    "release": "2021-04-06",
+    "released": 184,
+    "trailing_mean": 39.79
+   },
+   {
+    "fips": "48071",
+    "start": "2021-04-09",
+    "length": 4,
+    "release": "2021-04-13",
+    "released": 47,
+    "trailing_mean": 11.57
+   },
+   {
+    "fips": "48073",
+    "start": "2021-03-13",
+    "length": 3,
+    "release": "2021-03-16",
+    "released": 11,
+    "trailing_mean": 3.04
+   },
+   {
+    "fips": "48073",
+    "start": "2021-05-08",
+    "length": 3,
+    "release": "2021-05-11",
+    "released": 11,
+    "trailing_mean": 2.57
+   },
+   {
+    "fips": "48073",
+    "start": "2021-05-15",
+    "length": 4,
+    "release": "2021-05-19",
+    "released": 22,
+    "trailing_mean": 2.96
+   },
+   {
+    "fips": "48075",
+    "start": "2021-02-04",
+    "length": 5,
+    "release": "2021-02-09",
+    "released": 15,
+    "trailing_mean": 2.25
+   },
+   {
+    "fips": "48091",
+    "start": "2021-04-03",
+    "length": 3,
+    "release": "2021-04-06",
+    "released": 53,
+    "trailing_mean": 16.54
+   },
+   {
+    "fips": "48099",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 19,
+    "trailing_mean": 4.61
+   },
+   {
+    "fips": "48111",
+    "start": "2021-02-14",
+    "length": 6,
+    "release": "2021-02-20",
+    "released": 169,
+    "trailing_mean": 4.5
+   },
+   {
+    "fips": "48111",
+    "start": "2021-02-28",
+    "length": 3,
+    "release": "2021-03-03",
+    "released": 46,
+    "trailing_mean": 7.39
+   },
+   {
+    "fips": "48117",
+    "start": "2021-03-20",
+    "length": 3,
+    "release": "2021-03-23",
+    "released": 14,
+    "trailing_mean": 2.54
+   },
+   {
+    "fips": "48117",
+    "start": "2021-04-02",
+    "length": 4,
+    "release": "2021-04-06",
+    "released": 10,
+    "trailing_mean": 2.04
+   },
+   {
+    "fips": "48127",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 55,
+    "trailing_mean": 13.79
+   },
+   {
+    "fips": "48127",
+    "start": "2021-03-14",
+    "length": 3,
+    "release": "2021-03-17",
+    "released": 31,
+    "trailing_mean": 4.25
+   },
+   {
+    "fips": "48127",
+    "start": "2021-03-21",
+    "length": 3,
+    "release": "2021-03-24",
+    "released": 91,
+    "trailing_mean": 5.93
+   },
+   {
+    "fips": "48127",
+    "start": "2021-03-28",
+    "length": 3,
+    "release": "2021-03-31",
+    "released": 64,
+    "trailing_mean": 7.46
+   },
+   {
+    "fips": "48127",
+    "start": "2021-04-18",
+    "length": 3,
+    "release": "2021-04-21",
+    "released": 64,
+    "trailing_mean": 14.68
+   },
+   {
+    "fips": "48127",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 27,
+    "trailing_mean": 7.07
+   },
+   {
+    "fips": "48131",
+    "start": "2021-02-20",
+    "length": 4,
+    "release": "2021-02-24",
+    "released": 53,
+    "trailing_mean": 2.96
+   },
+   {
+    "fips": "48133",
+    "start": "2021-02-21",
+    "length": 3,
+    "release": "2021-02-24",
+    "released": 25,
+    "trailing_mean": 6.29
+   },
+   {
+    "fips": "48145",
+    "start": "2021-04-13",
+    "length": 3,
+    "release": "2021-04-16",
+    "released": 10,
+    "trailing_mean": 2.61
+   },
+   {
+    "fips": "48147",
+    "start": "2021-05-13",
+    "length": 5,
+    "release": "2021-05-18",
+    "released": 17,
+    "trailing_mean": 2.57
+   },
+   {
+    "fips": "48163",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 42,
+    "trailing_mean": 12.36
+   },
+   {
+    "fips": "48177",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 106,
+    "trailing_mean": 12.61
+   },
+   {
+    "fips": "48179",
+    "start": "2021-02-13",
+    "length": 5,
+    "release": "2021-02-18",
+    "released": 104,
+    "trailing_mean": 6.93
+   },
+   {
+    "fips": "48179",
+    "start": "2021-04-03",
+    "length": 4,
+    "release": "2021-04-07",
+    "released": 21,
+    "trailing_mean": 2.5
+   },
+   {
+    "fips": "48183",
+    "start": "2021-04-24",
+    "length": 4,
+    "release": "2021-04-28",
+    "released": 28,
+    "trailing_mean": 5.93
+   },
+   {
+    "fips": "48183",
+    "start": "2021-05-15",
+    "length": 3,
+    "release": "2021-05-18",
+    "released": 45,
+    "trailing_mean": 7.14
+   },
+   {
+    "fips": "48183",
+    "start": "2021-05-22",
+    "length": 3,
+    "release": "2021-05-25",
+    "released": 40,
+    "trailing_mean": 8.0
+   },
+   {
+    "fips": "48187",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 573,
+    "trailing_mean": 94.43
+   },
+   {
+    "fips": "48199",
+    "start": "2021-02-04",
+    "length": 5,
+    "release": "2021-02-09",
+    "released": 165,
+    "trailing_mean": 30.54
+   },
+   {
+    "fips": "48199",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 27,
+    "trailing_mean": 8.46
+   },
+   {
+    "fips": "48209",
+    "start": "2021-04-03",
+    "length": 3,
+    "release": "2021-04-06",
+    "released": 155,
+    "trailing_mean": 28.93
+   },
+   {
+    "fips": "48213",
+    "start": "2021-04-17",
+    "length": 4,
+    "release": "2021-04-21",
+    "released": 18,
+    "trailing_mean": 3.86
+   },
+   {
+    "fips": "48213",
+    "start": "2021-05-01",
+    "length": 4,
+    "release": "2021-05-05",
+    "released": 25,
+    "trailing_mean": 4.71
+   },
+   {
+    "fips": "48213",
+    "start": "2021-05-15",
+    "length": 3,
+    "release": "2021-05-18",
+    "released": 23,
+    "trailing_mean": 5.64
+   },
+   {
+    "fips": "48219",
+    "start": "2021-03-18",
+    "length": 5,
+    "release": "2021-03-23",
+    "released": 18,
+    "trailing_mean": 2.61
+   },
+   {
+    "fips": "48219",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 15,
+    "trailing_mean": 2.07
+   },
+   {
+    "fips": "48233",
+    "start": "2021-03-17",
+    "length": 6,
+    "release": "2021-03-23",
+    "released": 31,
+    "trailing_mean": 2.04
+   },
+   {
+    "fips": "48233",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 19,
+    "trailing_mean": 2.11
+   },
+   {
+    "fips": "48239",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 87,
+    "trailing_mean": 6.89
+   },
+   {
+    "fips": "48241",
+    "start": "2021-03-26",
+    "length": 5,
+    "release": "2021-03-31",
+    "released": 16,
+    "trailing_mean": 2.64
+   },
+   {
+    "fips": "48241",
+    "start": "2021-04-03",
+    "length": 3,
+    "release": "2021-04-06",
+    "released": 9,
+    "trailing_mean": 2.68
+   },
+   {
+    "fips": "48241",
+    "start": "2021-04-07",
+    "length": 3,
+    "release": "2021-04-10",
+    "released": 16,
+    "trailing_mean": 2.61
+   },
+   {
+    "fips": "48241",
+    "start": "2021-04-11",
+    "length": 5,
+    "release": "2021-04-16",
+    "released": 18,
+    "trailing_mean": 2.75
+   },
+   {
+    "fips": "48241",
+    "start": "2021-04-17",
+    "length": 4,
+    "release": "2021-04-21",
+    "released": 20,
+    "trailing_mean": 2.82
+   },
+   {
+    "fips": "48241",
+    "start": "2021-05-08",
+    "length": 3,
+    "release": "2021-05-11",
+    "released": 9,
+    "trailing_mean": 2.82
+   },
+   {
+    "fips": "48255",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 88,
+    "trailing_mean": 7.29
+   },
+   {
+    "fips": "48255",
+    "start": "2021-03-28",
+    "length": 3,
+    "release": "2021-03-31",
+    "released": 50,
+    "trailing_mean": 3.07
+   },
+   {
+    "fips": "48255",
+    "start": "2021-04-11",
+    "length": 3,
+    "release": "2021-04-14",
+    "released": 24,
+    "trailing_mean": 4.39
+   },
+   {
+    "fips": "48257",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 51,
+    "trailing_mean": 11.43
+   },
+   {
+    "fips": "48259",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 202,
+    "trailing_mean": 21.68
+   },
+   {
+    "fips": "48265",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 155,
+    "trailing_mean": 27.57
+   },
+   {
+    "fips": "48265",
+    "start": "2021-05-08",
+    "length": 3,
+    "release": "2021-05-11",
+    "released": 22,
+    "trailing_mean": 5.07
+   },
+   {
+    "fips": "48283",
+    "start": "2021-03-27",
+    "length": 4,
+    "release": "2021-03-31",
+    "released": 26,
+    "trailing_mean": 3.36
+   },
+   {
+    "fips": "48277",
+    "start": "2021-04-10",
+    "length": 3,
+    "release": "2021-04-13",
+    "released": 9,
+    "trailing_mean": 2.32
+   },
+   {
+    "fips": "48277",
+    "start": "2021-05-30",
+    "length": 4,
+    "release": "2021-06-03",
+    "released": 14,
+    "trailing_mean": 2.43
+   },
+   {
+    "fips": "48279",
+    "start": "2021-04-03",
+    "length": 4,
+    "release": "2021-04-07",
+    "released": 25,
+    "trailing_mean": 2.25
+   },
+   {
+    "fips": "48279",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 12,
+    "trailing_mean": 2.36
+   },
+   {
+    "fips": "48285",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 83,
+    "trailing_mean": 8.39
+   },
+   {
+    "fips": "48285",
+    "start": "2021-03-28",
+    "length": 3,
+    "release": "2021-03-31",
+    "released": 13,
+    "trailing_mean": 3.46
+   },
+   {
+    "fips": "48285",
+    "start": "2021-05-15",
+    "length": 3,
+    "release": "2021-05-18",
+    "released": 7,
+    "trailing_mean": 2.29
+   },
+   {
+    "fips": "48317",
+    "start": "2021-02-06",
+    "length": 3,
+    "release": "2021-02-09",
+    "released": 15,
+    "trailing_mean": 2.07
+   },
+   {
+    "fips": "48323",
+    "start": "2021-05-02",
+    "length": 3,
+    "release": "2021-05-05",
+    "released": 10,
+    "trailing_mean": 2.29
+   },
+   {
+    "fips": "48329",
+    "start": "2021-04-07",
+    "length": 6,
+    "release": "2021-04-13",
+    "released": 114,
+    "trailing_mean": 12.21
+   },
+   {
+    "fips": "48329",
+    "start": "2021-04-24",
+    "length": 3,
+    "release": "2021-04-27",
+    "released": 61,
+    "trailing_mean": 14.93
+   },
+   {
+    "fips": "48329",
+    "start": "2021-04-28",
+    "length": 6,
+    "release": "2021-05-04",
+    "released": 102,
+    "trailing_mean": 13.86
+   },
+   {
+    "fips": "48329",
+    "start": "2021-05-05",
+    "length": 6,
+    "release": "2021-05-11",
+    "released": 108,
+    "trailing_mean": 14.0
+   },
+   {
+    "fips": "48339",
+    "start": "2021-04-18",
+    "length": 3,
+    "release": "2021-04-21",
+    "released": 449,
+    "trailing_mean": 104.0
+   },
+   {
+    "fips": "48349",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 10,
+    "trailing_mean": 3.18
+   },
+   {
+    "fips": "48361",
+    "start": "2021-02-04",
+    "length": 5,
+    "release": "2021-02-09",
+    "released": 392,
+    "trailing_mean": 39.75
+   },
+   {
+    "fips": "48361",
+    "start": "2021-02-21",
+    "length": 3,
+    "release": "2021-02-24",
+    "released": 145,
+    "trailing_mean": 40.32
+   },
+   {
+    "fips": "48373",
+    "start": "2021-02-24",
+    "length": 3,
+    "release": "2021-02-27",
+    "released": 52,
+    "trailing_mean": 12.96
+   },
+   {
+    "fips": "48373",
+    "start": "2021-03-18",
+    "length": 5,
+    "release": "2021-03-23",
+    "released": 50,
+    "trailing_mean": 5.54
+   },
+   {
+    "fips": "48373",
+    "start": "2021-04-10",
+    "length": 4,
+    "release": "2021-04-14",
+    "released": 34,
+    "trailing_mean": 4.36
+   },
+   {
+    "fips": "48373",
+    "start": "2021-04-17",
+    "length": 3,
+    "release": "2021-04-20",
+    "released": 19,
+    "trailing_mean": 5.36
+   },
+   {
+    "fips": "48409",
+    "start": "2021-03-07",
+    "length": 6,
+    "release": "2021-03-13",
+    "released": 42,
+    "trailing_mean": 6.54
+   },
+   {
+    "fips": "48409",
+    "start": "2021-05-12",
+    "length": 3,
+    "release": "2021-05-15",
+    "released": 23,
+    "trailing_mean": 4.46
+   },
+   {
+    "fips": "48415",
+    "start": "2021-04-17",
+    "length": 7,
+    "release": "2021-04-24",
+    "released": 32,
+    "trailing_mean": 2.54
+   },
+   {
+    "fips": "48423",
+    "start": "2021-04-07",
+    "length": 3,
+    "release": "2021-04-10",
+    "released": 72,
+    "trailing_mean": 22.68
+   },
+   {
+    "fips": "48457",
+    "start": "2021-03-06",
+    "length": 3,
+    "release": "2021-03-09",
+    "released": 15,
+    "trailing_mean": 2.61
+   },
+   {
+    "fips": "48457",
+    "start": "2021-03-12",
+    "length": 4,
+    "release": "2021-03-16",
+    "released": 15,
+    "trailing_mean": 2.82
+   },
+   {
+    "fips": "48457",
+    "start": "2021-04-11",
+    "length": 5,
+    "release": "2021-04-16",
+    "released": 17,
+    "trailing_mean": 2.36
+   },
+   {
+    "fips": "48457",
+    "start": "2021-04-17",
+    "length": 4,
+    "release": "2021-04-21",
+    "released": 10,
+    "trailing_mean": 2.07
+   },
+   {
+    "fips": "48465",
+    "start": "2021-04-24",
+    "length": 5,
+    "release": "2021-04-29",
+    "released": 19,
+    "trailing_mean": 2.14
+   },
+   {
+    "fips": "48467",
+    "start": "2021-05-01",
+    "length": 4,
+    "release": "2021-05-05",
+    "released": 28,
+    "trailing_mean": 5.07
+   },
+   {
+    "fips": "48479",
+    "start": "2021-03-28",
+    "length": 6,
+    "release": "2021-04-03",
+    "released": 141,
+    "trailing_mean": 17.54
+   },
+   {
+    "fips": "48485",
+    "start": "2021-05-02",
+    "length": 6,
+    "release": "2021-05-08",
+    "released": 48,
+    "trailing_mean": 4.68
+   },
+   {
+    "fips": "48485",
+    "start": "2021-05-09",
+    "length": 6,
+    "release": "2021-05-15",
+    "released": 72,
+    "trailing_mean": 5.39
+   },
+   {
+    "fips": "48491",
+    "start": "2021-05-30",
+    "length": 6,
+    "release": "2021-06-05",
+    "released": 393,
+    "trailing_mean": 45.79
+   },
+   {
+    "fips": "48493",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 250,
+    "trailing_mean": 28.25
+   },
+   {
+    "fips": "48493",
+    "start": "2021-04-18",
+    "length": 3,
+    "release": "2021-04-21",
+    "released": 29,
+    "trailing_mean": 4.75
+   },
+   {
+    "fips": "48493",
+    "start": "2021-05-08",
+    "length": 3,
+    "release": "2021-05-11",
+    "released": 22,
+    "trailing_mean": 6.43
+   },
+   {
+    "fips": "48497",
+    "start": "2021-05-30",
+    "length": 3,
+    "release": "2021-06-02",
+    "released": 14,
+    "trailing_mean": 3.79
+   },
+   {
+    "fips": "48499",
+    "start": "2021-04-24",
+    "length": 4,
+    "release": "2021-04-28",
+    "released": 12,
+    "trailing_mean": 2.04
+   },
+   {
+    "fips": "48499",
+    "start": "2021-05-12",
+    "length": 6,
+    "release": "2021-05-18",
+    "released": 19,
+    "trailing_mean": 2.43
+   },
+   {
+    "fips": "48499",
+    "start": "2021-05-22",
+    "length": 3,
+    "release": "2021-05-25",
+    "released": 9,
+    "trailing_mean": 2.32
+   },
+   {
+    "fips": "48507",
+    "start": "2021-02-20",
+    "length": 3,
+    "release": "2021-02-23",
+    "released": 43,
+    "trailing_mean": 14.29
+   }
+  ],
+  "source": "data/pandemic/jhu_confirmed_us_2020-12_2021-08.csv.gz (JHU CSSE, CC BY 4.0)"
+ },
+ "wastewater_log_sd": {
+  "value": 0.6866,
+  "units": "natural log of concentration",
+  "n_sites": 79,
+  "n_samples": 1516,
+  "scope": "all sites: the archived concentration data have no Texas sample before 27 February 2022 (none in February to May 2021); the 2021 sites are in AZ, MO, MT, OR and WV",
+  "flag": "not Texas: Texas is absent from the 2021 data; a Texas 2024 sensitivity is given below",
+  "method": "per site: residuals of ln(pcr_conc_lin) from the centred 3-sample moving median (interior samples; one value per site and day), sd with ddof=1, sites with at least 5 residuals; value = median over sites",
+  "texas_sites_2021_feb_may": 0,
+  "all_sites_2021": {
+   "3sample": {
+    "median_site_sd": 0.6866,
+    "n_sites": 79,
+    "n_samples": 1516,
+    "iqr_site_sd": [
+     0.4881,
+     0.8823
+    ]
+   },
+   "7day": {
+    "median_site_sd": 0.4301,
+    "n_sites": 2,
+    "n_samples": 139,
+    "iqr_site_sd": [
+     0.3272,
+     0.5329
+    ]
+   },
+   "sites_in_extract": 84,
+   "samples_in_extract": 1538,
+   "jurisdictions": [
+    "az",
+    "mo",
+    "mt",
+    "or",
+    "wv"
+   ]
+  },
+  "sensitivity_texas_2024_feb_may": {
+   "3sample": {
+    "median_site_sd": 0.7581,
+    "n_sites": 25,
+    "n_samples": 968,
+    "iqr_site_sd": [
+     0.6635,
+     0.9632
+    ]
+   },
+   "7day": {
+    "median_site_sd": 0.6937,
+    "n_sites": 13,
+    "n_samples": 626,
+    "iqr_site_sd": [
+     0.5088,
+     0.9034
+    ]
+   },
+   "sites_in_extract": 31,
+   "samples_in_extract": 991,
+   "jurisdictions": [
+    "tx"
+   ]
+  },
+  "median3_scale_under_iid_normal_noise": 0.888,
+  "value_iid_normal_equivalent": 0.7732,
+  "value_log10": 0.2982,
+  "source": {
+   "dataset": "CDC NWSS Public SARS-CoV-2 Concentration in Wastewater Data (archived), data.cdc.gov g653-rqe2",
+   "query": "https://data.cdc.gov/resource/g653-rqe2.csv?%24select=key_plot_id%2Cdate%2Cpcr_conc_lin%2Cnormalization&%24where=date%20between%20%272021-01-01%27%20and%20%272021-06-30%27&%24order=key_plot_id%2Cdate&%24limit=50000",
+   "query_texas_2024": "https://data.cdc.gov/resource/g653-rqe2.csv?%24select=key_plot_id%2Cdate%2Cpcr_conc_lin%2Cnormalization&%24where=key_plot_id%20like%20%27%25_tx_%25%27%20AND%20date%20between%20%272024-01-15%27%20and%20%272024-06-15%27&%24order=key_plot_id%2Cdate&%24limit=50000",
+   "window": "2021-02-01 to 2021-05-31"
+  }
+ }
+}

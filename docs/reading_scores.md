@@ -87,7 +87,7 @@ numbers to a file.
 | **score (0 to 100)** | the mean over seeds of the episode scores of a model, cell and design, times 100. For foraging and trail missions the food collected is first divided by the most that any design of the directory collected on the same mission and seed (the paper divides by the best of its six first designs), so every family is on a scale of 0 to 100. |
 | **coordinator advantage** | the coordinator's score minus that of the best other design in the same row, in points. When the other designs are decentralized this is the D(N) of the span-of-control law: positive while the coordinator leads, negative once it has fallen behind. `natureswarm experiment span-law --runs DIR` fits the law to these values. |
 | **calls/episode** | decisions per episode. A coordinator makes few calls that each give many orders; a decentralized design makes one call per drone decision. |
-| **prompt tokens/call**, **output tokens/call** | the length of what a call reads and writes. The paper's Fig. 2f shows the coordinator's prompt growing with the team while a drone's stays flat. |
+| **prompt tokens/call**, **output tokens/call** | the length of what a call reads and writes. The paper's Fig. 3d shows the coordinator's prompt growing with the team while a drone's stays flat. |
 | **US$/episode** | list price of an episode's calls (zero for model-free runs) |
 | **orders/call** | district worlds only: orders given per call of a central design, the coordinator's span of control in the episode |
 | **idle %** | district worlds only: the share of drone time steps spent without a task under a central design |

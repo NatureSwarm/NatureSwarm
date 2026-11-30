@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(d) realtime: Simulated real time and slow, lossy links.
 
-  Reproduces     Fig. 3d, Fig. 3e
+  Reproduces     Fig. 6c, Fig. 6d
   Test bed       RescueEnv in simulated time (model calls take time; mesh radio)
   Designs        simulated time: coordinator, two-level-coordinator, response-threshold,
                  natureswarm-neighbour-fade10; slow, lossy links (--study links): coordinator, two-level-coordinator,

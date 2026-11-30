@@ -1,0 +1,307 @@
+file	source	role
+runners/law_r18_l7_run.py	scripts/law_r18_l7_run.py	listed
+runners/nature_style.py	scripts/nature_style.py	imported by nc_frontier_span.py
+runners/nc_adaptive_m2_run.py	scripts/nc_adaptive_m2_run.py	listed
+runners/nc_analysis.py	scripts/nc_analysis.py	imported by nc_design_confirm.py
+runners/nc_batched_centre_run.py	scripts/nc_batched_centre_run.py	listed
+runners/nc_centre.py	scripts/nc_centre.py	imported by nc_planner_tool.py
+runners/nc_centre_run.py	scripts/nc_centre_run.py	listed
+runners/nc_coupled_run.py	scripts/nc_coupled_run.py	listed
+runners/nc_coupled_tool_run.py	scripts/nc_coupled_tool_run.py	listed
+runners/nc_design_confirm.py	scripts/nc_design_confirm.py	imported by nc_router_run.py
+runners/nc_design_run.py	scripts/nc_design_run.py	listed
+runners/nc_e1_onehop_run.py	scripts/nc_e1_onehop_run.py	listed
+runners/nc_e2_dev_run.py	scripts/nc_e2_dev_run.py	listed
+runners/nc_e3_run.py	scripts/nc_e3_run.py	listed
+runners/nc_evo_economy_run.py	scripts/nc_evo_economy_run.py	listed
+runners/nc_evo_methods2_run.py	scripts/nc_evo_methods2_run.py	listed
+runners/nc_evo_methods3_run.py	scripts/nc_evo_methods3_run.py	listed
+runners/nc_evo_methods_run.py	scripts/nc_evo_methods_run.py	listed
+runners/nc_evo_regimes.py	scripts/nc_evo_regimes.py	imported by nc_centre.py
+runners/nc_evo_regimes_run.py	scripts/nc_evo_regimes_run.py	listed
+runners/nc_evo_span_run.py	scripts/nc_evo_span_run.py	listed
+runners/nc_fig3c_fill_run.py	scripts/nc_fig3c_fill_run.py	listed
+runners/nc_frontier_span.py	scripts/nc_frontier_span.py	imported by nc_frontier_span_run.py
+runners/nc_frontier_span_run.py	scripts/nc_frontier_span_run.py	listed
+runners/nc_hard_run.py	scripts/nc_hard_run.py	listed
+runners/nc_info_load_run.py	scripts/nc_info_load_run.py	listed
+runners/nc_levels_costly_run.py	scripts/nc_levels_costly_run.py	listed
+runners/nc_levels_run.py	scripts/nc_levels_run.py	listed
+runners/nc_planner_tool.py	scripts/nc_planner_tool.py	imported by nc_span_theory_run.py
+runners/nc_planner_tool_run.py	scripts/nc_planner_tool_run.py	listed
+runners/nc_read_padding_run.py	scripts/nc_read_padding_run.py	listed
+runners/nc_realistic_run.py	scripts/nc_realistic_run.py	listed
+runners/nc_realtime_crossing_run.py	scripts/nc_realtime_crossing_run.py	listed
+runners/nc_reviewer_checks_run.py	scripts/nc_reviewer_checks_run.py	listed
+runners/nc_robust_stats.py	scripts/nc_robust_stats.py	imported by nc_analysis.py
+runners/nc_router_run.py	scripts/nc_router_run.py	listed
+runners/nc_shared_area_run.py	scripts/nc_shared_area_run.py	listed
+runners/nc_span.py	scripts/nc_span.py	imported by nc_v45_options_cadence_run.py
+runners/nc_span_run.py	scripts/nc_span_run.py	listed
+runners/nc_span_theory2_run.py	scripts/nc_span_theory2_run.py	listed
+runners/nc_span_theory_run.py	scripts/nc_span_theory_run.py	listed
+runners/nc_strong_checks_run.py	scripts/nc_strong_checks_run.py	listed
+runners/nc_targeted_run.py	scripts/nc_targeted_run.py	listed
+runners/nc_text_clean_run.py	scripts/nc_text_clean_run.py	listed
+runners/nc_text_run.py	scripts/nc_text_run.py	listed
+runners/nc_v30_p_cadence_run.py	scripts/nc_v30_p_cadence_run.py	listed
+runners/nc_v30_p_concurrency_run.py	scripts/nc_v30_p_concurrency_run.py	listed
+runners/nc_v30_p_frontier_own_run.py	scripts/nc_v30_p_frontier_own_run.py	listed
+runners/nc_v30_p_search_power_run.py	scripts/nc_v30_p_search_power_run.py	listed
+runners/nc_v41_adaptive_run.py	scripts/nc_v41_adaptive_run.py	listed
+runners/nc_v45_budget_matched_run.py	scripts/nc_v45_budget_matched_run.py	listed
+runners/nc_v45_code_only_run.py	scripts/nc_v45_code_only_run.py	listed
+runners/nc_v45_concurrency_argon_run.py	scripts/nc_v45_concurrency_argon_run.py	listed
+runners/nc_v45_mosaic_loo_run.py	scripts/nc_v45_mosaic_loo_run.py	listed
+runners/nc_v45_options_cadence_run.py	scripts/nc_v45_options_cadence_run.py	listed
+runners/nc_v50_adaptive_sens_run.py	scripts/nc_v50_adaptive_sens_run.py	listed
+runners/nc_v50_coupled_mosaic_run.py	scripts/nc_v50_coupled_mosaic_run.py	listed
+runners/nc_v50_search_space.py	scripts/nc_v50_search_space.py	imported by nc_v50_search_space_run.py
+runners/nc_v50_search_space_run.py	scripts/nc_v50_search_space_run.py	listed
+runners/nmi_declutter.py	scripts/nmi_declutter.py	imported by nature_style.py
+runners/nsw_display.py	scripts/nsw_display.py	imported by nature_style.py
+runners/pandemic_dev12_run.py	scripts/pandemic_dev12_run.py	listed
+runners/pandemic_dev13_run.py	scripts/pandemic_dev13_run.py	listed
+runners/pandemic_p6_run.py	scripts/pandemic_p6_run.py	listed
+runners/pandemic_r34_run.py	scripts/pandemic_r34_run.py	listed
+runners/pandemic_run.py	scripts/pandemic_run.py	listed
+runners/pandemic_search_r32.py	scripts/pandemic_search_r32.py	listed
+runners/r14_x1_run.py	scripts/r14_x1_run.py	listed
+runners/r14_x2_run.py	scripts/r14_x2_run.py	listed
+runners/r14_x3_dev.py	scripts/r14_x3_dev.py	listed
+runners/r14_x3_run.py	scripts/r14_x3_run.py	listed
+runners/r14_x3b_run.py	scripts/r14_x3b_run.py	listed
+runners/r14_x4_run.py	scripts/r14_x4_run.py	listed
+runners/r14_x5_run.py	scripts/r14_x5_run.py	listed
+runners/r28_district_coord_run.py	scripts/r28_district_coord_run.py	listed
+runners/r29_rt_shared_run.py	scripts/r29_rt_shared_run.py	listed
+runners/r34_auction_run.py	scripts/r34_auction_run.py	listed
+runners/r34_conf10_run.py	scripts/r34_conf10_run.py	listed
+runners/r34_evo2_run.py	scripts/r34_evo2_run.py	listed
+runners/r39_argon_board_run.py	scripts/r39_argon_board_run.py	listed
+runners/r39_board_run.py	scripts/r39_board_run.py	listed
+runners/r39_gptoss_nsw_run.py	scripts/r39_gptoss_nsw_run.py	listed
+runners/rescue_analysis.py	scripts/rescue_analysis.py	imported by nc_robust_stats.py
+runners/surge_run.py	scripts/surge_run.py	listed
+analysis/a1_orders.py	experiments/review_r14/a1_orders.py	listed
+analysis/a2_fixed_comparator.py	experiments/review_r14/a2_fixed_comparator.py	listed
+analysis/a5_neutral.py	experiments/review_r14/a5_neutral.py	listed
+analysis/b1_law_reanalysis.py	experiments/law_r18/b1_law_reanalysis.py	listed
+analysis/b2_forms_and_shared.py	experiments/law_r18/b2_forms_and_shared.py	listed
+analysis/completion_time.py	paper_nmi/notes/round25/completion_time.py	listed
+analysis/make_note28.py	paper_nmi/notes/round23/make_note28.py	listed
+analysis/nature_fig2_span.py	scripts/nature_fig2_span.py	imported by note34.py
+analysis/nature_fig8_laws.py	scripts/nature_fig8_laws.py	imported by nature_v49_fig3.py
+analysis/nature_fig_fragile.py	scripts/nature_fig_fragile.py	imported by nature_v49_fig3.py
+analysis/nature_fig_natureenv.py	scripts/nature_fig_natureenv.py	imported by nature_v44_fig_scale.py
+analysis/nature_fig_regime_map.py	scripts/nature_fig_regime_map.py	imported by nature_fig2_span.py
+analysis/nature_fig_scaling.py	scripts/nature_fig_scaling.py	imported by nature_fig2_span.py
+analysis/nature_fig_selection.py	scripts/nature_fig_selection.py	imported by nature_fig8_laws.py
+analysis/nature_figs_centre_mosaic.py	scripts/nature_figs_centre_mosaic.py	imported by nature_v49_fig3.py
+analysis/nature_picto.py	scripts/nature_picto.py	imported by nature_fig2_span.py
+analysis/nature_style.py	scripts/nature_style.py	imported by nc_frontier_span.py
+analysis/nature_typeset.py	scripts/nature_typeset.py	imported by nature_fig2_span.py
+analysis/nature_v44_fig_natureswarm.py	scripts/nature_v44_fig_natureswarm.py	imported by note34.py
+analysis/nature_v44_fig_scale.py	scripts/nature_v44_fig_scale.py	imported by note34.py
+analysis/nature_v49_fig2.py	scripts/nature_v49_fig2.py	imported by note34.py
+analysis/nature_v49_fig3.py	scripts/nature_v49_fig3.py	imported by nature_v44_fig_natureswarm.py
+analysis/nature_v50_sfig_pandemic.py	scripts/nature_v50_sfig_pandemic.py	imported by nmi_fig2_row3.py
+analysis/nature_v59_sfig_cost.py	scripts/nature_v59_sfig_cost.py	listed
+analysis/nc_adaptive_m2.py	scripts/nc_adaptive_m2.py	listed
+analysis/nc_analysis.py	scripts/nc_analysis.py	listed
+analysis/nc_batched_centre.py	scripts/nc_batched_centre.py	listed
+analysis/nc_batched_centre_run.py	scripts/nc_batched_centre_run.py	imported by nc_batched_centre.py
+analysis/nc_centre.py	scripts/nc_centre.py	listed
+analysis/nc_centre_run.py	scripts/nc_centre_run.py	imported by nc_centre.py
+analysis/nc_coupled.py	scripts/nc_coupled.py	listed
+analysis/nc_coupled_run.py	scripts/nc_coupled_run.py	imported by nc_coupled.py
+analysis/nc_coupled_tool.py	scripts/nc_coupled_tool.py	listed
+analysis/nc_coupled_tool_run.py	scripts/nc_coupled_tool_run.py	imported by nc_coupled_tool.py
+analysis/nc_design_confirm.py	scripts/nc_design_confirm.py	listed
+analysis/nc_design_fixes.py	scripts/nc_design_fixes.py	imported by nc_round3_controls.py
+analysis/nc_design_run.py	scripts/nc_design_run.py	imported by nc_design_confirm.py
+analysis/nc_e1_onehop.py	scripts/nc_e1_onehop.py	listed
+analysis/nc_e1_onehop_run.py	scripts/nc_e1_onehop_run.py	imported by nc_e1_onehop.py
+analysis/nc_e2_dev_run.py	scripts/nc_e2_dev_run.py	imported by nc_e3_run.py
+analysis/nc_e3.py	scripts/nc_e3.py	listed
+analysis/nc_e3_run.py	scripts/nc_e3_run.py	imported by nc_e3.py
+analysis/nc_evo_methods.py	scripts/nc_evo_methods.py	listed
+analysis/nc_evo_methods2.py	scripts/nc_evo_methods2.py	listed
+analysis/nc_evo_methods3.py	scripts/nc_evo_methods3.py	listed
+analysis/nc_evo_methods_run.py	scripts/nc_evo_methods_run.py	imported by nc_v30_p_search_power.py
+analysis/nc_evo_regimes.py	scripts/nc_evo_regimes.py	listed
+analysis/nc_evo_regimes_run.py	scripts/nc_evo_regimes_run.py	imported by nc_strong_checks.py
+analysis/nc_evo_span.py	scripts/nc_evo_span.py	listed
+analysis/nc_fig3c_fill.py	scripts/nc_fig3c_fill.py	listed
+analysis/nc_frontier_span.py	scripts/nc_frontier_span.py	listed
+analysis/nc_frontier_span_run.py	scripts/nc_frontier_span_run.py	imported by nc_frontier_span.py
+analysis/nc_hard_analyse.py	scripts/nc_hard_analyse.py	listed
+analysis/nc_info_load.py	scripts/nc_info_load.py	listed
+analysis/nc_info_load_run.py	scripts/nc_info_load_run.py	imported by nc_info_load.py
+analysis/nc_laws.py	scripts/nc_laws.py	listed
+analysis/nc_levels.py	scripts/nc_levels.py	listed
+analysis/nc_levels_costly.py	scripts/nc_levels_costly.py	listed
+analysis/nc_levels_costly_run.py	scripts/nc_levels_costly_run.py	imported by nc_levels_costly.py
+analysis/nc_levels_run.py	scripts/nc_levels_run.py	imported by nc_levels.py
+analysis/nc_planner_tool.py	scripts/nc_planner_tool.py	listed
+analysis/nc_planner_tool_run.py	scripts/nc_planner_tool_run.py	imported by nc_planner_tool.py
+analysis/nc_price_1024.py	scripts/nc_price_1024.py	listed
+analysis/nc_read_padding.py	scripts/nc_read_padding.py	listed
+analysis/nc_read_padding_run.py	scripts/nc_read_padding_run.py	imported by nc_read_padding.py
+analysis/nc_realistic.py	scripts/nc_realistic.py	listed
+analysis/nc_realistic_run.py	scripts/nc_realistic_run.py	imported by nc_info_load_run.py
+analysis/nc_realtime_crossing.py	scripts/nc_realtime_crossing.py	listed
+analysis/nc_realtime_crossing_run.py	scripts/nc_realtime_crossing_run.py	imported by nc_realtime_crossing.py
+analysis/nc_reviewer_checks.py	scripts/nc_reviewer_checks.py	listed
+analysis/nc_reviewer_checks_run.py	scripts/nc_reviewer_checks_run.py	imported by nc_reviewer_checks.py
+analysis/nc_robust_stats.py	scripts/nc_robust_stats.py	listed
+analysis/nc_round3_controls.py	scripts/nc_round3_controls.py	listed
+analysis/nc_router.py	scripts/nc_router.py	listed
+analysis/nc_router_run.py	scripts/nc_router_run.py	imported by nc_round3_controls.py
+analysis/nc_shared_area.py	scripts/nc_shared_area.py	listed
+analysis/nc_shared_area_run.py	scripts/nc_shared_area_run.py	imported by r14_x1_run.py
+analysis/nc_span.py	scripts/nc_span.py	listed
+analysis/nc_span_run.py	scripts/nc_span_run.py	imported by nc_span.py
+analysis/nc_span_theory2_run.py	scripts/nc_span_theory2_run.py	imported by nc_laws.py
+analysis/nc_span_theory_run.py	scripts/nc_span_theory_run.py	imported by nc_frontier_span.py
+analysis/nc_strong_checks.py	scripts/nc_strong_checks.py	listed
+analysis/nc_strong_checks_run.py	scripts/nc_strong_checks_run.py	imported by nc_info_load.py
+analysis/nc_strong_model.py	scripts/nc_strong_model.py	listed
+analysis/nc_supp_visuals.py	scripts/nc_supp_visuals.py	imported by nature_fig_scaling.py
+analysis/nc_targeted.py	scripts/nc_targeted.py	listed
+analysis/nc_text.py	scripts/nc_text.py	listed
+analysis/nc_text_clean.py	scripts/nc_text_clean.py	listed
+analysis/nc_text_clean_run.py	scripts/nc_text_clean_run.py	imported by nc_text_clean.py
+analysis/nc_text_run.py	scripts/nc_text_run.py	imported by nc_text_clean_run.py
+analysis/nc_theory.py	scripts/nc_theory.py	imported by nc_laws.py
+analysis/nc_v28_analyses.py	scripts/nc_v28_analyses.py	imported by nc_v39_table.py
+analysis/nc_v30_p_cadence.py	scripts/nc_v30_p_cadence.py	listed
+analysis/nc_v30_p_cadence_run.py	scripts/nc_v30_p_cadence_run.py	imported by nc_v39_table.py
+analysis/nc_v30_p_concurrency.py	scripts/nc_v30_p_concurrency.py	listed
+analysis/nc_v30_p_frontier_own.py	scripts/nc_v30_p_frontier_own.py	listed
+analysis/nc_v30_p_search_power.py	scripts/nc_v30_p_search_power.py	listed
+analysis/nc_v30_p_search_power_run.py	scripts/nc_v30_p_search_power_run.py	imported by nc_v30_p_search_power.py
+analysis/nc_v39_table.py	scripts/nc_v39_table.py	listed
+analysis/nc_v40_resources.py	scripts/nc_v40_resources.py	imported by nature_v59_sfig_cost.py
+analysis/nc_v41_adaptive.py	scripts/nc_v41_adaptive.py	listed
+analysis/nc_v41_adaptive_run.py	scripts/nc_v41_adaptive_run.py	imported by nc_v41_adaptive.py
+analysis/nc_v45_budget_matched.py	scripts/nc_v45_budget_matched.py	listed
+analysis/nc_v45_budget_matched_run.py	scripts/nc_v45_budget_matched_run.py	imported by nc_v45_budget_matched.py
+analysis/nc_v45_code_only.py	scripts/nc_v45_code_only.py	listed
+analysis/nc_v45_code_only_run.py	scripts/nc_v45_code_only_run.py	imported by nc_v45_code_only.py
+analysis/nc_v45_concurrency_argon.py	scripts/nc_v45_concurrency_argon.py	listed
+analysis/nc_v45_mosaic_loo.py	scripts/nc_v45_mosaic_loo.py	listed
+analysis/nc_v45_mosaic_loo_run.py	scripts/nc_v45_mosaic_loo_run.py	imported by nc_v45_mosaic_loo.py
+analysis/nc_v45_options_cadence.py	scripts/nc_v45_options_cadence.py	listed
+analysis/nc_v45_options_cadence_run.py	scripts/nc_v45_options_cadence_run.py	imported by nc_v45_options_cadence.py
+analysis/nc_v50_adaptive_sens.py	scripts/nc_v50_adaptive_sens.py	listed
+analysis/nc_v50_adaptive_sens_run.py	scripts/nc_v50_adaptive_sens_run.py	imported by nc_v50_adaptive_sens.py
+analysis/nc_v50_coupled_mosaic.py	scripts/nc_v50_coupled_mosaic.py	listed
+analysis/nc_v50_coupled_mosaic_run.py	scripts/nc_v50_coupled_mosaic_run.py	imported by nc_v50_coupled_mosaic.py
+analysis/nc_v50_law_text.py	scripts/nc_v50_law_text.py	listed
+analysis/nc_v50_search_space.py	scripts/nc_v50_search_space.py	listed
+analysis/nmi_declutter.py	scripts/nmi_declutter.py	imported by nature_style.py
+analysis/nmi_fig2_row3.py	scripts/nmi_fig2_row3.py	imported by nature_v44_fig_natureswarm.py
+analysis/nmi_si_note11_r18.py	scripts/nmi_si_note11_r18.py	listed
+analysis/note30.py	paper_nmi/notes/round28/note30.py	listed
+analysis/note31.py	paper_nmi/notes/round29/note31.py	listed
+analysis/note32.py	paper_nmi/notes/round30/note32.py	listed
+analysis/note32_search.py	paper_nmi/notes/round32/note32_search.py	listed
+analysis/note34.py	paper_nmi/notes/round34/note34.py	listed
+analysis/note39.py	paper_nmi/notes/round39/note39.py	listed
+analysis/nsw_display.py	scripts/nsw_display.py	imported by nc_realistic.py
+analysis/pandemic_analyze.py	scripts/pandemic_analyze.py	listed
+analysis/pandemic_analyze_main.py	scripts/pandemic_analyze_main.py	listed
+analysis/pandemic_analyze_p3.py	scripts/pandemic_analyze_p3.py	listed
+analysis/pandemic_analyze_p4.py	scripts/pandemic_analyze_p4.py	listed
+analysis/pandemic_analyze_p5.py	scripts/pandemic_analyze_p5.py	listed
+analysis/pandemic_analyze_p6.py	scripts/pandemic_analyze_p6.py	listed
+analysis/pandemic_dev13_run.py	scripts/pandemic_dev13_run.py	imported by note32.py
+analysis/pandemic_r34_analyze.py	scripts/pandemic_r34_analyze.py	listed
+analysis/pandemic_run.py	scripts/pandemic_run.py	imported by pandemic_dev13_run.py
+analysis/pandemic_search_r32.py	scripts/pandemic_search_r32.py	imported by note32_search.py
+analysis/pandemic_secondary.py	scripts/pandemic_secondary.py	listed
+analysis/pandemic_supp_note20.py	scripts/pandemic_supp_note20.py	listed
+analysis/r14_x1.py	scripts/r14_x1.py	listed
+analysis/r14_x1_run.py	scripts/r14_x1_run.py	imported by r14_x1.py
+analysis/r14_x2.py	scripts/r14_x2.py	listed
+analysis/r14_x2_run.py	scripts/r14_x2_run.py	imported by r14_x2.py
+analysis/r14_x3.py	scripts/r14_x3.py	listed
+analysis/r14_x3_run.py	scripts/r14_x3_run.py	imported by r14_x3.py
+analysis/r14_x3b.py	scripts/r14_x3b.py	listed
+analysis/r14_x3b_run.py	scripts/r14_x3b_run.py	imported by r14_x3b.py
+analysis/r14_x4.py	scripts/r14_x4.py	listed
+analysis/r14_x5.py	scripts/r14_x5.py	listed
+analysis/r28_district_coord.py	scripts/r28_district_coord.py	listed
+analysis/r29_rt_shared.py	scripts/r29_rt_shared.py	listed
+analysis/r34_auction_analyze.py	scripts/r34_auction_analyze.py	listed
+analysis/r34_evo2_analyze.py	scripts/r34_evo2_analyze.py	listed
+analysis/r39_board_analyze.py	scripts/r39_board_analyze.py	listed
+analysis/rescue_analysis.py	scripts/rescue_analysis.py	listed
+analysis/rescue_robustness.py	scripts/rescue_robustness.py	listed
+analysis/surge_analyze.py	scripts/surge_analyze.py	listed
+figures/make_fig_pptx.py	scripts/make_fig_pptx.py	listed
+figures/nature_fig1_overview.py	scripts/nature_fig1_overview.py	listed
+figures/nature_fig2_span.py	scripts/nature_fig2_span.py	listed
+figures/nature_fig3_bookkeeping.py	scripts/nature_fig3_bookkeeping.py	listed
+figures/nature_fig6_team_selection.py	scripts/nature_fig6_team_selection.py	listed
+figures/nature_fig7_levels.py	scripts/nature_fig7_levels.py	imported by nature_v49_fig6.py
+figures/nature_fig8_laws.py	scripts/nature_fig8_laws.py	listed
+figures/nature_fig9_readwrite.py	scripts/nature_fig9_readwrite.py	listed
+figures/nature_fig_centres.py	scripts/nature_fig_centres.py	imported by nature_fig3_bookkeeping.py
+figures/nature_fig_fragile.py	scripts/nature_fig_fragile.py	listed
+figures/nature_fig_natureenv.py	scripts/nature_fig_natureenv.py	listed
+figures/nature_fig_planner_tool.py	scripts/nature_fig_planner_tool.py	listed
+figures/nature_fig_regime_map.py	scripts/nature_fig_regime_map.py	listed
+figures/nature_fig_scaling.py	scripts/nature_fig_scaling.py	listed
+figures/nature_fig_selection.py	scripts/nature_fig_selection.py	listed
+figures/nature_fig_where.py	scripts/nature_fig_where.py	listed
+figures/nature_figs_centre_mosaic.py	scripts/nature_figs_centre_mosaic.py	listed
+figures/nature_picto.py	scripts/nature_picto.py	listed
+figures/nature_style.py	scripts/nature_style.py	listed
+figures/nature_typeset.py	scripts/nature_typeset.py	listed
+figures/nature_v44_fig_disrupt.py	scripts/nature_v44_fig_disrupt.py	listed
+figures/nature_v44_fig_natureswarm.py	scripts/nature_v44_fig_natureswarm.py	listed
+figures/nature_v44_fig_scale.py	scripts/nature_v44_fig_scale.py	listed
+figures/nature_v49_fig2.py	scripts/nature_v49_fig2.py	listed
+figures/nature_v49_fig3.py	scripts/nature_v49_fig3.py	listed
+figures/nature_v49_fig4.py	scripts/nature_v49_fig4.py	listed
+figures/nature_v49_fig5.py	scripts/nature_v49_fig5.py	listed
+figures/nature_v49_fig6.py	scripts/nature_v49_fig6.py	imported by nature_v49_fig5.py
+figures/nature_v50_sfig_pandemic.py	scripts/nature_v50_sfig_pandemic.py	imported by nmi_fig2_row3.py
+figures/nc_analysis.py	scripts/nc_analysis.py	imported by nc_design_confirm.py
+figures/nc_centre.py	scripts/nc_centre.py	imported by nc_planner_tool.py
+figures/nc_centre_run.py	scripts/nc_centre_run.py	imported by nc_centre.py
+figures/nc_design_confirm.py	scripts/nc_design_confirm.py	imported by nature_v49_fig3.py
+figures/nc_design_run.py	scripts/nc_design_run.py	imported by nature_v49_fig3.py
+figures/nc_e2_dev_run.py	scripts/nc_e2_dev_run.py	imported by nc_e3_run.py
+figures/nc_e3.py	scripts/nc_e3.py	imported by nature_v49_fig3.py
+figures/nc_e3_run.py	scripts/nc_e3_run.py	imported by nc_e3.py
+figures/nc_evo_methods_run.py	scripts/nc_evo_methods_run.py	imported by nc_v41_adaptive_run.py
+figures/nc_evo_regimes.py	scripts/nc_evo_regimes.py	imported by nc_centre.py
+figures/nc_evo_regimes_run.py	scripts/nc_evo_regimes_run.py	imported by nc_strong_checks_run.py
+figures/nc_frontier_span.py	scripts/nc_frontier_span.py	imported by nc_frontier_span_run.py
+figures/nc_frontier_span_run.py	scripts/nc_frontier_span_run.py	imported by nc_e3_run.py
+figures/nc_info_load_run.py	scripts/nc_info_load_run.py	imported by nature_fig9_readwrite.py
+figures/nc_planner_tool.py	scripts/nc_planner_tool.py	imported by nc_span_theory_run.py
+figures/nc_planner_tool_run.py	scripts/nc_planner_tool_run.py	imported by nc_planner_tool.py
+figures/nc_realistic.py	scripts/nc_realistic.py	imported by nature_figs_centre_mosaic.py
+figures/nc_realistic_run.py	scripts/nc_realistic_run.py	imported by nc_info_load_run.py
+figures/nc_robust_stats.py	scripts/nc_robust_stats.py	imported by nc_analysis.py
+figures/nc_span.py	scripts/nc_span.py	imported by nc_v41_adaptive.py
+figures/nc_span_run.py	scripts/nc_span_run.py	imported by nc_supp_visuals.py
+figures/nc_span_theory_run.py	scripts/nc_span_theory_run.py	imported by nc_frontier_span.py
+figures/nc_strong_checks_run.py	scripts/nc_strong_checks_run.py	imported by nc_info_load_run.py
+figures/nc_supp_visuals.py	scripts/nc_supp_visuals.py	listed
+figures/nc_targeted.py	scripts/nc_targeted.py	imported by nature_figs_centre_mosaic.py
+figures/nc_v41_adaptive.py	scripts/nc_v41_adaptive.py	listed
+figures/nc_v41_adaptive_run.py	scripts/nc_v41_adaptive_run.py	imported by nc_v41_adaptive.py
+figures/nmi_declutter.py	scripts/nmi_declutter.py	listed
+figures/nmi_fig2_row3.py	scripts/nmi_fig2_row3.py	listed
+figures/nmi_fig4_law_r18.py	scripts/nmi_fig4_law_r18.py	listed
+figures/nmi_fig5_ab.py	scripts/nmi_fig5_ab.py	listed
+figures/nmi_fig5_compose.py	scripts/nmi_fig5_compose.py	listed
+figures/nsw_display.py	scripts/nsw_display.py	listed
+figures/pandemic_analyze_p6.py	scripts/pandemic_analyze_p6.py	listed
+figures/rescue_analysis.py	scripts/rescue_analysis.py	imported by rescue_robustness.py
+figures/rescue_robustness.py	scripts/rescue_robustness.py	imported by nature_figs_centre_mosaic.py

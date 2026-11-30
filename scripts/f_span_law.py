@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """(f) span-law: Span-of-control law: fit on small teams, predict larger ones.
 
-  Reproduces     Fig. 4a, Fig. 4b, Fig. 4c
+  Reproduces     Supplementary Note 11, Supplementary Note 11, Supplementary Note 11
   Test bed       no episode is run: the law is fitted to stored D(N) points, or to the episodes of rescue-scaling
   Designs        the coordinator against the best decentralized design per cell (bee, natureswarm,
                  response-threshold)
-  Models         the stored D(N) points of the seven models of Fig. 4a; with --runs DIR, the models of your own
+  Models         the stored D(N) points of the seven models of Supplementary Note 11; with --runs DIR, the models of your own
                  rescue-scaling run
   Sizes, worlds  fitted on 8, 16 and 32 drones; predicts 64 drones and more
   Seeds          none: no episode is run

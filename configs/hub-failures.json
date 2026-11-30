@@ -1,11 +1,11 @@
 {
   "experiment": "hub-failures",
   "letter": "c",
-  "title": "Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 3a-c)",
+  "title": "Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 6a, 6b)",
   "reproduces": [
-    "Fig. 3a",
-    "Fig. 3b",
-    "Fig. 3c"
+    "Fig. 6a",
+    "Fig. 6a",
+    "Fig. 6b"
   ],
   "test_bed": "RescueEnv single-base missions and NatureEnv missions in which a hub can fail",
   "paper_run": "within the US$16.79 of NatureSwarm's development and confirmation; first robustness grids US$20.99 (RescueEnv) and US$13.08 (NatureEnv)",

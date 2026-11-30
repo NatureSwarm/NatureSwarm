@@ -1,12 +1,12 @@
-"""(a) NatureEnv: designs by mission and model (paper Fig. 2a-c).
+"""(a) NatureEnv: designs by mission and model (paper Fig. 3a-c).
 
 The 24 missions (nest-site selection, foraging and trails, competition, migration) run by each design with each
 model on the same habitats (a seed fixes the habitat for every design and model).
 
-  --set main          the six first designs: coordinator, solitary, bee, ant, flock, broadcast (Fig. 2a, 2c;
+  --set main          the six first designs: coordinator, solitary, bee, ant, flock, broadcast (Fig. 3a, 3c;
                       eight models, seeds 0-2)
   --set confirmation  team-wide NatureSwarm, the shared board, bee, solitary and the coordinator on the 24 missions
-                      and the two missions where a hub can fail, nest-k7-liars and trail-block-early (Fig. 2b; seeds
+                      and the two missions where a hub can fail, nest-k7-liars and trail-block-early (Fig. 3b; seeds
                       3-5 for the two Gemini Flash-Lite models, seeds 0-2 for gpt-oss 20B and Gemma 3 12B)
 
 Scores are normalized as in the paper: nest-site selection and migration use the mission's score, competition the

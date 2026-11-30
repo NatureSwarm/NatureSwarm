@@ -1,10 +1,10 @@
 {
   "experiment": "padding-planner",
   "letter": "g",
-  "title": "Prompt padding and stronger central designs (Fig. 4d, 4e)",
+  "title": "Prompt padding and stronger central designs (Fig. 4b, 4c)",
   "reproduces": [
-    "Fig. 4d",
-    "Fig. 4e"
+    "Fig. 4b",
+    "Fig. 4c"
   ],
   "test_bed": "RescueEnv, district worlds",
   "paper_run": "padded prompts: 120 episodes, US$9.35; stronger central designs: 188 episodes, US$29.79, and the planner tool: 90 episodes, US$1.11",

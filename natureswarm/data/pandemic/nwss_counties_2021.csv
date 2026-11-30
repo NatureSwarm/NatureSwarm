@@ -1,0 +1,61 @@
+fips,name,state,n_sites,jurisdictions,first_date_end,last_date_end,sites
+04027,Yuma County,AZ,7,Arizona,2021-04-01,2021-07-31,NWSS_az_1053_Before treatment plant_82_raw wastewater;NWSS_az_1054_Treatment plant_raw wastewater;NWSS_az_1056_Treatment plant_raw wastewater;NWSS_az_1057_Treatment plant_raw wastewater;NWSS_az_1058_Treatment plant_raw wastewater;NWSS_az_1059_Treatment plant_raw wastewater;NWSS_az_1061_Treatment plant_raw wastewater
+20209,Wyandotte County,KS,1,Missouri,2021-04-05,2021-07-31,NWSS_mo_200_Treatment plant_raw wastewater
+29007,Audrain County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_253_Treatment plant_raw wastewater
+29009,Barry County,MO,2,Missouri,2021-04-01,2021-07-31,NWSS_mo_259_Treatment plant_raw wastewater;NWSS_mo_87_Treatment plant_raw wastewater
+29019,Boone County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_119_Treatment plant_raw wastewater
+29021,Buchanan County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_385_Treatment plant_raw wastewater
+29027,Callaway County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_190_Treatment plant_raw wastewater
+29031,Cape Girardeau County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_81_Treatment plant_raw wastewater
+29037,Cass County,MO,3,Missouri,2021-04-01,2021-07-31,NWSS_mo_195_Treatment plant_raw wastewater;NWSS_mo_217_Treatment plant_raw wastewater;NWSS_mo_826_Treatment plant_raw wastewater
+29043,Christian County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_381_Treatment plant_raw wastewater
+29047,Clay County,MO,5,Missouri,2021-04-01,2021-07-31,NWSS_mo_194_Treatment plant_raw wastewater;NWSS_mo_197_Treatment plant_raw wastewater;NWSS_mo_198_Treatment plant_raw wastewater;NWSS_mo_199_Treatment plant_raw wastewater;NWSS_mo_218_Treatment plant_raw wastewater
+29051,Cole County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_190_Treatment plant_raw wastewater
+29071,Franklin County,MO,1,Missouri,2021-04-08,2021-07-31,NWSS_mo_429_Treatment plant_raw wastewater
+29077,Greene County,MO,2,Missouri,2021-04-01,2021-07-31,NWSS_mo_380_Treatment plant_raw wastewater;NWSS_mo_381_Treatment plant_raw wastewater
+29091,Howell County,MO,1,Missouri,2021-04-04,2021-07-31,NWSS_mo_441_Treatment plant_raw wastewater
+29095,Jackson County,MO,4,Missouri,2021-04-01,2021-07-31,NWSS_mo_195_Treatment plant_raw wastewater;NWSS_mo_196_Treatment plant_raw wastewater;NWSS_mo_200_Treatment plant_raw wastewater;NWSS_mo_217_Treatment plant_raw wastewater
+29097,Jasper County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_192_Treatment plant_raw wastewater
+29099,Jefferson County,MO,2,Missouri,2021-04-01,2021-07-31,NWSS_mo_266_Treatment plant_raw wastewater;NWSS_mo_269_Treatment plant_raw wastewater
+29101,Johnson County,MO,4,Missouri,2021-04-01,2021-07-31,NWSS_mo_195_Treatment plant_raw wastewater;NWSS_mo_200_Treatment plant_raw wastewater;NWSS_mo_423_Treatment plant_raw wastewater;NWSS_mo_424_Treatment plant_raw wastewater
+29109,Lawrence County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_259_Treatment plant_raw wastewater
+29113,Lincoln County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_404_Treatment plant_raw wastewater
+29115,Linn County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_71_Treatment plant_raw wastewater
+29117,Livingston County,MO,1,Missouri,2021-06-15,2021-07-31,NWSS_mo_95_Treatment plant_raw wastewater
+29121,Macon County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_230_Treatment plant_raw wastewater
+29123,Madison County,MO,1,Missouri,2021-06-07,2021-07-31,NWSS_mo_156_Treatment plant_raw wastewater
+29143,New Madrid County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_365_Treatment plant_raw wastewater
+29145,Newton County,MO,2,Missouri,2021-04-01,2021-07-31,NWSS_mo_191_Treatment plant_raw wastewater;NWSS_mo_279_Treatment plant_raw wastewater
+29159,Pettis County,MO,3,Missouri,2021-04-01,2021-07-31,NWSS_mo_358_Treatment plant_raw wastewater;NWSS_mo_359_Treatment plant_raw wastewater;NWSS_mo_360_Treatment plant_raw wastewater
+29165,Platte County,MO,4,Missouri,2021-04-05,2021-07-31,NWSS_mo_194_Treatment plant_raw wastewater;NWSS_mo_197_Treatment plant_raw wastewater;NWSS_mo_199_Treatment plant_raw wastewater;NWSS_mo_317_Treatment plant_raw wastewater
+29167,Polk County,MO,1,Missouri,2021-04-14,2021-07-31,NWSS_mo_63_Treatment plant_raw wastewater
+29183,St. Charles County,MO,2,Missouri,2021-04-01,2021-07-31,NWSS_mo_270_Treatment plant_raw wastewater;NWSS_mo_386_Treatment plant_raw wastewater
+29189,St. Louis County,MO,7,Missouri,2021-04-01,2021-07-31,NWSS_mo_264_Treatment plant_raw wastewater;NWSS_mo_265_Treatment plant_raw wastewater;NWSS_mo_266_Treatment plant_raw wastewater;NWSS_mo_267_Treatment plant_raw wastewater;NWSS_mo_268_Treatment plant_raw wastewater;NWSS_mo_269_Treatment plant_raw wastewater;NWSS_mo_270_Treatment plant_raw wastewater
+29201,Scott County,MO,2,Missouri,2021-04-01,2021-07-31,NWSS_mo_365_Treatment plant_raw wastewater;NWSS_mo_81_Treatment plant_raw wastewater
+29217,Vernon County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_280_Treatment plant_raw wastewater
+29225,Webster County,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_240_Treatment plant_raw wastewater
+29510,St. Louis city,MO,1,Missouri,2021-04-01,2021-07-31,NWSS_mo_264_Treatment plant_raw wastewater
+30049,Lewis and Clark County,MT,2,Montana,2021-04-01,2021-07-31,NWSS_mt_976_Treatment plant_raw wastewater;NWSS_mt_977_Treatment plant_raw wastewater
+41003,Benton County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_934_Treatment plant_raw wastewater
+41005,Clackamas County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_933_Treatment plant_raw wastewater
+41007,Clatsop County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_930_Treatment plant_raw wastewater
+41009,Columbia County,OR,1,Oregon,2021-06-08,2021-07-31,NWSS_or_966_Treatment plant_raw wastewater
+41011,Coos County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_957_Treatment plant_raw wastewater
+41017,Deschutes County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_932_Treatment plant_raw wastewater
+41019,Douglas County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_960_Treatment plant_raw wastewater
+41027,Hood River County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_952_Treatment plant_raw wastewater
+41029,Jackson County,OR,2,Oregon,2021-04-01,2021-07-31,NWSS_or_469_Treatment plant_raw wastewater;NWSS_or_956_Treatment plant_raw wastewater
+41033,Josephine County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_950_Treatment plant_raw wastewater
+41035,Klamath County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_953_Treatment plant_raw wastewater
+41039,Lane County,OR,2,Oregon,2021-04-01,2021-07-31,NWSS_or_936_Treatment plant_raw wastewater;NWSS_or_971_Treatment plant_raw wastewater
+41041,Lincoln County,OR,2,Oregon,2021-04-01,2021-07-31,NWSS_or_937_Treatment plant_raw wastewater;NWSS_or_939_Treatment plant_raw wastewater
+41043,Linn County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_929_Treatment plant_raw wastewater
+41045,Malheur County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_958_Treatment plant_raw wastewater
+41047,Marion County,OR,4,Oregon,2021-04-01,2021-07-31,NWSS_or_941_Treatment plant_raw wastewater;NWSS_or_961_Treatment plant_raw wastewater;NWSS_or_965_Treatment plant_raw wastewater;NWSS_or_967_Treatment plant_raw wastewater
+41051,Multnomah County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_945_Treatment plant_raw wastewater
+41053,Polk County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_935_Treatment plant_raw wastewater
+41059,Umatilla County,OR,2,Oregon,2021-04-01,2021-07-31,NWSS_or_951_Treatment plant_raw wastewater;NWSS_or_959_Treatment plant_raw wastewater
+41065,Wasco County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_948_Treatment plant_raw wastewater
+41067,Washington County,OR,4,Oregon,2021-04-01,2021-07-31,NWSS_or_942_Treatment plant_raw wastewater;NWSS_or_943_Treatment plant_raw wastewater;NWSS_or_944_Treatment plant_raw wastewater;NWSS_or_949_Treatment plant_raw wastewater
+41071,Yamhill County,OR,1,Oregon,2021-04-01,2021-07-31,NWSS_or_955_Treatment plant_raw wastewater
+54061,Monongalia County,WV,1,West Virginia,2021-04-01,2021-07-31,NWSS_wv_2558_Treatment plant_raw wastewater

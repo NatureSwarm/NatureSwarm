@@ -1,4 +1,4 @@
-"""(c) Hub failures: a silent base, radio loss, false reports, lying scouts and a blocked trail (paper Fig. 3a-c).
+"""(c) Hub failures: a silent base, radio loss, false reports, lying scouts and a blocked trail (paper Fig. 6a, 6b).
 
 Five missions in which a hub can fail or be misled, each next to the mission it modifies (same world, seed by seed):
 
@@ -9,8 +9,8 @@ Five missions in which a hub can fail or be misled, each next to the mission it 
   lying scouts    nest-k7-liars       two scouts advertise a poor cavity (reference: nest-k7-static)
   blocked trail   trail-block-early   the shortest path is blocked from time step 18 on (reference: trail-block)
 
-Designs: the coordinator and team-wide NatureSwarm (Fig. 3a, 3b); --designs adds others, for example
-response-threshold, natureswarm-adaptive or greedy-planner in the drone missions (Fig. 3c). The table gives each
+Designs: the coordinator and team-wide NatureSwarm (Fig. 6a); --designs adds others, for example
+response-threshold, natureswarm-adaptive or greedy-planner in the drone missions (Fig. 6b). The table gives each
 design's score and NatureSwarm's difference from the coordinator in score points. Trail scores are the food
 collected divided by the most any of the six first designs of the run collected on the same habitat (here the
 coordinator, unless --designs adds bee or solitary, the paper's reference designs).

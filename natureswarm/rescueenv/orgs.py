@@ -53,6 +53,7 @@ class RescueOrg:
     strict: bool = False         # school-strict: the quorum applies to every move, not only near the fire
     verified: bool = False       # flock-verified: join only neighbours already working at a site
     noentry: bool = False        # ant-noentry: no-entry marks erase victim marks where nothing was found
+    show: int = 0                # board: number of newest posts a drone reads (0 = every post on the board)
 
 
 ORGS = {
@@ -67,6 +68,10 @@ ORGS = {
     "school": RescueOrg("school", "school", neighbours=4),
     "slime": RescueOrg("slime", "slime"),
     "firefly": RescueOrg("firefly", "firefly"),
+    # round 39 (a reviewer: every agent on one message board, no central organizer): every drone posts and reads every
+    # post of the last 10 ticks; board-recent30 reads only the 30 newest posts
+    "board": RescueOrg("board", "board"),
+    "board-recent30": RescueOrg("board-recent30", "board", show=30),
     # mechanism knockouts
     "bee-noquorum": RescueOrg("bee-noquorum", "bee", quorum=False),
     "bee-nostop": RescueOrg("bee-nostop", "bee", stop=False),
@@ -115,6 +120,9 @@ GUIDE = {
     "slime": ("The base keeps a network of links to victim sites that drones have reported. A link thickens while it "
               "carries flow to a site with many waiting victims close to base and withers when that flow stops; "
               "thick links are worth following."),
+    "board": ("Every drone posts what it is doing, what it sees and a short message on a shared message board, and every "
+              "drone connected to the radio network reads the board. There is no coordinator: each drone decides for "
+              "itself."),
     "firefly": ("Radios wake only at flash moments every few ticks, all at the same moment, and each drone may send "
                 "only a few short reports during the mission. Save them for news that others can use, such as "
                 "victims who need help."),

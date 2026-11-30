@@ -949,7 +949,7 @@ def make_cfg(cfg: SpanConfig, design: str, engine, seed: int):
     from .roost import ORGS as ROOST_ORGS, VERSIONS as ROOST_VERSIONS
     from .router import get_spec
     C = classes(cfg.districts)
-    if design in ("solitary", "bee", "hierarchy", "flock", "broadcast"):
+    if design in ("solitary", "bee", "hierarchy", "flock", "broadcast", "board", "board-recent30"):   # board: round 39
         return C.Rescue(cfg, ORGS[design], engine, seed)
     if design in ROOST_VERSIONS:
         return C.Roost(cfg, ROOST_ORGS[design], engine, seed, ROOST_VERSIONS[design])

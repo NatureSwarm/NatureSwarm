@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(b) rescue-scaling: RescueEnv: teams of 8 to 128 and up to 1,024 drones.
 
-  Reproduces     Fig. 2d, Fig. 2f, Fig. 2g
+  Reproduces     Fig. 3e, Fig. 3d, Fig. 2f
   Test bed       RescueEnv, district worlds of 8 to 1,024 drones
   Designs        8 to 128 drones: coordinator, matched-coordinator, response-threshold, natureswarm,
                  natureswarm-neighbour, bee, solitary, two-level-coordinator; 128 to 1,024 drones (--range large):

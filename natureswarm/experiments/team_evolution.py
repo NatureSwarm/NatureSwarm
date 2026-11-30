@@ -1,4 +1,4 @@
-"""(j) Whole-team evolution: what does selection on whole teams find? (paper Extended Data Fig. 1a, 1b, 1d, 1e)
+"""(j) Whole-team evolution: what does selection on whole teams find? (paper Fig. 5c,d)
 
 A genome fixes a whole team design: central control with one or two levels, or drones that decide for themselves
 with no channel, bee recruitment (four variants), response thresholds (three switches), wolf pairs or NatureSwarm

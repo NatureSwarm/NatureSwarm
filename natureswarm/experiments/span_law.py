@@ -1,4 +1,4 @@
-"""(f) The span-of-control law: fit on 8 to 32 drones, predict larger teams (paper Fig. 4a-c, equation (1)).
+"""(f) The span-of-control law: fit on 8 to 32 drones, predict larger teams (paper Fig. 4c; Supplementary Note 11quation (1)).
 
 D(N) is the coordinator's fraction of victims rescued minus that of the best decentralized design in the same cell
 (per world, team size and seed the best of the bee design, team-wide NatureSwarm and response-threshold drones). The

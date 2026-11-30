@@ -1,10 +1,10 @@
 {
   "experiment": "realtime",
   "letter": "d",
-  "title": "Simulated real time and slow, lossy links (Fig. 3d, 3e)",
+  "title": "Simulated real time and slow, lossy links (Fig. 6c, 6d)",
   "reproduces": [
-    "Fig. 3d",
-    "Fig. 3e"
+    "Fig. 6c",
+    "Fig. 6d"
   ],
   "test_bed": "RescueEnv in simulated time (model calls take time; mesh radio)",
   "paper_run": "crossing study: 342 episodes, US$174.86; slow, lossy links: US$37.94",

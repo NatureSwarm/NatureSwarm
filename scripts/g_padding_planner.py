@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(g) padding-planner: Prompt padding and stronger central designs.
 
-  Reproduces     Fig. 4d, Fig. 4e
+  Reproduces     Fig. 4b, Fig. 4c
   Test bed       RescueEnv, district worlds
   Designs        padding: the coordinator with prompts padded to their length at 32, 64 and 128 drones (neutral and
                  foreign text); stronger central designs: coordinator, state-table-coordinator,

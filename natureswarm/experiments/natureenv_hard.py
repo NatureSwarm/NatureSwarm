@@ -1,4 +1,4 @@
-"""(k) NatureEnv: eight harder held-out missions (paper Supplementary Note 18).
+"""(k) NatureEnv: eight harder held-out missions (paper Supplementary Note 17).
 
 Two missions per family, each derived from a standard or targeted mission and harder along one axis: twelve cavities
 with two equally good ones (``nest-k12-rival``) or with one attribute seen per visit (``nest-k12-glimpse``), a network

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(i) text-task: Text task on a ring of agents.
 
-  Reproduces     Fig. 5e
+  Reproduces     Supplementary Note 6
   Test bed       text task: theft cases on a ring of 4 to 64 agents
   Designs        coordinator, shared-board, neighbour-exchange, evidence-threshold, solitary; --clean adds
                  per-case-coordinator

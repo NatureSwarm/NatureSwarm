@@ -104,7 +104,7 @@ district. NatureEnv and the text task take `--agents`.
 ## 7. The harder held-out missions
 
 Eight missions, two per family, each derived from a mission of the main study and harder along one axis
-(Supplementary Note 18): `nest-k12-rival`, `nest-k12-glimpse`, `trail-maze`, `forage-risk`,
+(Supplementary Note 17): `nest-k12-rival`, `nest-k12-glimpse`, `trail-maze`, `forage-risk`,
 `compete-flux-vs-hierarchy`, `compete-flux-vs-broadcast`, `migrate-f30-barrier`, `migrate-f30-crosswind`.
 
 ```bash

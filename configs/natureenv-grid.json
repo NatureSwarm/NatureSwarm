@@ -1,11 +1,11 @@
 {
   "experiment": "natureenv-grid",
   "letter": "a",
-  "title": "NatureEnv: designs by mission family and model (Fig. 2a-c)",
+  "title": "NatureEnv: designs by mission family and model (Fig. 3a-c)",
   "reproduces": [
-    "Fig. 2a",
-    "Fig. 2b",
-    "Fig. 2c"
+    "Fig. 3a",
+    "Fig. 3b",
+    "Fig. 3c"
   ],
   "test_bed": "NatureEnv, the 24 missions",
   "paper_run": "main set: 3,456 episodes (six designs, eight models, seeds 0 to 2); confirmation set: team-wide NatureSwarm, shared board, bee and solitary agents with four models",

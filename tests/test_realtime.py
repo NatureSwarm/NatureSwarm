@@ -159,7 +159,9 @@ def test_ideal_migration_equals_the_standard_mission(org):
 
 
 def test_registries_of_the_standard_designs_are_unchanged():
-    assert "board" not in rorgs.ORGS and "hierarchy2" not in rorgs.ORGS
+    # the real-time study's base-station board is its own design; the message board of round 39 in the standard
+    # registry carries the same name and must not replace it here
+    assert rrt.ORGS["board"] is rrt.NEW_ORGS["board"] and "hierarchy2" not in rorgs.ORGS
     assert set(rrt.DESIGNS) <= set(rrt.ORGS)
     assert "hierarchy2" not in common.ORGS
 

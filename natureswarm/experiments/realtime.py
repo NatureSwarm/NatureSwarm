@@ -1,15 +1,15 @@
-"""(d) RescueEnv in simulated time (paper Fig. 3d, 3e).
+"""(d) RescueEnv in simulated time (paper Fig. 6c, 6d).
 
 Under the realistic constraints a model call occupies simulated time (an overhead plus prompt tokens over a prefill
 rate plus output tokens over a decode rate; time steps of 10 s), a coordinator makes one call at a time while idle
 drones wait for its orders, and messages travel over a mesh radio (one hop per time step, at most four messages per
 node and time step, a reception lost with probability 0.1).
 
-  --study crossing  (Fig. 3e) one area with one base and 16 to 256 drones; the coordinator and the two-level
+  --study crossing  (Fig. 6d) one area with one base and 16 to 256 drones; the coordinator and the two-level
                     coordinator run by Gemini 4 Argon against response-threshold drones and neighbour-only
                     NatureSwarm (reports fade after 10 time steps) run by Gemini 2.5 Flash-Lite, under the
                     constraints ("realistic") and as a turn-based control ("ideal"); seeds 0-3
-  --study links     (Fig. 3d) slow, lossy links with 32 and 64 drones: the designs of the realistic-constraint study
+  --study links     (Fig. 6c) slow, lossy links with 32 and 64 drones: the designs of the realistic-constraint study
                     with the two Gemini Flash-Lite models; seeds 0-2
 
 Call speeds are the registered ones: Gemini 2.5 Flash-Lite 0.47 s per call plus prompt tokens at 18,300 and output

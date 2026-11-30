@@ -1,11 +1,11 @@
 {
   "experiment": "team-evolution",
   "letter": "j",
-  "title": "Whole-team evolution (Extended Data Fig. 1)",
+  "title": "Whole-team evolution (Fig. 5c,d)",
   "reproduces": [
-    "Extended Data Fig. 1a",
-    "Extended Data Fig. 1b",
-    "Extended Data Fig. 1e"
+    "Fig. 5c,d",
+    "Fig. 5c,d",
+    "Fig. 5c,d"
   ],
   "test_bed": "RescueEnv: 8 drones, 64 drones, and 8 drones with a silent base",
   "paper_run": "1,398 episodes, US$28.07",

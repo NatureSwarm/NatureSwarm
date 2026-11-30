@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.0.0 (2026-11-30)
+
+Matches version 84 of the manuscript.
+
+- **NatureSwarm for any task** (`natureswarm.core`): a `Task` interface of six methods; a per-agent record of what is
+  known about each target, who saw it and when; seven mechanisms (stigmergy, fading, neighbour and network sharing,
+  claims, first-hand reports with a quorum, response thresholds with a shared budget); four organizations
+  (NatureSwarm, with an optional switch away from a coordinator that serves late; central coordinator; message
+  board; solitary agents); language-model agents through the package's client or any function, and model-free agents
+  for tests and screening; `SwarmConfig` to save and load an organization as JSON; `search` and `confirm`, which
+  choose NatureSwarm's mechanisms on development seeds (with settings proposed by a model if asked) and test the
+  choice on new seeds. Commands `natureswarm compare` and `natureswarm adapt`. Two built-in tasks (`GridRescue`,
+  `TicketTriage`), a warehouse example written from scratch (`examples/custom_task.py`), a guide
+  (`docs/use_in_your_project.md`) and an overview of the code (`docs/architecture.md`).
+- **PandemicEnv** (`natureswarm.pandemicenv`) with its processed public data and stored calibration, the designs of
+  the paper (NatureSwarm with general alerts, the state coordinator, the message board, the programs without a
+  model) and a runner with the settings of the registered study P6 (`natureswarm run pandemic`); the stored P6
+  episodes of the programs replay exactly (`tests/test_pandemic.py`). The hospital-transfer task (`surgeenv`) of the
+  Supplementary Information.
+- **RescueEnv** additions since 1.0.0: the message board, the district coordinators, the consensus-based auction,
+  NatureSwarm with a coordinator as in study X-2, the event schedules and leases of the later studies, the
+  pipelined coordinator and the wider evolution genome. The four RescueEnv modules that changed went in as the
+  research repository's changes; the 660 pinned episodes of `tests/test_golden.py` are unchanged.
+- **`paper/`**: the runner, analysis and figure scripts that produced the paper's results, reading stored results
+  from a data folder (`NATURESWARM_PAPER_ROOT`), with the list of files each figure reads.
+- `REPRODUCE.md` rewritten for the current version of the paper (Figs 1 to 6, the Results and the Supplementary
+  Notes).
+
 ## 1.0.0 (2026-11-17)
 
 Submission release, matching version 21 of the manuscript.

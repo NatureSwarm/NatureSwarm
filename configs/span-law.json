@@ -1,17 +1,17 @@
 {
   "experiment": "span-law",
   "letter": "f",
-  "title": "Span-of-control law: fit on small teams, predict larger ones (Fig. 4a-c)",
+  "title": "Span-of-control law: fit on small teams, predict larger ones (Supplementary Note 11)",
   "reproduces": [
-    "Fig. 4a",
-    "Fig. 4b",
-    "Fig. 4c"
+    "Supplementary Note 11",
+    "Supplementary Note 11",
+    "Supplementary Note 11"
   ],
   "test_bed": "no episode is run: the law is fitted to stored D(N) points, or to the episodes of rescue-scaling",
   "paper_run": "fits: no call. Out-of-sample tests: 36 episodes, US$9.00, and 96 episodes, US$3.66",
   "summary": {
     "designs": "the coordinator against the best decentralized design per cell (bee, natureswarm, response-threshold)",
-    "models": "the stored D(N) points of the seven models of Fig. 4a; with --runs DIR, the models of your own rescue-scaling run",
+    "models": "the stored D(N) points of the seven models of Supplementary Note 11; with --runs DIR, the models of your own rescue-scaling run",
     "sizes_and_worlds": "fitted on 8, 16 and 32 drones; predicts 64 drones and more",
     "seeds": "none: no episode is run",
     "episodes": "0"

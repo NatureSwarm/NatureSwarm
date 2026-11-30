@@ -9,17 +9,17 @@ import importlib
 
 # name -> (module, letter, what the paper shows with it)
 EXPERIMENTS = {
-    "natureenv-grid": ("natureenv_grid", "a", "NatureEnv: designs by mission family and model (Fig. 2a-c)"),
-    "rescue-scaling": ("rescue_scaling", "b", "RescueEnv: teams of 8 to 128 and up to 1,024 drones (Fig. 2d, 2f, 2g)"),
-    "hub-failures": ("hub_failures", "c", "Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 3a-c)"),
-    "realtime": ("realtime", "d", "Simulated real time and slow, lossy links (Fig. 3d, 3e)"),
-    "adaptive": ("adaptive", "e", "Adaptive NatureSwarm (Fig. 2e, 3f)"),
-    "span-law": ("span_law", "f", "Span-of-control law: fit on small teams, predict larger ones (Fig. 4a-c)"),
-    "padding-planner": ("padding_planner", "g", "Prompt padding and stronger central designs (Fig. 4d, 4e)"),
-    "coupled-districts": ("coupled_districts", "h", "Coupled districts (Fig. 4f)"),
-    "text-task": ("text_task", "i", "Text task on a ring of agents (Fig. 5e)"),
-    "team-evolution": ("team_evolution", "j", "Whole-team evolution (Extended Data Fig. 1)"),
-    "natureenv-hard": ("natureenv_hard", "k", "NatureEnv: eight harder held-out missions (Supplementary Note 18)"),
+    "natureenv-grid": ("natureenv_grid", "a", "NatureEnv: designs by mission family and model (Fig. 3a-c)"),
+    "rescue-scaling": ("rescue_scaling", "b", "RescueEnv: teams of 8 to 128 and up to 1,024 drones (Fig. 2f; Fig. 3d, 3e)"),
+    "hub-failures": ("hub_failures", "c", "Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 6a, 6b)"),
+    "realtime": ("realtime", "d", "Simulated real time and slow, lossy links (Fig. 6c, 6d)"),
+    "adaptive": ("adaptive", "e", "Adaptive NatureSwarm (Supplementary Note 16)"),
+    "span-law": ("span_law", "f", "Span-of-control law: fit on small teams, predict larger ones (Supplementary Note 11)"),
+    "padding-planner": ("padding_planner", "g", "Prompt padding and stronger central designs (Fig. 4b, 4c)"),
+    "coupled-districts": ("coupled_districts", "h", "Coupled districts (Supplementary Note 6)"),
+    "text-task": ("text_task", "i", "Text task on a ring of agents (Supplementary Note 6)"),
+    "team-evolution": ("team_evolution", "j", "Whole-team evolution (Fig. 5c,d)"),
+    "natureenv-hard": ("natureenv_hard", "k", "NatureEnv: eight harder held-out missions (Supplementary Note 17)"),
 }
 LETTERS = {v[1]: k for k, v in EXPERIMENTS.items()}
 

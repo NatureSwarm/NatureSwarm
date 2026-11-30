@@ -277,7 +277,7 @@ NATUREENV_MISSIONS = list(_nmissions.MISSIONS) + list(_nmissions.TARGETED)
 
 def make_natureenv(mission: str, design: str, engine, seed: int, n_agents: int = 0, opp_engine=None):
     """One NatureEnv episode: one of the 24 missions, a targeted mission or one of the eight harder held-out
-    missions (Supplementary Note 18), run by a design."""
+    missions (Supplementary Note 17), run by a design."""
     code = _code(design, "natureenv")
     if mission in _nmissions.HARD:
         if code in _nroost.VERSIONS:              # team-wide NatureSwarm keeps its own mission classes

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(h) coupled-districts: Coupled districts.
 
-  Reproduces     Fig. 4f
+  Reproduces     Supplementary Note 6
   Test bed       RescueEnv, district worlds with victims moved into hotspot districts
   Designs        coordinator, state-table-coordinator, planner-tool-coordinator, response-threshold,
                  natureswarm-neighbour, natureswarm, natureswarm-adaptive, greedy-planner, district-planner

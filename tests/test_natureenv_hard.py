@@ -1,4 +1,4 @@
-"""The eight harder held-out missions of NatureEnv (natureswarm/natureenv/hard.py; paper Supplementary Note 18).
+"""The eight harder held-out missions of NatureEnv (natureswarm/natureenv/hard.py; paper Supplementary Note 17).
 
 No model is called: episodes run with the rule-based policy (hard_policy) or, for team-wide NatureSwarm (code name
 roost), a policy that draws a valid option at random. The first test replays 144 rule-based episodes whose results were

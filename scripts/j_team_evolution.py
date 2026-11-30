@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(j) team-evolution: Whole-team evolution.
 
-  Reproduces     Extended Data Fig. 1a, Extended Data Fig. 1b, Extended Data Fig. 1e
+  Reproduces     Fig. 5c,d, Fig. 5c,d, Fig. 5c,d
   Test bed       RescueEnv: 8 drones, 64 drones, and 8 drones with a silent base
   Designs        whole-team genomes: central or self-organized control, levels, channel and the switches of each
                  mechanism

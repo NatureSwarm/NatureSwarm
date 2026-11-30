@@ -1,14 +1,14 @@
 """(e) Adaptive NatureSwarm: from the coordinator to NatureSwarm when the coordinator is overloaded or fails
-(paper Fig. 2e, 3f).
+(paper Supplementary Note 16).
 
 The adaptive NatureSwarm starts under the coordinator. The base hands the whole team over when 9 or more idle drones
 await its orders at one time step or when half the orders of its last call cannot be read; a drone that hears nothing
 from its base for 6 time steps switches alone. A team of more than 8 drones then relays records between radio
 neighbours only and lets reports fade after 10 time steps; a team of 8 relays through the whole radio network.
 
-  district worlds   simple and complex, 8 to 128 drones, new seeds 600-602 (Fig. 2e)
+  district worlds   simple and complex, 8 to 128 drones, new seeds 600-602 (Supplementary Note 16)
   missions          rescue-clustered, rescue-misinfo, rescue-basefail, rescue-blackout with 8 drones, seeds 600-605
-                    (Fig. 3f)
+                    (Supplementary Note 16)
 
 Designs: the coordinator, the adaptive NatureSwarm, team-wide NatureSwarm, neighbour-only NatureSwarm with fading and
 response-threshold drones. Models: Gemini 2.5 Flash-Lite, and Gemini 3.1 Flash-Lite as the replication. The table

@@ -1,4 +1,4 @@
-# The three test beds
+# The test beds
 
 This file describes what each environment simulates and measures. Time advances in time steps (the code and the
 prompts say "tick"); the simulator moves agents between decisions, so a model is called only when an agent must
@@ -53,7 +53,7 @@ a poor cavity and never count in the quorum), `nest-k7-exposure` (deliberation c
 more hawk zones, catch probability 0.35) and `trail-block-early` (the shortest path is blocked from time step 18 of
 72, so news of the block can reach the nest in time to act on it).
 
-**Harder held-out missions** (Supplementary Note 18; `natureswarm/natureenv/hard.py`) were run after the main study,
+**Harder held-out missions** (Supplementary Note 17; `natureswarm/natureenv/hard.py`) were run after the main study,
 on new seeds (20 to 22), with the six first designs and team-wide NatureSwarm. There are two per family, each derived
 from a mission above and harder along one axis: `nest-k12-rival` (twelve cavities, two of them equally good) and
 `nest-k12-glimpse` (twelve cavities, one attribute seen per visit); `trail-maze` (a network of eight routes with a
@@ -112,6 +112,51 @@ worlds reproduce the standard missions exactly.
 drone to a site that already has the drones it can use (one per victim waiting on open ground, two per trapped
 victim), and stale when no victim is waiting there; every order is judged against the true state of the world when
 it is given. The log of every call and every assignment is in each district-world record under `result.span`.
+
+## PandemicEnv
+
+PandemicEnv models US counties during a COVID-19 wave, one day per time step, and contrasts state and county
+public-health decisions (`natureswarm/pandemicenv`). Transmission in each county follows the metapopulation model of
+Pei, Kandula and Shaman (2020), which extends a model of undocumented infections (Li et al. 2020), with census
+commuting flows between counties, delayed case reports (delays, weekday factors and backlogs estimated from case
+records) and wastewater signals. A new variant, introduced mid-episode through counties with airports, is 1.8 times as
+transmissible as the resident strain. Testing raises detection, lowers transmission from detected cases and shows in
+wastewater.
+
+The task: 90 days from 15 May 2021. Counties, or a state coordinator for all of them, place mobile testing teams and
+raise alerts. The score is the number of infections with the new variant (and of all infections) by day 90, at a
+fixed budget of alert-days; reports give infections averted against the run without action. The paper's study P6
+ran 16 to 1,024 counties around Dallas (the test region; Houston was the development region) on seeds 400 to 402.
+
+| Design | Code name | Who decides |
+|---|---|---|
+| NatureSwarm | `swarm4` | each county. A county that finds the variant alerts its two strongest commuting partners before every county places its teams; a county without a finding raises a 14-day general alert when its reported cases of the last 7 days reach its own threshold, drawn once around a level that every county reads from the shared budget |
+| state coordinator | `coordinator` | the state health department, for every county, in one reply |
+| message board | `board-all` | each county, after reading the report and message of every county that decided the day before |
+| programs without a model | `none`, `thresholds`, `ears`, `detect`, `oracle`, `eva` | rules: no action, fixed case thresholds, the EARS aberration detector, the detection program, an oracle that sees true infections, an allocator after Bastani et al. (2021) |
+
+```bash
+natureswarm run pandemic --design detect --counties 64 --seed 400
+natureswarm run pandemic --design natureswarm --counties 64 --seed 400 --model gemini-2.5-flash-lite
+```
+
+```python
+from natureswarm.pandemicenv.run import episode
+rec = episode(256, "swarm4", model="gemini-3.1-flash-lite", seed=401)
+print(rec["result"]["variant_infections"], rec["result"]["all_infections"])
+```
+
+Data: the processed files in `natureswarm/data/pandemic` (about 2.4 MB) are built from public sources (Census
+county populations and commuting flows, JHU case reports, CDC wastewater sites, airport counties); its `README.md`
+gives every source, licence and SHA-256. `python -m natureswarm.pandemicenv.data download` and `build` rebuild them
+from the raw downloads (155 MB). The region cache goes to `$NATURESWARM_DATA_CACHE` (default
+`~/.cache/natureswarm`). The transmission rate was calibrated once on the 64-county region and is stored in
+`data/pandemic/calibration`; every size uses the 64-county schedule, as registered.
+
+A second task, surge transfers between hospitals (`natureswarm/surgeenv`, Supplementary Note 30), follows 16 to 1,024
+hospitals for 56 days from 1 December 2020 with beds and admissions from the weekly facility reports of the US
+Department of Health and Human Services (healthdata.gov dataset anag-cw7u). Its raw file (259 MB) is not shipped:
+place it at `natureswarm/data/surge/raw/hhs_facility.csv`.
 
 ## Text task
 
