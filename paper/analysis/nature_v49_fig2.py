@@ -452,10 +452,17 @@ def board_1024():
     return out
 
 
-def to_1024(fig, L, x, y, w, h):
+def to_1024(fig, L, x, y, w, h, key=None, top_share=0.48, gap=None, key_pitch=2.6):
     """NMI variant, panel g: the frontier model's coordinator and the smaller model's local designs from 128 to 1,024
     drones (mean of the simple and the complex world; stored values, no new run). Top: victims rescued; bottom: list
-    price of an episode."""
+    price of an episode.
+
+    Round 41 (a co-author: the two plots of Fig. 2f were too small to read): with key=(kx, ky, kw) in mm the
+    key is drawn in four rows from (kx, ky), the heading of the smaller model's designs on its own row and its first and
+    third designs side by side, and the two plots share the whole of y to y + h (top_share of it for the upper plot).
+    Round 41 (second pass): the rows of the key key_pitch mm apart (2.0 before, where they nearly touched); the caller
+    aligns the y labels of the two plots after nature_style.polish (fig.align_ylabels does nothing for axes placed by
+    position). Without key, the layout is the one before round 41."""
     R = frontier_span_rates()
     C = frontier_span_prices()
     assert [round(v, 1) for v in R["coordinator"]["complex"]] == [76.4, 75.8, 73.3, 73.3], R
@@ -465,12 +472,18 @@ def to_1024(fig, L, x, y, w, h):
     spec = [("coordinator", ns.MODEL_RAMP[SP.ARGON], "*", 4.6, "Argon's coordinator"),
             ("mosaic", DARK, "D", 2.6, "neighbour-only NatureSwarm"),
             ("threshold", TEAL, "^", 2.8, "response-threshold drones")]
-    h_top, gap = (12.0 if V14 else 12.5), 2.6
-    k0 = 9.4 if V14 else 8.0           # second round: the key clears the upper axis and its label
     B = board_1024()
-    if B is not None:
-        k0 += 2.0                      # round 39: one more key row, the message board
-    h_bot = h - k0 - h_top - gap
+    if key is None:
+        h_top, gap = (12.0 if V14 else 12.5), 2.6
+        k0 = 9.4 if V14 else 8.0           # second round: the key clears the upper axis and its label
+        if B is not None:
+            k0 += 2.0                      # round 39: one more key row, the message board
+        h_bot = h - k0 - h_top - gap
+    else:                                  # round 41: the key stands above the plots, outside h
+        k0 = 0.0
+        gap = 3.0 if gap is None else gap
+        h_top = round((h - gap) * top_share, 2)
+        h_bot = h - h_top - gap
     ax = L.ax(x, y + k0, w, h_top)
     bx = L.ax(x, y + k0 + h_top + gap, w, h_bot)
     for k, col, mk, ms, _ in spec:
@@ -505,6 +518,9 @@ def to_1024(fig, L, x, y, w, h):
                         ha="left", va="center", color=INK, annotation_clip=False)      # beside the axes (the caller
             # leaves 4.5 mm at the right: inside the axes a number lay on the lines)
     bx.set_xlabel("Team size (drones)")
+    if key is not None:                    # round 41: the key in four rows (the caller aligns the two y labels)
+        _key_r41(L, key, spec, B, pitch=key_pitch)
+        return ax
     # key above the axes: the frontier coordinator, then the smaller model's two local designs
     kx = L.ax(x - 12.5, y - 0.6, w + 12.5, 8.0 if B is None else 10.0)
     kx.set_xlim(0, w + 12.5)
@@ -524,6 +540,32 @@ def to_1024(fig, L, x, y, w, h):
         kx.plot([1.8], [yy], marker=mk, ms=ms, color=col, mec="white", mew=0.3, lw=0, clip_on=False)
         kx.text(4.4, yy, lab, fontsize=BODY, va="center", ha="left", color=INK)
     return ax
+
+
+def _key_r41(L, key, spec, B, pitch=2.6):
+    """round 41: the key of to_1024 in four rows: Argon's coordinator; the heading of the smaller model's designs;
+    NatureSwarm and the message board side by side; response-threshold drones. Same marks and words as before. Round 41
+    (second pass): the rows stand pitch mm apart (2.0 before) and the first row's centre is half a pitch below ky."""
+    kx0, ky0, kw = key
+    kh = 4 * pitch
+    kx = L.ax(kx0, ky0, kw, kh)
+    kx.set_xlim(0, kw)
+    kx.set_ylim(kh, 0)
+    kx.axis("off")
+    c2 = 21.0                              # second column: clears "NatureSwarm" and its line
+    items = [(spec[0], 0.0, 1), (None, 0.0, 2), (spec[1], 0.0, 3), (spec[2], 0.0, 4)]
+    if B is not None:
+        items.append((("board", BOARD_COL, "s", 2.4, "message board"), c2, 3))
+    for item, xx, row in items:
+        yy = pitch * (row - 0.5)
+        if item is None:
+            kx.text(xx, yy, "Gemini 2.5 Flash-Lite's:", fontsize=BODY, va="center", ha="left", color=INK2)
+            continue
+        _, col, mk, ms, lab = item
+        kx.plot([xx + 0.2, xx + 3.4], [yy, yy], color=col, lw=0.9, clip_on=False)
+        kx.plot([xx + 1.8], [yy], marker=mk, ms=ms, color=col, mec="white", mew=0.3, lw=0, clip_on=False)
+        kx.text(xx + 4.4, yy, lab, fontsize=BODY, va="center", ha="left", color=INK)
+    return kx
 
 
 def key_strip(fig, L, y):

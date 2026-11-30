@@ -13,7 +13,8 @@ NatureSwarm (or a central coordinator, or a message board) on it, write one clas
         def step(self, choices):     ...  # apply {agent: option id}; return the facts each agent learnt
         def score(self):             return fraction_of_shelves_stocked
 
-and, if the agents have a notion of who can hear whom, ``neighbours(agent)``. ``known`` lists the targets the agent
+and, if the agents have a notion of who can hear whom, ``neighbours(agent)`` (and of where they are, ``position(agent)``,
+which the flock's nearest-neighbour mechanism uses). ``known`` lists the targets the agent
 has heard about from others; offering options on them is how shared information becomes a choice. Everything else (the record each agent
 keeps, what it passes to whom, how options are marked or filtered, who decides) belongs to the organization and its
 mechanisms, which never look inside the task: they see only agents, options, targets and facts.
@@ -25,8 +26,11 @@ The vocabulary is deliberately small:
             option leads to work that is already finished. ``demand`` is an optional number saying how urgent the
             target looks to this agent (used by response thresholds).
 ``Fact``    something an agent learnt in a time step: ``kind`` is ``done`` (work on the target is finished: an area
-            searched, a ticket closed), ``found`` (the target needs work: victims seen, an outbreak detected) or
-            ``note`` (anything else worth passing on). Facts are what records are made of.
+            searched, a ticket closed), ``found`` (the target needs work: victims seen, an outbreak detected),
+            ``danger`` (entering the target is risky: a fire front; read by the fish school's quorum moves) or
+            ``note`` (anything else worth passing on). Facts are what records are made of; a record keeps the newest
+            fact per target, so report a target's danger and the work it needs in different time steps, or the
+            danger under a target of its own (``"edge:4,7"``).
 """
 from __future__ import annotations
 
@@ -49,7 +53,7 @@ class Option:
 class Fact:
     """Something an agent learnt in a time step."""
     target: str
-    kind: str = "note"              # "done", "found" or "note"
+    kind: str = "note"              # "done", "found", "danger" or "note"
     text: str = ""                  # how the fact reads in a record ("3 victims seen at (4, 7)")
     value: Any = None               # optional payload for programmatic use (a count, a level)
 
@@ -108,6 +112,11 @@ class Task(ABC):
         ``None`` means the task has no such notion; neighbour-based mechanisms then treat every agent as a
         neighbour. Return an empty list for an agent that is cut off.
         """
+        return None
+
+    def position(self, agent: str) -> Optional[Sequence[float]]:
+        """Where the agent is now, as coordinates (``(x, y)``), if the task has positions; ``None`` otherwise. Only
+        the nearest-neighbour mechanisms read it; without positions they fall back on a ring of the agents."""
         return None
 
     def coordinator_reachable(self, agent: str) -> bool:

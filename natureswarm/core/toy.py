@@ -97,6 +97,9 @@ class GridRescue(Task):
         return [b for b in self._agents if b != agent
                 and abs(self.pos[b][0] - x) + abs(self.pos[b][1] - y) <= self.radio]
 
+    def position(self, agent):
+        return self.pos[agent]
+
     def coordinator_reachable(self, agent):
         x, y = self.pos[agent]
         return self.base_radio is None or x + y <= self.base_radio

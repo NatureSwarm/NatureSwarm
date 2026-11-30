@@ -24,7 +24,7 @@ Sub-packages ``natureenv``, ``rescueenv`` and ``textenv`` are the environments a
 names differ from the paper's; ``natureswarm.designs`` and the README give the mapping).
 """
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 from . import designs, law  # noqa: E402,F401
 from .api import run_natureenv, run_rescue, run_rescue_realtime, run_text  # noqa: E402,F401

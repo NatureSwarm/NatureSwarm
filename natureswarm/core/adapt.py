@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence
 
-from .config import GENES, SwarmConfig
+from .config import GENES, SEARCHED, SwarmConfig
 from .models import as_model
 from .runner import EpisodeResult, compare, evaluate, mean_ci
 
@@ -76,10 +76,11 @@ class SearchResult:
                                          indent=2) + "\n")
 
 
-def mutate(cfg: SwarmConfig, rng: random.Random, kinds: Sequence[str], allow_switch: bool) -> SwarmConfig:
-    """Change one gene (two with probability 0.3) to another allowed value."""
+def mutate(cfg: SwarmConfig, rng: random.Random, kinds: Sequence[str], allow_switch: bool,
+           genes_searched: Sequence[str] = SEARCHED) -> SwarmConfig:
+    """Change one of ``genes_searched`` (two with probability 0.3) to another allowed value."""
     genes = cfg.genes()
-    names = [g for g in GENES if g != "kind" or len(kinds) > 1]
+    names = [g for g in genes_searched if g != "kind" or len(kinds) > 1]
     if not allow_switch:
         names = [g for g in names if g != "switch"]
     for _ in range(2 if rng.random() < 0.3 else 1):
@@ -114,21 +115,42 @@ Number of agents: {n}. Propose {k} different settings likely to score well, each
 Answer with JSON only: {{"proposals": [{{"sharing": ..., "stigmergy": ..., "fade": ..., "claims": ..., \
 "quorum": ..., "threshold": ..., "switch": ..., "why": "..."}}]}}"""
 
+#: how the proposing model reads the genes of the paper's other designs, when a search varies them
+MORE_GENES = {
+    "messages": "off | broadcast (every agent posts a short message that all agents connected to it read) | firefly "
+                "(reports go out only at shared flash moments every few time steps, a few per agent)",
+    "recruit": "off | on (agents advertise their finds graded by quality; recruits look for themselves; adverts stop "
+               "once enough recruits left and weaken with stop signals, as honeybees recruit)",
+    "trails": "off | ant (finds leave marks that every agent senses, reinforced by use and evaporating) | slime (a hub "
+              "keeps links to reported work that thicken with flow and wither without it, as in a slime mould)",
+    "nearest": "off | 3 | 7 (an agent sees what its 3 or 7 nearest neighbours are doing, as birds in a flock)",
+    "partners": "off | on (agents work in pairs that share finds and call each other to work that needs more than "
+                "one agent, as wolves hunt)",
+    "moves": "off | 2 | 3 (a neighbours' move is joined once this many make it, and nobody enters a risky target "
+             "alone, as fish schools move)",
+}
 
-def propose_configs(model, task, k: int = 4) -> List[SwarmConfig]:
+
+def propose_configs(model, task, k: int = 4, genes_searched: Sequence[str] = SEARCHED) -> List[SwarmConfig]:
     """Configurations a language model proposes after reading the task's description."""
     from .organizations import parse_json
     m = as_model(model)
     if m is None:
         return []
-    c = m.complete("You are an expert in collective behaviour and multi-agent systems.",
-                   PROPOSE.format(task=task.describe(), n=len(list(task.agents())), k=k))
+    prompt = PROPOSE.format(task=task.describe(), n=len(list(task.agents())), k=k)
+    more = [g for g in genes_searched if g in MORE_GENES]
+    if more:
+        prompt = prompt.replace("\n\nTask:\n", "".join(f"\n- {g}: {MORE_GENES[g]}" for g in more) + "\n\nTask:\n", 1)
+        prompt = prompt.replace('"switch": ..., "why"', '"switch": ..., ' + "".join(f'"{g}": ..., ' for g in more)
+                                + '"why"', 1)
+    c = m.complete("You are an expert in collective behaviour and multi-agent systems.", prompt)
     out = []
     for p in parse_json(c.text).get("proposals", []) if c else []:
         if not isinstance(p, dict):
             continue
         g = {}
-        for name, values in GENES.items():
+        for name in genes_searched:
+            values = GENES[name]
             if name in p and name != "kind":
                 v = p[name]
                 v = int(v) if name in ("fade", "quorum") and str(v).isdigit() else str(v)
@@ -141,8 +163,12 @@ def propose_configs(model, task, k: int = 4) -> List[SwarmConfig]:
 def search(make_task: TaskFactory, *, dev_seeds: Sequence[int], model=None, generations: int = 4,
            population: int = 8, keep: int = 4, kinds: Sequence[str] = ("natureswarm", "central", "board", "solitary"),
            allow_switch: bool = True, propose=None, start: Iterable[SwarmConfig] = (), max_episodes: Optional[int] = None,
-           seed: int = 0, log: Callable[[str], None] = print, build_kw: Optional[dict] = None) -> SearchResult:
-    """Search organizations for ``make_task`` on ``dev_seeds``; see the module docstring."""
+           seed: int = 0, log: Callable[[str], None] = print, build_kw: Optional[dict] = None,
+           genes: Sequence[str] = SEARCHED) -> SearchResult:
+    """Search organizations for ``make_task`` on ``dev_seeds``; see the module docstring. ``genes`` are the genes the
+    search varies: by default those of NatureSwarm's mechanisms in the paper (``config.SEARCHED``); ``genes=GENES``
+    adds the mechanisms of the paper's other single-mechanism designs."""
+    genes = [g for g in GENES if g in set(genes)]
     rng = random.Random(seed)
     start = list(start)
     build_kw = build_kw or {}
@@ -172,7 +198,7 @@ def search(make_task: TaskFactory, *, dev_seeds: Sequence[int], model=None, gene
     named = [SwarmConfig.natureswarm()] + [getattr(SwarmConfig, k)() for k in kinds if k != "natureswarm"]
     first = list(start) + named
     if propose is not None:
-        proposed = propose_configs(propose, make_task(dev_seeds[0]))
+        proposed = propose_configs(propose, make_task(dev_seeds[0]), genes_searched=genes)
         log(f"proposed by the model: {len(proposed)}")
         first += proposed
     log(f"generation 0: {len(first)} named or proposed organizations, {len(dev_seeds)} development seeds each")
@@ -181,7 +207,7 @@ def search(make_task: TaskFactory, *, dev_seeds: Sequence[int], model=None, gene
     base = ranked()
     while len(seen) < population and episodes + len(dev_seeds) <= budget:
         parent = rng.choice([c.config for c in base if c.config.kind == "natureswarm"] or [SwarmConfig.natureswarm()])
-        if play(mutate(parent, rng, ["natureswarm"], allow_switch), "random variant") is None:
+        if play(mutate(parent, rng, ["natureswarm"], allow_switch, genes), "random variant") is None:
             break
     history.append({"generation": 0, "best": ranked()[0].row(), "episodes": episodes})
     for gen in range(1, generations + 1):
@@ -191,7 +217,7 @@ def search(make_task: TaskFactory, *, dev_seeds: Sequence[int], model=None, gene
         tries = 0
         while made < population - keep and tries < 20 * population:
             tries += 1
-            child = mutate(rng.choice(parents), rng, list(kinds), allow_switch)
+            child = mutate(rng.choice(parents), rng, list(kinds), allow_switch, genes)
             if child.key() in seen:
                 continue
             if play(child, f"mutant, generation {gen}") is None:

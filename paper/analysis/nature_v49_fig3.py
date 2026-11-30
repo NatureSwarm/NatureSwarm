@@ -980,16 +980,25 @@ def adaptive_panel_nmi(fig, L, sw, gain, x, y, w):
     return ax
 
 
-def adaptive_panel_v25(fig, L, sw, gain, x, y, w):
+def adaptive_panel_v25(fig, L, sw, gain, x, y, w, heights=None):
     """v25 (author, 17 November 2026): the four 8-drone missions stand on the x axis. Top: adaptive NatureSwarm minus
     the coordinator (mean bar, seed circles, the second model's mean as a tick, the mean above). Bottom: the share of
     drones that switched. The two rows share the missions, so the gain is seen to appear where the drones switched;
-    the share was a column of numbers before."""
+    the share was a column of numbers before.
+
+    Round 41 (second pass, Fig. 2e of the NMI manuscript): heights=(upper, gap, lower) in mm sets the two plots (upper
+    plot from y + 1.0 as before), so that the panel can share the top and the x-axis baseline of its neighbours. The
+    default is the layout before: 17.5 mm, 3.5 mm, 7.5 mm."""
     from collections import Counter
     order = [("rescue-clustered", "No\nfailure"), ("rescue-misinfo", "False\nreports"), ("rescue-basefail", "Base\nsilent"),
              ("rescue-blackout", "Radio\nloss")]
-    axg = L.ax(x + 14.0, y + 1.0, 42.0, 17.5)
-    axs = L.ax(x + 14.0, y + 22.0, 42.0, 7.5)
+    if heights is None:
+        axg = L.ax(x + 14.0, y + 1.0, 42.0, 17.5)
+        axs = L.ax(x + 14.0, y + 22.0, 42.0, 7.5)
+    else:                                          # round 41 (second pass)
+        hg, gp, hs = heights
+        axg = L.ax(x + 14.0, y + 1.0, 42.0, hg)
+        axs = L.ax(x + 14.0, y + 1.0 + hg + gp, 42.0, hs)
     for i, (k, lab) in enumerate(order):
         d = sw[k]
         axg.bar([i], [d["gain"]], width=0.56, color=ns.tint(MAG, 0.24), edgecolor=MAG, linewidth=0.6, zorder=2)

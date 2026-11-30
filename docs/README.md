@@ -8,6 +8,7 @@
 | [reading_scores.md](reading_scores.md) | what every printed number means, the result files and their fields, `natureswarm report` |
 | [customization.md](customization.md) | adding a design, a mission, a model back end or an experiment |
 | [designs.md](designs.md) | every design, its mechanism in the code and its biological source; NatureSwarm's modules; the coordinator variants |
+| [prompts.md](prompts.md) | where every test bed and design builds the prompts its agents receive, and `natureswarm prompts`, which prints them |
 | [environments.md](environments.md) | NatureEnv, RescueEnv (single base, districts, coupled districts, simulated time), PandemicEnv, the hospital-transfer task and the text task: what each simulates and how it scores |
 | [name_mapping.md](name_mapping.md) | names in the paper and in the code; the module of every study |
 | [models_and_settings.md](models_and_settings.md) | model identifiers, sampling settings, reply format, seeds, prices and call speeds of the paper's runs |

@@ -1,6 +1,7 @@
 """Command-line entry points of the general layer: ``natureswarm compare`` and ``natureswarm adapt``.
 
     natureswarm compare grid-rescue --seeds 0-9                      # model-free agents, no key
+    natureswarm compare grid-rescue --config bee --config ant        # also two of the paper's single-mechanism designs
     natureswarm compare my_pkg.my_task:MyTask --task-args '{"n_agents": 32}' --model gemini-2.5-flash-lite --seeds 0-4
     natureswarm adapt grid-rescue --dev-seeds 0-7 --test-seeds 100-107 --out grid.natureswarm.json
     natureswarm adapt my_pkg.my_task:MyTask --model gemini-2.5-flash-lite --propose-with gemini-2.5-flash \\
@@ -47,7 +48,10 @@ def add_arguments(sub) -> None:
     p.add_argument("--task-args", default="", help="JSON keyword arguments of the task")
     p.add_argument("--model", default="", help="model name (default: model-free agents)")
     p.add_argument("--seeds", default="0-4")
-    p.add_argument("--config", action="append", default=[], help="also compare a saved configuration (JSON file)")
+    p.add_argument("--config", action="append", default=[], help="also compare a saved configuration (JSON file) or "
+                                                                 "one of the paper's single-mechanism designs (bee, "
+                                                                 "ant, slime, flock, wolf, school, firefly, broadcast, "
+                                                                 "response-threshold)")
     p.add_argument("--json", default="", help="write the table to this file")
     p = sub.add_parser("adapt", help="choose NatureSwarm's mechanisms for a task on development seeds, then test "
                                      "the choice on new seeds (natureswarm.core.adapt)")
@@ -62,18 +66,21 @@ def add_arguments(sub) -> None:
     p.add_argument("--keep", type=int, default=4)
     p.add_argument("--max-episodes", type=int, default=None, help="stop the search after this many episodes")
     p.add_argument("--no-central", action="store_true", help="search only decentralized organizations")
+    p.add_argument("--all-genes", action="store_true", help="also search the mechanisms of the paper's other "
+                                                            "single-mechanism designs (messages, recruit, trails, "
+                                                            "nearest, partners, moves)")
     p.add_argument("--seed", type=int, default=0, help="random seed of the search")
     p.add_argument("--out", default="", help="save the chosen configuration (JSON)")
     p.add_argument("--report", default="", help="save the full search (JSON)")
 
 
 def cmd_compare(a) -> int:
-    from .config import SwarmConfig
+    from .config import PAPER_DESIGNS, SwarmConfig
     from .runner import compare
     mk = task_factory(a.task, a.task_args)
     model = a.model or None
     cfgs = [SwarmConfig.natureswarm(), SwarmConfig.central(), SwarmConfig.board(), SwarmConfig.solitary()]
-    cfgs += [SwarmConfig.load(p) for p in a.config]
+    cfgs += [SwarmConfig.paper_design(p) if p in PAPER_DESIGNS else SwarmConfig.load(p) for p in a.config]
     table = compare(mk, {c.label(): (lambda c=c: c.build(model)) for c in cfgs}, seeds(a.seeds))
     if a.json:
         with open(a.json, "w") as f:
@@ -83,11 +90,13 @@ def cmd_compare(a) -> int:
 
 def cmd_adapt(a) -> int:
     from .adapt import confirm, search
+    from .config import GENES, SEARCHED
     mk = task_factory(a.task, a.task_args)
     kinds = ("natureswarm", "board", "solitary") if a.no_central else ("natureswarm", "central", "board", "solitary")
     r = search(mk, dev_seeds=seeds(a.dev_seeds), model=a.model or None, generations=a.generations,
                population=a.population, keep=a.keep, kinds=kinds, allow_switch=not a.no_central,
-               propose=a.propose_with or None, max_episodes=a.max_episodes, seed=a.seed)
+               propose=a.propose_with or None, max_episodes=a.max_episodes, seed=a.seed,
+               genes=GENES if a.all_genes else SEARCHED)
     print("\nDevelopment seeds:\n" + r.table())
     if a.report:
         r.save(a.report)

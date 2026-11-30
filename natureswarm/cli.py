@@ -12,6 +12,9 @@
     natureswarm record bees --seed 0 --agents 24 -o bees.json
     natureswarm view [trace.json [trace2.json]]
     natureswarm render trace.json -o episode.gif
+    natureswarm prompts --env rescue --design coordinator --drones 8 --seed 0
+                                                the exact prompts an agent receives (no model call)
+    natureswarm prompts --list                  the test beds and designs whose prompts it prints
 
 Every command runs without a key when the model is "classic" (the default): agents are then played by model-free
 policies. Give --model (or --models) to use a language model; keys are read from the environment or from ``.env``.
@@ -287,6 +290,11 @@ def cmd_report(a) -> int:
     return report.run(a)
 
 
+def cmd_prompts(a) -> int:
+    from . import prompts
+    return prompts.run(a)
+
+
 # ----------------------------------------------------------------------------- parser
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="natureswarm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -335,6 +343,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("render", help="export a trace as a GIF, an MP4 or a PNG (needs Node.js, playwright, ffmpeg)")
     from .viz import render
     render.add_arguments(p)
+    p = sub.add_parser("prompts", help="print the exact system text and prompt an agent receives, built by the code "
+                                       "the runs use (no model call; docs/prompts.md)")
+    from . import prompts
+    prompts.add_arguments(p)
     from .core import cli as core_cli
     core_cli.add_arguments(sub)
     return ap
@@ -366,7 +378,7 @@ def _main(argv=None) -> int:
     from .core.cli import COMMANDS as core_commands
     return {"designs": cmd_designs, "missions": cmd_missions, "experiments": cmd_experiments, "run": cmd_run,
             "record": cmd_record, "view": cmd_view, "render": cmd_render, "report": cmd_report,
-            **core_commands}[a.cmd](a)
+            "prompts": cmd_prompts, **core_commands}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,9 @@ the v49 figures at their former sizes, so no plotted value changes:
   e  the switch when contact was lost                      (was Fig. 3f, scripts/nature_v49_fig3.py adaptive_panel_v25)
   f  teams of up to 1,024 drones                           (was Fig. 2g, scripts/nature_v49_fig2.py to_1024)
 
+Round 41 (paper_nmi/notes/round41/fig2/README.md): f's plots made larger (a co-author), then the row aligned (the
+author): one top for d and e, one x-axis baseline for d, e and f, even gaps between them; positions in R41 below.
+
   NATURE_FIG_STYLE=nmi python3 scripts/nature_v44_fig_natureswarm.py [--outdir dir]
 """
 import sys as _sys, os as _os; _sys.path.append(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); from _root import enter, fig_out, package_root, paper_root; enter()  # noqa  [paper/_root.py]
@@ -247,23 +250,39 @@ def block_c(cv, x0, w):
     P.pill(cv, x0 + w / 2, ye + 5.6, "the drones decide for themselves", color=P.MOSAIC, size=5.2, ha="center")
 
 
-def switch_key(L, x, y):
-    """the key of panel e (the right half of the key row of scripts/nature_v49_fig3.py)"""
+def switch_key(L, x, y, pitch=3.2):
+    """the key of panel e (the right half of the key row of scripts/nature_v49_fig3.py); round 41 (second pass): the
+    two rows pitch mm apart (3.2 before)"""
     from matplotlib.patches import Rectangle
     ax = L.ax(x, y, 62.0, 6.4)
     ax.set_xlim(0, 62.0)
     ax.set_ylim(6.4, 0)
     ax.axis("off")
-    r1, r2, B = 1.4, 4.6, F3.BODY
+    r1, r2, B = 1.4, 1.4 + pitch, F3.BODY
     ax.text(0, r1, "Gemini 2.5 Flash-Lite:", fontsize=B, va="center", ha="left", color=F3.INK2)
     ax.add_patch(Rectangle((23.0, r1 - 0.9), 3.4, 1.8, fc=ns.tint(F3.MAG, 0.24), ec=F3.MAG, lw=0.6))
     ax.text(27.4, r1, "mean", fontsize=B, va="center", ha="left", color=F3.INK)
-    ax.plot([50.5], [r1], "o", ms=2.2, mfc="white", mec=F3.INK2, mew=0.4)
-    ax.text(52.1, r1, "one seed", fontsize=B, va="center", ha="left", color=F3.INK)
+    # round 41: "one seed" moved in from 50.5 mm, so that the key ends under e (it stood under f's plots)
+    ax.plot([R41["e_seed_x"]], [r1], "o", ms=2.2, mfc="white", mec=F3.INK2, mew=0.4)
+    ax.text(R41["e_seed_x"] + 1.6, r1, "one seed", fontsize=B, va="center", ha="left", color=F3.INK)
     ax.text(0, r2, "Gemini 3.1 Flash-Lite:", fontsize=B, va="center", ha="left", color=F3.INK2)
     ax.plot([23.0, 26.4], [r2, r2], color=GAIN2, lw=1.3, solid_capstyle="butt")
     ax.text(27.4, r2, "mean", fontsize=B, va="center", ha="left", color=F3.INK)
 
+
+# round 41: the layout of the second row (mm). Before: d's plot at 16.0 and 33.0 wide, e at 80, f at 143 with plots at
+# 156.0, 18.6 wide, from Y + 4.6 over 37.4 mm (key included).
+# Round 41, second pass (the author: "the layout can be optimized further so that it is aligned and looks nicer"): one
+# top (Y + top) for d and e's upper plot and one x-axis baseline (Y + base) for d, e's lower plot and f's lower plot
+# (first pass: d from Y + 9.0 to 42.0, e's plots ended at Y + 37.5, f's at Y + 45.2); d's two long end labels on two
+# lines and 3.0 mm apart (2.7); e and f placed so that the gaps between the panels are even (d's labels to e's y labels
+# and e's plots to f's y labels 8.5 mm; each title 3.8 mm from the next letter); the rows of f's key 2.5 mm apart (2.0)
+# and of e's key 2.5 mm apart (3.2), e's key as low as before; the y labels of e's and of f's two plots aligned.
+R41 = dict(top=8.0, base=40.2,
+           d_x=13.3, d_w=31.7, d_pitch=3.0,
+           e_x=67.5, e_heights=(20.5, 3.5, 8.2), e_seed_x=36.6, e_key_y=47.4, e_key_pitch=2.5,
+           f_x=132.0, f_plot_x=141.4, f_w=34.0, f_plot_y=14.2, f_key_y=3.15, f_key_pitch=2.5, f_gap=2.0,
+           f_top_share=0.46)
 
 GAIN2 = "#4d4d4d"       # v52: the second model's mean in e (it was the dark red that stands for NatureSwarm in d and f)
 
@@ -325,8 +344,9 @@ def x2_switch():
     return sw, float(np.mean(both))
 
 
-def stages_x2(ax, S):
-    """d: the four designs against team size (X-2)"""
+def stages_x2(ax, S, pitch=None):
+    """d: the four designs against team size (X-2); round 41 (second pass): pitch, the end labels' line pitch in mm
+    (8.3 points of the axis before, 2.7 mm on the 33 mm plot)"""
     VIOLET, TEAL, MAG, DARK, INK2, INK3 = F2.VIOLET, F2.TEAL, F2.MAG, F2.DARK, F2.INK2, F2.INK3
     ax.set_xscale("log", base=2)
     xy = lambda k: (sorted(S[k]), [S[k][n] for n in sorted(S[k])])  # noqa: E731
@@ -347,8 +367,24 @@ def stages_x2(ax, S):
             va="center", color=INK2, linespacing=1.1)
     ends = [(S["frozen-coord"][128] + 0.6, "NatureSwarm with a coordinator"), (S["frozen"][128], "NatureSwarm"),
             (S["threshold2-v2"][128], "Response-threshold drones"), (S["hierarchy"][128], "Coordinator")]
-    ns.end_labels(ax, 131, ends, 143, 8.3, lo=38, hi=99, size=F2.BODY)
+    if pitch is None:
+        ns.end_labels(ax, 131, ends, 143, 8.3, lo=38, hi=99, size=F2.BODY)
+    else:       # round 41 (second pass): the long labels on two lines (same words), NatureSwarm's level with its line
+        ends[0] = (ends[0][0], "NatureSwarm with\na coordinator")
+        ends[2] = (ends[2][0], "Response-threshold\ndrones")
+        gap = 100.0 * pitch / (ax.get_position().height * ax.figure.get_figheight() * 25.4)    # mm to axis points
+        ns.end_labels(ax, 131, ends, 143, gap, lo=38, hi=S["frozen"][128] + 1.5 * gap, size=F2.BODY)
     return round(a - c, 1)
+
+
+def align_ylabels(fig, axes):
+    """round 41 (second pass): the y labels of plots stacked in one panel end at one x (the leftmost of their right
+    edges). fig.align_ylabels does nothing for axes placed by position (no gridspec), as here."""
+    fig.canvas.draw()
+    R = fig.canvas.get_renderer()
+    x1 = min(a.yaxis.label.get_window_extent(R).x1 for a in axes)
+    for a in axes:
+        a.yaxis.set_label_coords(a.transAxes.inverted().transform((x1, 0.0))[0], 0.5)
 
 
 def build(outdir=None):
@@ -371,15 +407,29 @@ def build(outdir=None):
     F2.letter(L, 1, Y, "d")
     F2.title(L, 5, Y + 0.2, "Adaptive Mosaic tracked the better design")
     S2 = x2_scale()
-    d128 = stages_x2(L.ax(16.0, Y + 9.0, 33.0, 33.0), S2)
+    T, BASE = R41["top"], R41["base"]                       # round 41 (second pass): one top, one x-axis baseline
+    # round 41: was (16.0, Y + 9.0, 33.0, 33.0); second pass: from the common top to the common baseline
+    d128 = stages_x2(L.ax(R41["d_x"], Y + T, R41["d_w"], BASE - T), S2, pitch=R41["d_pitch"])
     sw, gain = x2_switch()
-    F3.letter(L, 80, Y, "e")
-    F3.title(L, 84, Y + 0.2, "Mosaic left the coordinator when contact was lost")
-    F3.adaptive_panel_v25(fig, L, sw, gain, 80.0, Y + 8.0, 62.0)
-    switch_key(L, 94.0, Y + 9.0 + 1.0 + 27.0 + 9.8)
-    F2.letter(L, 143, Y, "f")
-    F2.title(L, 147, Y + 0.2, "Up to 1,024 drones")
-    F2.to_1024(fig, L, 156.0, Y + 4.6, 18.6, 37.4)        # v52: 4.4 mm narrower, for the two prices at the right
+    XE, XF = R41["e_x"], R41["f_x"]                         # round 41: e was at 80 mm, f at 143 mm
+    F3.letter(L, XE, Y, "e")
+    F3.title(L, XE + 4, Y + 0.2, "Mosaic left the coordinator when contact was lost")
+    n0 = len(fig.axes)
+    hg, gp, hs = R41["e_heights"]                           # round 41 (second pass): T to BASE (Y + 9.0 to 37.5 before)
+    assert abs(hg + gp + hs - (BASE - T)) < 1e-9, R41
+    F3.adaptive_panel_v25(fig, L, sw, gain, XE, Y + T - 1.0, 62.0, heights=R41["e_heights"])
+    e_axes = fig.axes[n0:]
+    switch_key(L, XE + 14.0, Y + R41["e_key_y"], pitch=R41["e_key_pitch"])     # round 41: was at Y + 46.8
+    F2.letter(L, XF, Y, "f")
+    F2.title(L, XF + 4, Y + 0.2, "Up to 1,024 drones")
+    # round 41: plots R41["f_w"] mm wide (18.6 before) over the whole height below the key, the key in four rows at the
+    # panel letter (was five rows inside the 37.4 mm, above plots 12.0 and 11.4 mm tall); second pass: the plots end at
+    # the common baseline
+    n0 = len(fig.axes)
+    F2.to_1024(fig, L, R41["f_plot_x"], Y + R41["f_plot_y"], R41["f_w"], BASE - R41["f_plot_y"],
+               key=(XF, Y + R41["f_key_y"], 180.0 - XF), top_share=R41["f_top_share"], gap=R41["f_gap"],
+               key_pitch=R41["f_key_pitch"])
+    f_axes = [a for a in fig.axes[n0:] if a.axison]
 
     # ---- v58: the third row, PandemicEnv (scripts/nmi_fig2_row3.py)
     import nmi_fig2_row3 as R3
@@ -394,6 +444,8 @@ def build(outdir=None):
     pe = R3.pandemic_both(fig, L, 94.0, Y3 + 6.5, 58.0, 20.0)      # round 28 (LG-5): variant and all infections
     print("g", mp, "h", pe)
     ns.polish(fig)
+    for axes in (e_axes, f_axes):        # round 41 (second pass): after polish, which moves the spines outward
+        align_ylabels(fig, axes)
     probs = ns.lint(fig, max_h=190 * ns.MM, max_w=180.5 * ns.MM)
     assert not probs or os.environ.get("FIG_DRAFT"), probs
     ns.save(fig, "nat_v44_fig_natureswarm", outdir=outdir, tight=False)

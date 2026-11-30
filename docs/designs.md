@@ -32,6 +32,12 @@ description and the same kinds of options.
 | **slime** | The adaptive transport network of the slime mould *Physarum polycephalum* | The base keeps links to reported victim sites; a link thickens with the flow of drones to a site with many waiting victims and withers without it. | Tero et al. 2010 |
 | **firefly** | Synchronized flashing as pulse-coupled oscillators | Radios wake at the same moment every six time steps, and each drone may send five reports per mission. | Buck 1988; Mirollo and Strogatz 1990 |
 
+The general layer re-expresses each of these mechanisms for any task (`natureswarm/core/mechanisms.py`:
+`Broadcast`, `Recruitment`, `TrailReinforcement`, `TransportNetwork`, `NearestNeighbours`, `ResponseThreshold`,
+`PartnerCalls`, `QuorumMove`, `SyncedMessaging`), and `SwarmConfig.paper_design("bee")` builds each design alone
+([use_in_your_project.md](use_in_your_project.md)). `natureswarm prompts` prints the prompts each design's agents
+receive in each test bed ([prompts.md](prompts.md)).
+
 Every design was checked against its biological source, and six were corrected after that audit (the "fixed"
 designs in `natureenv/fixes.py` and `rescueenv/fixes.py`: bee, ant and flock in NatureEnv; ant, slime and
 response-threshold drones in RescueEnv). Knock-outs that remove one mechanism of a design, and variants that change

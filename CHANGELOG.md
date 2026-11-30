@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.1.0 (2026-11-30)
+
+The paper's results are unchanged (version 86 of the manuscript cites release 2.0.0, whose experiments this
+release keeps as they were).
+
+
+- **Every mechanism of the paper's designs in the general layer** (`natureswarm.core.mechanisms`): `Broadcast`
+  (broadcast), `Recruitment` (bee: graded adverts, quorum, stop signals), `TrailReinforcement` (ant),
+  `TransportNetwork` (slime mould), `NearestNeighbours` (flock), `PartnerCalls` (wolf), `QuorumMove` (fish school) and
+  `SyncedMessaging` (firefly), on any `Task`. New genes `messages`, `recruit`, `trails`, `nearest`, `partners` and
+  `moves`, off by default, so every earlier configuration, named starting point and search keeps its behaviour;
+  `search(genes=GENES)` and `natureswarm adapt --all-genes` vary them. `SwarmConfig.paper_design(name)` builds each
+  single-mechanism design; `natureswarm compare --config bee` compares it. New mechanism hooks (`known`, `guide`,
+  `fields`, `answered`, `hold`) and an optional `Task.position`.
+- **`natureswarm prompts`** prints the exact system text and prompt an agent receives, for any design of RescueEnv,
+  NatureEnv, PandemicEnv, the text task and the general layer, built by the code the runs use, without a model call.
+  `docs/prompts.md` lists where every test bed and design builds its prompts.
+
 ## 2.0.0 (2026-11-30)
 
 Matches version 84 of the manuscript.

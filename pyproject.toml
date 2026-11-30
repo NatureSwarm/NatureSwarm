@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "natureswarm"
-version = "2.0.0"
+version = "2.1.0"
 description = "Nature-inspired coordination for multi-agent systems of language models: a library for any task, and the test beds, designs and experiments of the paper"
 readme = "README.md"
 requires-python = ">=3.10"

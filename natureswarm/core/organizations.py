@@ -11,7 +11,8 @@
 
 All four run on any ``Task`` and with any ``Model`` (or none: see ``offline.py``). Their prompts are written for a
 general task; the paper's test beds keep their own prompts in ``natureswarm.rescueenv``, ``natureenv`` and
-``pandemicenv``.
+``pandemicenv``. ``natureswarm prompts`` prints the prompts of either layer without calling a model
+(docs/prompts.md).
 """
 from __future__ import annotations
 
@@ -33,6 +34,14 @@ from .task import Fact, Option, StepResult, Task, option_by_id, waiting_option
 ANSWER_OWN = ('Answer with JSON only: {"option": "<id of one option>"}.')
 ANSWER_BOARD = ('Answer with JSON only: {"option": "<id of one option>", "post": "<one short sentence for the board '
                 'on what you are doing and what you see>"}.')
+
+
+def answer_format(fields: Dict[str, str]) -> str:
+    """The answer an agent is asked for: the option, and any fields its mechanisms read (a message, a signal)."""
+    if not fields:
+        return ANSWER_OWN
+    return ('Answer with JSON only: {"option": "<id of one option>"' + "".join(f', "{k}": "{v}"' for k, v in fields.items())
+            + "}.")
 
 
 @dataclass
@@ -173,7 +182,14 @@ class NatureSwarm(Organization):
             self.coordinator.reset(task, seed)
 
     def known(self, agent):
-        return [e.target for e in self.records[agent].found()]
+        out = [e.target for e in self.records[agent].found()]
+        seen = set(out)
+        for m in self.mechanisms:                   # targets a mechanism told the agent about (an advert, a call)
+            for x in m.known(self, agent):
+                if x not in seen:
+                    seen.add(x)
+                    out.append(x)
+        return out
 
     # The record, the mechanisms and the prompt of one agent
     def shaped(self, agent: str, t: int) -> List[Tuple[Option, str]]:
@@ -182,9 +198,17 @@ class NatureSwarm(Organization):
             opts = m.shape(self, agent, opts, t)
         return self._trim(opts)
 
+    def fields(self) -> Dict[str, str]:
+        """Fields the agents' answers carry besides the option, as the mechanisms ask for them."""
+        out: Dict[str, str] = {}
+        for m in self.mechanisms:
+            out.update(m.fields())
+        return out
+
     def prompt(self, agent: str, t: int, options) -> Tuple[str, str]:
+        guides = "".join(g.strip() + " " for m in self.mechanisms for g in [m.guide(self, agent)] if g)
         system = (self.task.describe().strip() + "\n\nYou are agent " + agent + ". You decide only for yourself; "
-                  "nobody gives you orders. " + ANSWER_OWN)
+                  "nobody gives you orders. " + guides + answer_format(self.fields()))
         rec = self.records[agent].lines(t, max_found=self.record_lines)
         notes = [line for m in self.mechanisms for line in m.notes(self, agent, t)]
         parts = [f"Time step {t}.", "What you see:\n" + self.task.observe(agent).strip()]
@@ -196,15 +220,16 @@ class NatureSwarm(Organization):
         parts.append("Your options:\n" + option_lines(options))
         return system, "\n\n".join(parts)
 
-    def _own(self, agent: str, t: int) -> Tuple[str, Option]:
+    def _own(self, agent: str, t: int) -> Tuple[str, Option, dict]:
         options = self.shaped(agent, t)
         if self.model is None:
-            return agent, offline.choose_own(options, self.rng)
+            return agent, offline.choose_own(options, self.rng), {}
         system, user = self.prompt(agent, t, options)
         c = self._ask(system, user, _agent_seed(self.seed, t, agent))
-        ans = parse_json(c.text).get("option", c.text) if c else ""
+        answer = parse_json(c.text) if c else {}
+        ans = answer.get("option", c.text) if c else ""
         o = option_by_id([o for o, _ in options], str(ans))
-        return agent, o or waiting_option([o for o, _ in options])
+        return agent, o or waiting_option([o for o, _ in options]), answer
 
     def decide(self, task, t):
         for m in self.mechanisms:
@@ -222,8 +247,15 @@ class NatureSwarm(Organization):
                 self.following, self.switched_at, orders = False, t, {}
         own = [a for a in pending if a not in orders]
         choices = dict(orders)
-        for agent, o in self._parallel(lambda a: self._own(a, t), own):
+        answers = {}
+        for agent, o, answer in self._parallel(lambda a: self._own(a, t), own):
             choices[agent] = o.id
+            answers[agent] = answer
+        for a in own:                                           # the fields mechanisms asked for (a message, a signal)
+            for m in self.mechanisms:
+                m.answered(self, a, answers[a], t)
+        for m in self.mechanisms:                               # a quorum may hold an agent back
+            m.hold(self, choices, t)
         for a in pending:                                       # mechanisms see every agent's choice
             opts = {o.id: o for o in self.options(a)}
             if choices.get(a) in opts:

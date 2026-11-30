@@ -5,7 +5,12 @@
     org = SwarmConfig.load("my_task.natureswarm.json").build(model="gemini-2.5-flash-lite")
 
 A configuration is also a genome: ``adapt.search`` mutates its genes and keeps those that score best on development
-worlds. The genes are the choices the paper fixed for each task before testing.
+worlds. The genes are the choices the paper fixed for each task before testing. The last six genes switch on the
+mechanisms of the paper's other single-mechanism designs (broadcast, bee, ant, slime, flock, wolf, school, firefly);
+they are off in every named starting point, and ``search`` varies them only when asked (``genes=GENES``):
+
+    cfg = SwarmConfig.natureswarm(trails="ant", partners="on")      # NatureSwarm's default setting, plus two
+    cfg = SwarmConfig.paper_design("bee")                            # the bee design alone, on any task
 """
 from __future__ import annotations
 
@@ -26,6 +31,27 @@ GENES = {
     "quorum": [0, 1, 2, 3],                          # first-hand reports: off, or observers needed
     "threshold": ["off", "0.3", "0.5", "0.7"],       # response thresholds: off, or the budget
     "switch": ["off", "on"],                         # follow a coordinator while it serves promptly
+    # the mechanisms of the paper's other single-mechanism designs; "off" keeps every earlier configuration as it was
+    "messages": ["off", "broadcast", "firefly"],     # an open channel, or reports only at shared flash moments
+    "recruit": ["off", "on"],                        # graded adverts of finds, a quorum and stop signals (bee)
+    "trails": ["off", "ant", "slime"],               # marks reinforced by use (ant) or links thickening with flow (slime)
+    "nearest": ["off", "3", "7"],                    # see what the k nearest neighbours are doing (flock)
+    "partners": ["off", "on"],                       # pairs that share finds and call each other (wolf)
+    "moves": ["off", "2", "3"],                      # quorum for joining a move; never into danger alone (school)
+}
+#: the genes ``search`` varies unless told otherwise: those of NatureSwarm's mechanisms in the paper
+SEARCHED = ("kind", "sharing", "fade", "stigmergy", "claims", "quorum", "threshold", "switch")
+#: the paper's single-mechanism designs on any task (``SwarmConfig.paper_design``): one gene each, no record passed on
+PAPER_DESIGNS = {
+    "broadcast": {"messages": "broadcast"},
+    "bee": {"recruit": "on"},
+    "ant": {"trails": "ant"},
+    "slime": {"trails": "slime"},
+    "flock": {"nearest": "3"},
+    "response-threshold": {"threshold": "0.5"},
+    "wolf": {"partners": "on"},
+    "school": {"moves": "2"},
+    "firefly": {"messages": "firefly"},
 }
 
 
@@ -39,6 +65,12 @@ class SwarmConfig:
     quorum: int = 2
     threshold: str = "off"
     switch: str = "off"
+    messages: str = "off"
+    recruit: str = "off"
+    trails: str = "off"
+    nearest: str = "off"
+    partners: str = "off"
+    moves: str = "off"
     extra: dict = field(default_factory=dict, compare=False, hash=False)  # options passed to the organization
 
     # ---- named starting points --------------------------------------------------------------------------------
@@ -59,6 +91,15 @@ class SwarmConfig:
     @classmethod
     def solitary(cls) -> "SwarmConfig":
         return cls(kind="solitary", sharing="none", stigmergy="off", claims="off", quorum=0)
+
+    @classmethod
+    def paper_design(cls, name: str) -> "SwarmConfig":
+        """One of the paper's single-mechanism designs (``PAPER_DESIGNS``: broadcast, bee, ant, slime, flock,
+        response-threshold, wolf, school, firefly) on any task: each agent decides for itself from what it sees and
+        from that one mechanism, and no record passes between agents."""
+        if name not in PAPER_DESIGNS:
+            raise ValueError(f"unknown design {name!r}; designs: {', '.join(PAPER_DESIGNS)}")
+        return cls(sharing="none", stigmergy="off", claims="off", quorum=0, **PAPER_DESIGNS[name])
 
     # ---- as data ----------------------------------------------------------------------------------------------
     def genes(self) -> dict:
@@ -90,6 +131,18 @@ class SwarmConfig:
             bits.append(f"first-hand reports (quorum {self.quorum})")
         if self.threshold != "off":
             bits.append(f"response thresholds (budget {self.threshold})")
+        if self.messages != "off":
+            bits.append({"broadcast": "broadcast", "firefly": "synchronized messages"}[self.messages])
+        if self.recruit == "on":
+            bits.append("recruitment")
+        if self.trails != "off":
+            bits.append({"ant": "trail reinforcement", "slime": "transport network"}[self.trails])
+        if self.nearest != "off":
+            bits.append(f"nearest neighbours ({self.nearest})")
+        if self.partners == "on":
+            bits.append("partner calls")
+        if self.moves != "off":
+            bits.append(f"quorum moves (quorum {self.moves})")
         if self.switch == "on":
             bits.append("coordinator switch")
         return "NatureSwarm: " + (", ".join(bits) or "no mechanism")
@@ -129,6 +182,22 @@ class SwarmConfig:
             ms.append(M.FirstHandReports(quorum=int(self.quorum)))
         if self.threshold != "off":
             ms.append(M.ResponseThreshold(budget=float(self.threshold)))
+        if self.messages == "broadcast":
+            ms.append(M.Broadcast())
+        elif self.messages == "firefly":
+            ms.append(M.SyncedMessaging())
+        if self.recruit == "on":
+            ms.append(M.Recruitment())
+        if self.trails == "ant":
+            ms.append(M.TrailReinforcement())
+        elif self.trails == "slime":
+            ms.append(M.TransportNetwork())
+        if self.nearest != "off":
+            ms.append(M.NearestNeighbours(k=int(self.nearest)))
+        if self.partners == "on":
+            ms.append(M.PartnerCalls())
+        if self.moves != "off":
+            ms.append(M.QuorumMove(quorum=int(self.moves)))
         return ms
 
     def build(self, model=None, coordinator_model=None, **kw) -> Organization:

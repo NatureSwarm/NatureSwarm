@@ -8,7 +8,10 @@ natureswarm/
 ├── core/                 the general layer: NatureSwarm for any task
 │   ├── task.py           Task, Option, Fact, StepResult: the interface to an environment
 │   ├── record.py         the record each agent keeps (what is known about each target, who saw it, when)
-│   ├── mechanisms.py     stigmergy, fading, neighbour and network sharing, claims, first-hand reports, thresholds
+│   ├── mechanisms.py     stigmergy, fading, neighbour and network sharing, claims, first-hand reports, thresholds;
+│   │                     the mechanisms of the paper's other designs: broadcast, recruitment (bee), trails (ant),
+│   │                     transport network (slime), nearest neighbours (flock), partner calls (wolf), quorum moves
+│   │                     (school), synchronized messages (firefly)
 │   ├── organizations.py  NatureSwarm (with an optional coordinator switch), central coordinator, message board,
 │   │                     solitary agents
 │   ├── models.py         language models (the package's client, any function) and model-free agents
@@ -26,6 +29,7 @@ natureswarm/
 ├── textenv/              the text task of the Supplementary Information
 ├── experiments/          one module per experiment of the paper, with an offline smoke mode
 ├── designs.py            every design of the paper under its paper name, and builders per test bed
+├── prompts.py            natureswarm prompts: the exact prompts of any design and test bed (docs/prompts.md)
 ├── law.py                the span-of-control law
 ├── llm.py, engine.py     the language-model client (cache, retries, token and cost accounting) and the episode engine
 ├── policies.py           model-free policies of the paper's test beds
@@ -53,12 +57,15 @@ new task needs only six methods. The two layers share the language-model client 
 
 ```
 organization.decide(task, t)
-    mechanisms.exchange      records pass between agents (neighbours, or the whole network)
+    mechanisms.exchange      records pass between agents (neighbours, or the whole network); messages, adverts
+                             and partners' calls arrive
     for each agent not busy:
-        task.options(agent, known)          known: targets the agent heard about from others
+        task.options(agent, known)          known: targets the agent heard about from others (its record, and
+                                            what mechanisms told it: a message, an advert, a trail, a call)
         mechanisms.shape                    hide finished work, mark claimed targets, apply thresholds, ...
-        model or model-free rule chooses    one option id
-        mechanisms.chosen                   e.g. the agent's claim enters its record
+        model or model-free rule chooses    one option id (and the fields mechanisms asked for: a message, a signal)
+    mechanisms.answered, hold               read those fields; a school's quorum holds back an agent going alone
+    mechanisms.chosen                       e.g. the agent's claim enters its record, its message is posted
 task.step(choices)                          the environment acts; returns the facts each agent learnt
 organization.learn(task, result, t)
     records take in the facts; mechanisms learn (fading, thresholds follow the budget); a coordinator reads its reports

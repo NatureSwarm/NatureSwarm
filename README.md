@@ -97,6 +97,7 @@ ants mark finished work with trails that fade. This repository holds two things:
 | compare a central coordinator, a message board and NatureSwarm on a task | `natureswarm compare` | nothing for model-free agents |
 | rerun an experiment of the paper or redraw a figure | [REPRODUCE.md](REPRODUCE.md), [paper/README.md](paper/README.md) | Python; keys and a budget for model runs; the data deposit for redrawing |
 | extend the paper's test beds with a design or a mission | [docs/customization.md](docs/customization.md) | Python |
+| read the exact prompts an agent receives in any test bed and design | `natureswarm prompts`, [docs/prompts.md](docs/prompts.md) | nothing (no model is called) |
 | watch recorded episodes | `natureswarm view` | a browser |
 
 ## NatureSwarm on your own task
@@ -126,7 +127,10 @@ An agent under NatureSwarm decides only for itself, from what it sees and from a
 build: finished work leaves its options (stigmergy), records pass between neighbours (flocks), second-hand reports
 count once enough agents saw them first hand (honeybee scouts), tasks are taken up by response thresholds (social
 insects), and a coordinator, if there is one, is followed only while it serves the agents promptly. The mechanisms
-are chosen once for each task; while the team runs, every agent keeps deciding from what it currently knows. See
+are chosen once for each task; while the team runs, every agent keeps deciding from what it currently knows. The
+mechanisms of the paper's other designs (broadcast, bee recruitment, ant trails, the slime mould's network, flock
+neighbours, wolf pairs, fish-school quorums, firefly flashes) run on any task too
+(`SwarmConfig.paper_design("bee")`). See
 [docs/use_in_your_project.md](docs/use_in_your_project.md) for the interface, the mechanisms, the search and its
 cost, and [docs/architecture.md](docs/architecture.md) for how the library is organized.
 
@@ -177,6 +181,10 @@ The text task of the Supplementary Information (agents on a ring answer who comm
 
 ## News and updates
 
+- **[2026.11.30]** Release 2.1.0: every mechanism of the paper's designs in the general layer (`natureswarm.core`:
+  broadcast, bee recruitment, ant trails, slime-mould network, flock neighbours, wolf partner calls, fish-school quorum
+  moves, firefly messages) and `natureswarm prompts`, which prints the exact prompt each design sends
+  ([docs/prompts.md](docs/prompts.md)).
 - **[2026.11.30]** Release 2.0.0: NatureSwarm as a library for any task (`natureswarm.core`, `natureswarm compare`,
   `natureswarm adapt`), PandemicEnv and the hospital-transfer task, the message board, the district coordinators and
   the auction, the studies added since 1.0.0, the scripts that produced the paper's results and draw its figures
@@ -292,7 +300,7 @@ Each line checks one part of the installation. All of them run offline; times ar
 
 | Check | Command | Expected output | Time |
 |---|---|---|---|
-| the package | `natureswarm --version` | `natureswarm 2.0.0` | under 1 s |
+| the package | `natureswarm --version` | `natureswarm 2.1.0` | under 1 s |
 | one episode | `python examples/quickstart.py` | the three lines above | 2 s |
 | two designs, three seeds | `python examples/two_designs_one_mission.py` | bee design ahead of solitary agents on `nest-k12-rival` | under 1 s |
 | an experiment end to end | `natureswarm experiment rescue-scaling --smoke` | `rescue-scaling: 10 episodes in results/rescue-scaling-smoke (0 failed)` and a table | 5 s |
@@ -759,13 +767,15 @@ natureswarm/             the Python package
   experiments/           experiments (a) to (k), each with a smoke mode
   viz/                   trace recorder, trace schema, packing, GIF and MP4 export
   cli.py                 the natureswarm command
+  prompts.py             natureswarm prompts: the exact prompts of any design, built by the code the runs use
   data/                  D(N) points of the span law, padding text, harder-mission summary, PandemicEnv data
 paper/                   the scripts that produced the paper's results: runners, analyses, figure scripts
 configs/                 one settings file per experiment: paper item, designs, models, team sizes, worlds, seeds
 scripts/                 one launcher per experiment (python scripts/b_rescue_scaling.py --smoke)
 examples/                short runnable scripts with their expected output
 viewer/                  the episode viewer (static page), recorded episodes, render and screenshot tools
-docs/                    using NatureSwarm in your project, architecture, evaluation, scores, customization, names
+docs/                    using NatureSwarm in your project, architecture, evaluation, scores, customization, names,
+                         where the prompts are built (docs/prompts.md; docs/README.md lists every page)
 tests/                   the test suite (offline)
 assets/                  pictures of this page
 REPRODUCE.md             figure-by-figure reproduction guide for the current version of the paper
