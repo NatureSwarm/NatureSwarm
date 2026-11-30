@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(f) span-law: Span-of-control law: fit on small teams, predict larger ones.
 
-  Reproduces     Supplementary Note 11, Supplementary Note 11, Supplementary Note 11
+  Reproduces     Supplementary Note 11
   Test bed       no episode is run: the law is fitted to stored D(N) points, or to the episodes of rescue-scaling
   Designs        the coordinator against the best decentralized design per cell (bee, natureswarm,
                  response-threshold)

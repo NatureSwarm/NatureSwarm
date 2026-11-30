@@ -45,9 +45,9 @@ A design that does not exist in a test bed is refused with the list of designs t
 
 | Form | What differs | Command |
 |---|---|---|
-| **team-wide NatureSwarm** | every drone's record merges with those of all drones connected by radio, directly or through others | `natureswarm run rescue --design natureswarm --world simple --drones 32 --seed 600` |
-| **neighbour-only NatureSwarm** | records pass only between drones in radio range, one hop per time step; `-fade10` adds fading: another drone's report stops being offered after 10 time steps | `natureswarm run rescue --design natureswarm-neighbour-fade10 --world simple --drones 32 --seed 600` |
-| **the adaptive NatureSwarm** | starts under the coordinator and hands over to NatureSwarm when 9 or more idle drones await orders, when half the orders cannot be read, or, drone by drone, after 6 time steps without a message from the base | `natureswarm run rescue --design natureswarm-adaptive --world simple --drones 32 --seed 600` |
+| **NatureSwarm, network-wide sharing** | every drone's record merges with those of all drones connected by radio, directly or through others | `natureswarm run rescue --design natureswarm --world simple --drones 32 --seed 600` |
+| **NatureSwarm, neighbour sharing** | records pass only between drones in radio range, one hop per time step; `-fade10` adds fading: another drone's report stops being offered after 10 time steps | `natureswarm run rescue --design natureswarm-neighbour-fade10 --world simple --drones 32 --seed 600` |
+| **NatureSwarm with a coordinator** (an earlier setting) | starts under the coordinator and hands over to NatureSwarm when 9 or more idle drones await orders, when half the orders cannot be read, or, drone by drone, after 6 time steps without a message from the base | `natureswarm run rescue --design natureswarm-adaptive --world simple --drones 32 --seed 600` |
 
 In NatureEnv the design is `natureswarm` (team-wide):
 `natureswarm run natureenv --mission nest-k7-liars --design natureswarm`.
@@ -62,7 +62,7 @@ In NatureEnv the design is `natureswarm` (team-wide):
 | `status` | what other drones are doing | part of the record that every drone carries | a drone cannot see how many others head to a site |
 | `empty-sites` | sites found empty | stop signals of honeybees and evaporating trails: a newer report replaces an older one | a drone that finds a site empty no longer stops the recruitment of others to it |
 | `second-drone` | calls for a second drone | wolves need several hunters for large prey | a drone waiting at a trapped victim no longer calls a second drone |
-| `neighbour-relay` | neighbour-only relay | each starling tracks its six or seven nearest neighbours | records merge across the whole radio network again |
+| `neighbour-relay` | neighbour sharing | each starling tracks its six or seven nearest neighbours | records merge across the whole radio network again |
 | `fading` | fading | the trail pheromones of ants evaporate | another drone's report is offered for as long as the mission lasts |
 
 ```bash
@@ -145,7 +145,7 @@ Add `--trace FILE` to write the episode as a trace, then open it or export it:
 natureswarm run rescue --design natureswarm-neighbour --world simple --drones 32 --seed 600 --trace nsw.json
 natureswarm run rescue --design coordinator           --world simple --drones 32 --seed 600 --trace coord.json
 natureswarm view coord.json nsw.json                                  # both in the viewer, side by side
-natureswarm render coord.json nsw.json -o pair.gif --titles "coordinator|neighbour-only NatureSwarm"
+natureswarm render coord.json nsw.json -o pair.gif --titles "coordinator|NatureSwarm, neighbour sharing"
 ```
 
 Traces are written for the district worlds of RescueEnv (any design, model-free or with a language model) and for the

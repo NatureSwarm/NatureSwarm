@@ -9,7 +9,7 @@ Five missions in which a hub can fail or be misled, each next to the mission it 
   lying scouts    nest-k7-liars       two scouts advertise a poor cavity (reference: nest-k7-static)
   blocked trail   trail-block-early   the shortest path is blocked from time step 18 on (reference: trail-block)
 
-Designs: the coordinator and team-wide NatureSwarm (Fig. 6a); --designs adds others, for example
+Designs: the coordinator and NatureSwarm with network-wide sharing (Fig. 6a); --designs adds others, for example
 response-threshold, natureswarm-adaptive or greedy-planner in the drone missions (Fig. 6b). The table gives each
 design's score and NatureSwarm's difference from the coordinator in score points. Trail scores are the food
 collected divided by the most any of the six first designs of the run collected on the same habitat (here the
@@ -73,7 +73,7 @@ def main(argv=None) -> int:
     by = {}
     for t in table:
         by.setdefault((t["disruption"], t["cell"]), {})[t["design"]] = t["norm"]
-    print("\nTeam-wide NatureSwarm minus the coordinator (score points):")
+    print("\nNatureSwarm, network-wide sharing minus the coordinator (score points):")
     for (name, cell), v in sorted(by.items()):
         if "coordinator" in v and "natureswarm" in v:
             print(f"  {name:22s} {cell:20s} {100 * (v['natureswarm'] - v['coordinator']):+6.1f}")

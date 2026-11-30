@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """(c) hub-failures: Silent base, radio loss, false reports, lying scouts, blocked trail.
 
-  Reproduces     Fig. 6a, Fig. 6a, Fig. 6b
+  Reproduces     Fig. 6a, Fig. 6b
   Test bed       RescueEnv single-base missions and NatureEnv missions in which a hub can fail
   Designs        coordinator, natureswarm
   Models         Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B

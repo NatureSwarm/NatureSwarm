@@ -62,7 +62,7 @@ A seed fixes the habitat or world for every design and model.
 | Targeted NatureEnv missions | 0-5 |
 | RescueEnv robustness missions | 0-4 with 8 drones, 0-2 at larger scale |
 | NatureSwarm confirmation | 3-5 for the development models, 0-2 for the two models not used in development |
-| Adaptive NatureSwarm | 600-602 in district worlds, 600-605 in the 8-drone missions |
+| NatureSwarm with a coordinator (earlier setting) | 600-602 in district worlds, 600-605 in the 8-drone missions |
 | Coupled districts | 0-2; NatureSwarm on new seeds 5010-5014 |
 | Real-time study | 0-3 |
 | Whole-team evolution | fresh training seeds per generation; held-out seeds 200-209 (200-204 with 64 drones) |

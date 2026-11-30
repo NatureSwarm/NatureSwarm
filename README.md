@@ -46,12 +46,12 @@ A library that puts the coordination mechanisms of animal collectives into teams
 
 <table align="center">
   <tr>
-    <td align="center" width="50%"><img src="assets/demo_rescue.gif" alt="Wildfire rescue with 128 drones: coordinator and neighbour-only NatureSwarm side by side" width="100%"></td>
-    <td align="center" width="50%"><img src="assets/demo_ridge.gif" alt="Migration past a ridge: coordinator, team-wide NatureSwarm and flock design side by side" width="100%"></td>
+    <td align="center" width="50%"><img src="assets/demo_rescue.gif" alt="Wildfire rescue with 128 drones: coordinator and NatureSwarm, neighbour sharing side by side" width="100%"></td>
+    <td align="center" width="50%"><img src="assets/demo_ridge.gif" alt="Migration past a ridge: coordinator, NatureSwarm, network-wide sharing and flock design side by side" width="100%"></td>
   </tr>
   <tr>
-    <td align="center"><b>RescueEnv, 128 drones.</b> The coordinator and neighbour-only NatureSwarm on the same map, both run by Gemini 2.5 Flash-Lite (stored episodes of the paper, seed 1).</td>
-    <td align="center"><b>NatureEnv, a ridge across the migration route.</b> Coordinator, team-wide NatureSwarm and the flock design, Gemini 2.5 Flash-Lite (harder held-out mission, seed 20).</td>
+    <td align="center"><b>RescueEnv, 128 drones.</b> The coordinator and NatureSwarm, neighbour sharing on the same map, both run by Gemini 2.5 Flash-Lite (stored episodes of the paper, seed 1).</td>
+    <td align="center"><b>NatureEnv, a ridge across the migration route.</b> Coordinator, NatureSwarm, network-wide sharing and the flock design, Gemini 2.5 Flash-Lite (harder held-out mission, seed 20).</td>
   </tr>
   <tr>
     <td align="center"><img src="assets/demo_bees.gif" alt="Honeybee scouts choosing among seven cavities" width="100%"></td>
@@ -245,7 +245,7 @@ Eight drones search a burning area while the base station is silent from time st
 ```
 coordinator                   94.4% of victims rescued in  10 decisions
 response-threshold drones     77.8% of victims rescued in  68 decisions
-team-wide NatureSwarm         72.2% of victims rescued in  64 decisions
+NatureSwarm, network-wide sharing         72.2% of victims rescued in  64 decisions
 ```
 
 Agents are played here by **model-free policies**: programs that read the same prompt an agent of a language model
@@ -261,7 +261,7 @@ natureswarm run rescue --design natureswarm --mission rescue-basefail --seed 3
 ```python
 from natureswarm import run_rescue
 rec = run_rescue("natureswarm", mission="rescue-basefail", seed=3)
-print(rec["label"], rec["score"], rec["llm"]["calls"])        # team-wide NatureSwarm 0.7222222222222222 64
+print(rec["label"], rec["score"], rec["llm"]["calls"])        # NatureSwarm, network-wide sharing 0.7222222222222222 64
 ```
 
 With a language model (a key is needed; about US$0.01 and 30 seconds):
@@ -297,7 +297,7 @@ Each line checks one part of the installation. All of them run offline; times ar
 | two designs, three seeds | `python examples/two_designs_one_mission.py` | bee design ahead of solitary agents on `nest-k12-rival` | under 1 s |
 | an experiment end to end | `natureswarm experiment rescue-scaling --smoke` | `rescue-scaling: 10 episodes in results/rescue-scaling-smoke (0 failed)` and a table | 5 s |
 | a result of the paper without a model | `natureswarm experiment span-law` | the law fitted for seven models; `12 of 14 larger teams inside the interval` | 1 s |
-| the paper's stored summary | `natureswarm experiment natureenv-hard --paper` | `all eight` row: coordinator 73.4, team-wide NatureSwarm 70.0 | under 1 s |
+| the paper's stored summary | `natureswarm experiment natureenv-hard --paper` | `all eight` row: coordinator 73.4, NatureSwarm, network-wide sharing 70.0 | under 1 s |
 | reading results | `natureswarm report results/rescue-scaling-smoke` | scores by design and the coordinator advantage | under 1 s |
 | PandemicEnv against a stored episode | `natureswarm run pandemic --design detect --counties 16 --seed 400` | `variant infections: 61,475` | 3 s |
 | the general layer | `natureswarm compare grid-rescue --seeds 0-9` | NatureSwarm, central coordinator, message board, solitary agents | 3 s |
@@ -315,8 +315,8 @@ details; every command below was run for this release.
 | NatureEnv | `natureswarm run natureenv --mission nest-k7-static --design bee` |
 | text task | `natureswarm run text --design neighbour-exchange --agents 8` |
 | **Design:** any design by its paper name | `natureswarm run rescue --design response-threshold --world simple --drones 16` |
-| **NatureSwarm:** team-wide | `natureswarm run rescue --design natureswarm --world simple --drones 32 --seed 600` |
-| neighbour-only, reports fade | `natureswarm run rescue --design natureswarm-neighbour-fade10 --world simple --drones 32 --seed 600` |
+| **NatureSwarm:** network-wide sharing | `natureswarm run rescue --design natureswarm --world simple --drones 32 --seed 600` |
+| neighbour sharing, reports fade | `natureswarm run rescue --design natureswarm-neighbour-fade10 --world simple --drones 32 --seed 600` |
 | adaptive | `natureswarm run rescue --design natureswarm-adaptive --world simple --drones 32 --seed 600` |
 | one mechanism switched off | `natureswarm run rescue --design natureswarm-neighbour-fade10 --world simple --drones 32 --seed 600 --without searched-cells` |
 | **Team size and world** | `natureswarm run rescue --design natureswarm --world complex --drones 64` |
@@ -344,7 +344,7 @@ The mechanisms that `--without` switches off (`natureswarm designs --modules`):
 
 ```
 $ natureswarm run rescue --design natureswarm-neighbour --world simple --drones 8 --model gemini-2.5-flash-lite
-neighbour-only NatureSwarm | simple world, 8 drones | model gemini-2.5-flash-lite | seed 0
+NatureSwarm, neighbour sharing | simple world, 8 drones | model gemini-2.5-flash-lite | seed 0
 victims rescued: 77.8%   (81 decisions, 26.08 s)
 list price of the calls: US$0.0119
 ```
@@ -371,7 +371,7 @@ model / cell                     coordinator*  greedy-planner  natureswarm  natu
 model-free policies / simple-8           81.5            98.1         79.6                   81.5               100.0                  -18.5
 model-free policies / simple-16          46.3            98.1         73.1                   85.2                88.9                  -51.9
 
-neighbour-only NatureSwarm minus coordinator: +19.4 points [+4.2, +43.1] (95% interval, 10,000 resamples of the 3 seeds)
+NatureSwarm, neighbour sharing minus coordinator: +19.4 points [+4.2, +43.1] (95% interval, 10,000 resamples of the 3 seeds)
 ```
 
 (Model-free policies; `*` marks a design whose prompts were answered at random. These numbers check the code.)
@@ -389,7 +389,7 @@ natureswarm view                                           # the 17 recorded epi
 natureswarm run rescue --design coordinator           --world simple --drones 32 --seed 600 --trace coord.json
 natureswarm run rescue --design natureswarm-neighbour --world simple --drones 32 --seed 600 --trace nsw.json
 natureswarm view coord.json nsw.json                       # your two runs, side by side
-natureswarm render coord.json nsw.json -o pair.gif --titles "coordinator|neighbour-only NatureSwarm"
+natureswarm render coord.json nsw.json -o pair.gif --titles "coordinator|NatureSwarm, neighbour sharing"
 ```
 
 <p align="center">
@@ -409,11 +409,11 @@ what is missing. The pictures of this page were made with these commands:
 
 ```bash
 natureswarm render viewer/traces/rescue_coordinator_128_llm.json viewer/traces/rescue_natureswarm_128_llm.json \
-    -o assets/demo_rescue.gif --titles "coordinator|neighbour-only NatureSwarm" --width 640 --fps 8 --speed 2.5
+    -o assets/demo_rescue.gif --titles "coordinator|NatureSwarm, neighbour sharing" --width 640 --fps 8 --speed 2.5
 natureswarm render viewer/traces/hard_migrate-f30-barrier_gemini-2.5-flash-lite_hierarchy_s20.json \
     viewer/traces/hard_migrate-f30-barrier_gemini-2.5-flash-lite_roost-v3_s20.json \
     viewer/traces/hard_migrate-f30-barrier_gemini-2.5-flash-lite_flock_s20.json \
-    -o assets/demo_ridge.gif --titles "coordinator|team-wide NatureSwarm|flock design" --width 800 --fps 10 --speed 1.5
+    -o assets/demo_ridge.gif --titles "coordinator|NatureSwarm, network-wide sharing|flock design" --width 800 --fps 10 --speed 1.5
 natureswarm record bees --seed 0 --agents 24 -o bees.json && natureswarm render bees.json -o assets/demo_bees.gif --width 640 --fps 10 --speed 1.5
 natureswarm record ants --seed 0 --agents 24 -o ants.json && natureswarm render ants.json -o assets/demo_ants.gif --width 640 --fps 10 --speed 1.5
 natureswarm view --no-browser --port 8770 &
@@ -471,7 +471,7 @@ natureswarm experiment natureenv-grid --set confirmation      # Fig. 3b
 | Team sizes and worlds | the 24 missions of NatureEnv; the confirmation set adds nest-k7-liars, trail-block-early |
 | Seeds | 0-2; confirmation set: 3-5, and 0-2 for gpt-oss 20B and Gemma 3 12B |
 | Episodes of the default grid | 3,456 (--set main); 1,560 (--set confirmation) |
-| The paper's run | main set: 3,456 episodes (six designs, eight models, seeds 0 to 2); confirmation set: team-wide NatureSwarm, shared board, bee and solitary agents with four models |
+| The paper's run | main set: 3,456 episodes (six designs, eight models, seeds 0 to 2); confirmation set: NatureSwarm with network-wide sharing, the message board, bee and solitary agents with four models |
 | Settings, script | `configs/natureenv-grid.json`, `scripts/a_natureenv_grid.py` |
 
 </details>
@@ -509,7 +509,7 @@ natureswarm experiment hub-failures --plan      # the default grid
 
 | | |
 |---|---|
-| Reproduces | Fig. 6a, Fig. 6a, Fig. 6b |
+| Reproduces | Fig. 6a, Fig. 6b |
 | Test bed | RescueEnv single-base missions and NatureEnv missions in which a hub can fail |
 | Designs | coordinator, natureswarm |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B |
@@ -545,7 +545,7 @@ natureswarm experiment realtime --study links      # Fig. 6c
 </details>
 
 <details>
-<summary><b>(e) adaptive</b>: Adaptive NatureSwarm (Supplementary Note 16)</summary>
+<summary><b>(e) adaptive</b>: NatureSwarm with a coordinator (earlier setting) (Supplementary Note 16)</summary>
 
 ```bash
 natureswarm experiment adaptive --smoke      # offline: 15 episodes, 7 s
@@ -555,7 +555,7 @@ natureswarm experiment adaptive --part missions      # Supplementary Note 16
 
 | | |
 |---|---|
-| Reproduces | Supplementary Note 16, Supplementary Note 16 |
+| Reproduces | Supplementary Note 16 |
 | Test bed | RescueEnv, district worlds and four single-base missions |
 | Designs | coordinator, natureswarm-adaptive, natureswarm, natureswarm-neighbour-fade10, response-threshold |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite |
@@ -578,7 +578,7 @@ natureswarm experiment span-law --runs results/rescue-scaling      # the law on 
 
 | | |
 |---|---|
-| Reproduces | Supplementary Note 11, Supplementary Note 11, Supplementary Note 11 |
+| Reproduces | Supplementary Note 11 |
 | Test bed | no episode is run: the law is fitted to stored D(N) points, or to the episodes of rescue-scaling |
 | Designs | the coordinator against the best decentralized design per cell (bee, natureswarm, response-threshold) |
 | Models | the stored D(N) points of the seven models of Supplementary Note 11; with --runs DIR, the models of your own rescue-scaling run |
@@ -669,7 +669,7 @@ natureswarm experiment team-evolution --heldout      # winners on held-out seeds
 
 | | |
 |---|---|
-| Reproduces | Fig. 5c,d, Fig. 5c,d, Fig. 5c,d |
+| Reproduces | Fig. 5c,d |
 | Test bed | RescueEnv: 8 drones, 64 drones, and 8 drones with a silent base |
 | Designs | whole-team genomes: central or self-organized control, levels, channel and the switches of each mechanism |
 | Models | Gemini 2.5 Flash-Lite |

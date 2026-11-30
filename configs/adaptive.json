@@ -1,9 +1,8 @@
 {
   "experiment": "adaptive",
   "letter": "e",
-  "title": "Adaptive NatureSwarm (Supplementary Note 16)",
+  "title": "NatureSwarm with a coordinator (earlier setting) (Supplementary Note 16)",
   "reproduces": [
-    "Supplementary Note 16",
     "Supplementary Note 16"
   ],
   "test_bed": "RescueEnv, district worlds and four single-base missions",

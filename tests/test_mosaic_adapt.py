@@ -5,7 +5,7 @@
     cannot fire with 8 drones, and an 8-drone team uses Mosaic's whole-network relay with no fading);
   - in the span worlds with 8 drones and readable orders it makes exactly the coordinator's calls;
   - in the span worlds with 16 or more drones every drone switches at tick 0 and the episode makes exactly the calls of
-    the evolution study's 64-drone winner mosaic-11101-con-f10 (neighbour-only relay, 10-tick fading)."""
+    the evolution study's 64-drone winner mosaic-11101-con-f10 (neighbour sharing, 10-tick fading)."""
 import importlib
 import json
 import re

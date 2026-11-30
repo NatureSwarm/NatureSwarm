@@ -38,7 +38,7 @@ recording and, for comparisons, the rule.
 | `#rescue-128` | 128 drones: coordinator against NatureSwarm | 2 | a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies |
 | `#rescue-8` | 8 drones: a small team, where the coordinator keeps up | 2 | a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies |
 | `#rescue-512` | 512 drones: a frontier model's coordinator against NatureSwarm | 2 | a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies |
-| `#rescue-32-offline` | 32 drones: neighbour-only NatureSwarm, model-free | 1 | `natureswarm record rescue --design natureswarm-neighbour-fade10 --world simple --drones 32 --seed 600 -o viewer/traces/rescue_natureswarm_32.json` |
+| `#rescue-32-offline` | 32 drones: NatureSwarm with neighbour sharing, model-free | 1 | `natureswarm record rescue --design natureswarm-neighbour-fade10 --world simple --drones 32 --seed 600 -o viewer/traces/rescue_natureswarm_32.json` |
 | `#bees-static` | Seven cavities, 24 scouts | 1 | `natureswarm record bees --seed 0 --agents 24 -o viewer/traces/bees.json` |
 | `#bees-liars` | Lying scouts: coordinator against bee design | 2 | a stored language-model episode of the paper, turned into a trace in the research repository; it cannot be recorded again without the model's replies |
 | `#forage-renew-pair` | New patches: coordinator against ant design | 2 | recorded in the research repository with the model-free rule of each design; the package's recorder does not cover this scene |
@@ -79,7 +79,7 @@ drawing among its valid options; its trace carries `meta.note` and is not a resu
 
 ```bash
 natureswarm render nsw.json -o episode.gif
-natureswarm render coord.json nsw.json -o pair.mp4 --titles "coordinator|neighbour-only NatureSwarm"
+natureswarm render coord.json nsw.json -o pair.mp4 --titles "coordinator|NatureSwarm, neighbour sharing"
 natureswarm render nsw.json -o still.png --at 0.5
 ```
 

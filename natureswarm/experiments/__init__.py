@@ -13,7 +13,7 @@ EXPERIMENTS = {
     "rescue-scaling": ("rescue_scaling", "b", "RescueEnv: teams of 8 to 128 and up to 1,024 drones (Fig. 2f; Fig. 3d, 3e)"),
     "hub-failures": ("hub_failures", "c", "Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 6a, 6b)"),
     "realtime": ("realtime", "d", "Simulated real time and slow, lossy links (Fig. 6c, 6d)"),
-    "adaptive": ("adaptive", "e", "Adaptive NatureSwarm (Supplementary Note 16)"),
+    "adaptive": ("adaptive", "e", "NatureSwarm with a coordinator (earlier setting) (Supplementary Note 16)"),
     "span-law": ("span_law", "f", "Span-of-control law: fit on small teams, predict larger ones (Supplementary Note 11)"),
     "padding-planner": ("padding_planner", "g", "Prompt padding and stronger central designs (Fig. 4b, 4c)"),
     "coupled-districts": ("coupled_districts", "h", "Coupled districts (Supplementary Note 6)"),

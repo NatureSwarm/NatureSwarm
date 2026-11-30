@@ -8,7 +8,7 @@
     "Fig. 3c"
   ],
   "test_bed": "NatureEnv, the 24 missions",
-  "paper_run": "main set: 3,456 episodes (six designs, eight models, seeds 0 to 2); confirmation set: team-wide NatureSwarm, shared board, bee and solitary agents with four models",
+  "paper_run": "main set: 3,456 episodes (six designs, eight models, seeds 0 to 2); confirmation set: NatureSwarm with network-wide sharing, the message board, bee and solitary agents with four models",
   "summary": {
     "designs": "main set: coordinator, solitary, bee, ant, flock, broadcast; confirmation set: coordinator, natureswarm, shared-board, bee, solitary",
     "models": "main set: Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, Gemma 3 12B, gpt-oss 20B, Qwen3 8B, Llama 3.1 8B Instruct, OLMo 2 7B Instruct, Mistral 7B Instruct v0.3; confirmation set: Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B",

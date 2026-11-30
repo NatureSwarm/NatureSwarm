@@ -1,7 +1,7 @@
 design                                                          rescued  decisions   prompt characters per decision
 greedy planner                                                    86.1%          0                          no call
 response-threshold drones                                         90.3%        242                            4,091
-team-wide NatureSwarm                                             66.7%        271                            6,981
-neighbour-only NatureSwarm                                        63.9%        250                            6,014
-neighbour-only NatureSwarm, reports fade after 10 time steps      83.3%        256                            5,444
-adaptive NatureSwarm                                              83.3%        256                            5,444
+NatureSwarm, network-wide sharing                                 66.7%        271                            6,981
+NatureSwarm, neighbour sharing                                    63.9%        250                            6,014
+NatureSwarm, neighbour sharing, reports fade after 10 time steps    83.3%        256                            5,444
+NatureSwarm with a coordinator (earlier setting)                  83.3%        256                            5,444

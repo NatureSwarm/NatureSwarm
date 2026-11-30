@@ -7,7 +7,7 @@ comparison between two designs.
 
 ```
 $ natureswarm run rescue --design natureswarm-neighbour --world simple --drones 8 --model gemini-2.5-flash-lite
-neighbour-only NatureSwarm | simple world, 8 drones | model gemini-2.5-flash-lite | seed 0
+NatureSwarm, neighbour sharing | simple world, 8 drones | model gemini-2.5-flash-lite | seed 0
 victims rescued: 77.8%   (81 decisions, 26.08 s)
 list price of the calls: US$0.0119
 ```
@@ -72,11 +72,11 @@ natureswarm                   6   76.4            104                   -       
 natureswarm-neighbour         6   83.3            106                   -                   -       0.0000            -     0.0
 response-threshold            6   94.4            101                   -                   -       0.0000            -     0.0
 
-neighbour-only NatureSwarm minus coordinator: +19.4 points [+4.2, +43.1] (95% interval, 10,000 resamples of the 3 seeds)
-  6 episode pair(s) with the same model, cell and seed, in 2 cell(s): neighbour-only NatureSwarm higher in 4, lower in 2, equal in 0
+NatureSwarm, neighbour sharing minus coordinator: +19.4 points [+4.2, +43.1] (95% interval, 10,000 resamples of the 3 seeds)
+  6 episode pair(s) with the same model, cell and seed, in 2 cell(s): NatureSwarm, neighbour sharing higher in 4, lower in 2, equal in 0
 
-neighbour-only NatureSwarm minus response-threshold drones: -11.1 points [-13.9, -5.6] (95% interval, 10,000 resamples of the 3 seeds)
-  6 episode pair(s) with the same model, cell and seed, in 2 cell(s): neighbour-only NatureSwarm higher in 1, lower in 5, equal in 0
+NatureSwarm, neighbour sharing minus response-threshold drones: -11.1 points [-13.9, -5.6] (95% interval, 10,000 resamples of the 3 seeds)
+  6 episode pair(s) with the same model, cell and seed, in 2 cell(s): NatureSwarm, neighbour sharing higher in 1, lower in 5, equal in 0
 ```
 
 This output is from the release as shipped (30 model-free episodes; about 15 seconds). `--json FILE` writes the same
@@ -118,8 +118,8 @@ coordinator                   4   69.6             24                1472       
 natureswarm-neighbour         4   72.7            118                1380                  82       0.0202            -     0.0
 response-threshold            4   75.9            104                1146                  91       0.0157            -     0.0
 
-neighbour-only NatureSwarm minus coordinator: +3.1 points (one seed: no interval)
-  4 episode pair(s) with the same model, cell and seed, in 4 cell(s): neighbour-only NatureSwarm higher in 2, lower in 2, equal in 0
+NatureSwarm, neighbour sharing minus coordinator: +3.1 points (one seed: no interval)
+  4 episode pair(s) with the same model, cell and seed, in 4 cell(s): NatureSwarm, neighbour sharing higher in 2, lower in 2, equal in 0
 ```
 
 The registered tests of the paper (cluster bootstrap within world type, mixed models, Holm correction) are described

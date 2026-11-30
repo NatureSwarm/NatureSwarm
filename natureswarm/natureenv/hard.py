@@ -1,5 +1,5 @@
 """[In the paper: the eight harder held-out missions of NatureEnv, Supplementary Note 17; hierarchy is the coordinator,
-roost-v3 team-wide NatureSwarm. Names: docs/name_mapping.md]
+roost-v3 NatureSwarm with network-wide sharing. Names: docs/name_mapping.md]
 
 A harder, held-out tier of NatureEnv missions (two per family), kept apart from the 24 standard missions.
 

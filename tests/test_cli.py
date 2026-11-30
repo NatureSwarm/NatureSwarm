@@ -28,7 +28,7 @@ def test_module_entry_point_and_version():
 def test_designs_lists_paper_names_with_their_code_names(capsys):
     code, out = run(capsys, "designs")
     assert code == 0
-    for text in ("natureswarm-neighbour", "team-wide NatureSwarm", "response-threshold drones", "RescueEnv, districts: roost-v1",
+    for text in ("natureswarm-neighbour", "NatureSwarm, network-wide sharing", "response-threshold drones", "RescueEnv, districts: roost-v1",
                  "NatureEnv: hierarchy", "coordinator with the planner tool", "Aliases:"):
         assert text in out
     code, out = run(capsys, "designs", "--json")
@@ -47,7 +47,7 @@ def test_missions_and_experiments(capsys):
 
 @pytest.mark.parametrize("argv,expect", [
     (["run", "rescue", "--design", "natureswarm", "--mission", "rescue-basefail", "--seed", "3"],
-     ["team-wide NatureSwarm | rescue-basefail, 8 drones | model classic | seed 3", "victims rescued:", "natureswarm-rule"]),
+     ["NatureSwarm, network-wide sharing | rescue-basefail, 8 drones | model classic | seed 3", "victims rescued:", "natureswarm-rule"]),
     (["run", "rescue", "--design", "response-threshold", "--world", "simple", "--drones", "16"],
      ["response-threshold drones | simple world, 16 drones", "threshold-rule"]),
     (["run", "rescue", "--design", "coordinator", "--realtime", "realistic", "--drones", "16"], ["rt-clustered world, 16 drones"]),

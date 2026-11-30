@@ -449,8 +449,8 @@ def record_flock_demo(mission="migrate-f30-hawks", seed=0, n_agents=24, social=T
 
 
 # ============================================================================= drones: search and rescue
-CODE_NAMES = {"hierarchy": "coordinator", "threshold2-v2": "response-threshold drones", "roost-v1": "team-wide NatureSwarm",
-              "con-f10": "neighbour-only NatureSwarm", "mosaic-11101-con-f0": "neighbour-only NatureSwarm", "bee": "bee design"}
+CODE_NAMES = {"hierarchy": "coordinator", "threshold2-v2": "response-threshold drones", "roost-v1": "NatureSwarm, network-wide sharing",
+              "con-f10": "NatureSwarm, neighbour sharing", "mosaic-11101-con-f0": "NatureSwarm, neighbour sharing", "bee": "bee design"}
 
 
 def _rescue_static(geo, rubble, ign, burn_ticks):

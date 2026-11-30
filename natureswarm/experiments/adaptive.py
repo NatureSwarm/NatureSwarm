@@ -1,7 +1,7 @@
-"""(e) Adaptive NatureSwarm: from the coordinator to NatureSwarm when the coordinator is overloaded or fails
+"""(e) NatureSwarm with a coordinator (earlier setting): from the coordinator to NatureSwarm when the coordinator is overloaded or fails
 (paper Supplementary Note 16).
 
-The adaptive NatureSwarm starts under the coordinator. The base hands the whole team over when 9 or more idle drones
+NatureSwarm with a coordinator (an earlier setting) starts under the coordinator. The base hands the whole team over when 9 or more idle drones
 await its orders at one time step or when half the orders of its last call cannot be read; a drone that hears nothing
 from its base for 6 time steps switches alone. A team of more than 8 drones then relays records between radio
 neighbours only and lets reports fade after 10 time steps; a team of 8 relays through the whole radio network.
@@ -10,7 +10,8 @@ neighbours only and lets reports fade after 10 time steps; a team of 8 relays th
   missions          rescue-clustered, rescue-misinfo, rescue-basefail, rescue-blackout with 8 drones, seeds 600-605
                     (Supplementary Note 16)
 
-Designs: the coordinator, the adaptive NatureSwarm, team-wide NatureSwarm, neighbour-only NatureSwarm with fading and
+Designs: the coordinator, NatureSwarm with a coordinator (an earlier setting), NatureSwarm with network-wide sharing,
+NatureSwarm with neighbour sharing and fading, and
 response-threshold drones. Models: Gemini 2.5 Flash-Lite, and Gemini 3.1 Flash-Lite as the replication. The table
 also gives the share of drones that switched.
 
@@ -80,7 +81,7 @@ def main(argv=None) -> int:
     for r in recs:
         if r.get("switched") is not None:
             sw.setdefault((r["model"], r["cell"]), []).append(r["switched"])
-    print("\nAdaptive NatureSwarm minus the coordinator (percentage points) and share of drones switched:")
+    print("\nNatureSwarm with a coordinator (earlier setting) minus the coordinator (percentage points) and share of drones switched:")
     for key, v in sorted(by.items()):
         if "coordinator" in v and "natureswarm-adaptive" in v:
             s = sw.get(key)

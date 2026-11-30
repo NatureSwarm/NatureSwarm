@@ -6,10 +6,10 @@ simple (clustered victims) and complex (wildfire, half the victims trapped, six 
 
   --range small    8, 16, 32, 64, 128 drones; the three smaller models run every design (Fig. 3e; seeds 0-2)
   --range large    128, 256, 512, 1,024 drones; Gemini 4 Argon's coordinator against response-threshold drones and
-                   neighbour-only NatureSwarm (reports fade after 10 time steps) run by Gemini 2.5 Flash-Lite (Fig. 2f)
+                   NatureSwarm with neighbour sharing (reports fade after 10 time steps) run by Gemini 2.5 Flash-Lite (Fig. 2f)
 
 Designs of the small range: coordinator, its matched control (district options and a decision at every time step),
-response-threshold drones, team-wide and neighbour-only NatureSwarm, bee, solitary and the two-level coordinator.
+response-threshold drones, NatureSwarm with network-wide or neighbour sharing, bee, solitary and the two-level coordinator.
 Give --assign to run a design with another model than the rest, as the large range does:
 
     natureswarm experiment rescue-scaling --smoke

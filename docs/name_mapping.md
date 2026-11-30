@@ -28,10 +28,10 @@ names, and `natureswarm designs` prints the table from the code.
 | state coordinator (PandemicEnv) | `coordinator` | `coordinator` | `pandemicenv/designs.py` (`Coordinator`) |
 | response-threshold drones, first build | `response-threshold-original` | `threshold` | `rescueenv/orgs.py` |
 | wolf, school, slime, firefly | the same names | the same names | `rescueenv/orgs.py`, `rescueenv/mission.py` |
-| team-wide NatureSwarm | `natureswarm` | `roost-v1` (RescueEnv), `roost-v3` (NatureEnv) | `rescueenv/roost.py`, `natureenv/roost.py` |
-| neighbour-only NatureSwarm | `natureswarm-neighbour` | `mosaic-11101-con-f0` | `rescueenv/evo_regimes.py` (`MosaicSpec`, relay `contact`) |
-| neighbour-only NatureSwarm, reports fade after 10 time steps | `natureswarm-neighbour-fade10` | `mosaic-11101-con-f10` | `rescueenv/evo_regimes.py`, `rescueenv/mosaic_adapt.py` (`make_con_f10`) |
-| adaptive NatureSwarm | `natureswarm-adaptive` | `mosaic-adapt-v1` | `rescueenv/mosaic_adapt.py`, on `rescueenv/router_obs.py` |
+| NatureSwarm, network-wide sharing | `natureswarm` | `roost-v1` (RescueEnv), `roost-v3` (NatureEnv) | `rescueenv/roost.py`, `natureenv/roost.py` |
+| NatureSwarm, neighbour sharing | `natureswarm-neighbour` | `mosaic-11101-con-f0` | `rescueenv/evo_regimes.py` (`MosaicSpec`, relay `contact`) |
+| NatureSwarm, neighbour sharing, reports fade after 10 time steps | `natureswarm-neighbour-fade10` | `mosaic-11101-con-f10` | `rescueenv/evo_regimes.py`, `rescueenv/mosaic_adapt.py` (`make_con_f10`) |
+| NatureSwarm with a coordinator (earlier setting) | `natureswarm-adaptive` | `mosaic-adapt-v1` | `rescueenv/mosaic_adapt.py`, on `rescueenv/router_obs.py` |
 | earlier switching design (Supplementary Note 8) | code name only | `router-v2`, `router-obs` | `rescueenv/router.py`, `rescueenv/router_obs.py`, `natureenv/router.py` |
 | two-level coordinator | `two-level-coordinator` | `hierarchy2` | `rescueenv/realtime.py`, `rescueenv/span.py`, `natureenv/scaling.py` |
 | three-level coordinator | `three-level-coordinator` | `hierarchy3` | `rescueenv/frontier_span.py` |
@@ -49,7 +49,7 @@ names, and `natureswarm designs` prints the table from the code.
 
 The key of a NatureSwarm variant reads `mosaic-<coverage><status><verify><majority><pairing>-<relay>-f<fade>`: five
 switches (1 = on), the relay (`net` = team-wide, `con` = neighbour-only) and the number of time steps after which
-other drones' reports fade (0 = never). `mosaic-11101-net-f0` is team-wide NatureSwarm, the same design as `roost-v1`.
+other drones' reports fade (0 = never). `mosaic-11101-net-f0` is NatureSwarm with network-wide sharing, the same design as `roost-v1`.
 
 ## Words
 
@@ -85,7 +85,7 @@ other drones' reports fade (0 = never). `mosaic-11101-net-f0` is team-wide Natur
 | `natureenv/economy.py`, `evo_economy.py` | the colony economy of search-methods round 4 |
 | `rescueenv/world.py`, `mission.py`, `missions.py`, `orgs.py`, `run.py` | RescueEnv's world, the eleven first designs, the missions and the grid runner |
 | `rescueenv/classic.py`, `code_threshold.py`, `heuristic_drone.py` | rule-based drones and coordinator; code-only response-threshold and NatureSwarm drones |
-| `rescueenv/roost.py`, `router.py`, `router_obs.py`, `mosaic_adapt.py`, `v50_adapt_variants.py` | NatureSwarm, the switching designs, the adaptive NatureSwarm and its threshold variants |
+| `rescueenv/roost.py`, `router.py`, `router_obs.py`, `mosaic_adapt.py`, `v50_adapt_variants.py` | NatureSwarm, the switching designs, NatureSwarm with a coordinator (an earlier setting) and its threshold variants |
 | `rescueenv/fixes.py` | corrected ant, slime and response-threshold designs |
 | `rescueenv/span.py`, `frontier_span.py` | district worlds with 8 to 128 and 256 to 1,024 drones; the three-level coordinator |
 | `rescueenv/centre_plus.py`, `planner_std.py`, `centre_cadence.py`, `centre_batched.py` | state table, per-district coordinator, greedy planner, planner tool, matched control, batched coordinator |

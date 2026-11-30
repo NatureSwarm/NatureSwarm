@@ -1,4 +1,4 @@
-"""[In the paper: the switching design with signals each drone can observe, on which the adaptive NatureSwarm is built. Names: docs/name_mapping.md]
+"""[In the paper: the switching design with signals each drone can observe, on which NatureSwarm with a coordinator is built. Names: docs/name_mapping.md]
 
 Observable behaviour router for RescueEnv: round-3 control C1 (exploratory; written after the router's
 confirmation, the round-3 review synthesis action 5d). The frozen router (rescueenv/router.py, never

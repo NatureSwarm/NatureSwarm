@@ -37,9 +37,9 @@ def test_modules_that_a_design_does_not_have_cannot_be_removed():
 
 
 def test_a_variant_is_labelled_in_the_papers_words():
-    assert designs.label("mosaic-01101-con-f10") == ("neighbour-only NatureSwarm, reports fade after 10 time steps, "
+    assert designs.label("mosaic-01101-con-f10") == ("NatureSwarm, neighbour sharing, reports fade after 10 time steps, "
                                                      "without the record of searched cells")
-    assert designs.label("mosaic-11100-net-f0") == "team-wide NatureSwarm, without calls for a second drone"
+    assert designs.label("mosaic-11100-net-f0") == "NatureSwarm, network-wide sharing, without calls for a second drone"
     assert all(m.label and m.source and m.summary for m in designs.MODULES.values())
 
 

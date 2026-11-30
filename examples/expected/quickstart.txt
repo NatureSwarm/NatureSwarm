@@ -1,5 +1,5 @@
 Rescue with a silent base (mission rescue-basefail, seed 3), model-free policies
 coordinator                   94.4% of victims rescued in  10 decisions
 response-threshold drones     77.8% of victims rescued in  68 decisions
-team-wide NatureSwarm         72.2% of victims rescued in  64 decisions
+NatureSwarm, network-wide sharing  72.2% of victims rescued in  64 decisions
 What to expect: three lines with a percentage each; the coordinator makes few decisions (one call orders every drone), the decentralized designs one per drone and step.

@@ -11,8 +11,8 @@
   Sizes, worlds  the 24 missions of NatureEnv; the confirmation set adds nest-k7-liars, trail-block-early
   Seeds          0-2; confirmation set: 3-5, and 0-2 for gpt-oss 20B and Gemma 3 12B
   Episodes       default grid: 3,456 (--set main); 1,560 (--set confirmation)
-  Paper's run    main set: 3,456 episodes (six designs, eight models, seeds 0 to 2); confirmation set: team-wide
-                 NatureSwarm, shared board, bee and solitary agents with four models
+  Paper's run    main set: 3,456 episodes (six designs, eight models, seeds 0 to 2); confirmation set: NatureSwarm
+                 with network-wide sharing, the message board, bee and solitary agents with four models
   Smoke run      --smoke: 32 episodes, 2 s on a desktop computer, no key
   Settings       configs/natureenv-grid.json (read by the experiment)
 

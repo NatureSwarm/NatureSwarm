@@ -98,20 +98,20 @@ DESIGNS = {d.name: d for d in [
            "links to victim sites thicken with the flow of drones and wither without it", mission="slime"),
     Design("firefly", "firefly", "fireflies (synchronized flashing)",
            "radios wake at the same moment every few time steps; each drone may send a few reports", mission="firefly"),
-    Design("shared-board", "shared board", "pooling without central decisions",
+    Design("shared-board", "message board", "pooling without central decisions",
            "every agent reads every report and decides for itself", natureenv="board", text="board"),
-    Design(TEAM_WIDE, "team-wide NatureSwarm", "bird roosts, honeybees, ant trails, wolf pairs (combined)",
+    Design(TEAM_WIDE, "NatureSwarm, network-wide sharing", "bird roosts, honeybees, ant trails, wolf pairs (combined)",
            "every agent carries a record of the team's reports and merges it with every agent it can reach by radio, "
            "directly or through others; each agent decides for itself",
            natureenv="roost-v3", mission="roost-v1", districts="roost-v1"),
-    Design(NEIGHBOUR, "neighbour-only NatureSwarm", "as NatureSwarm; local signalling",
+    Design(NEIGHBOUR, "NatureSwarm, neighbour sharing", "as NatureSwarm; local signalling",
            "records pass only between drones in radio range, one hop per time step",
            mission="mosaic-11101-con-f0", districts="mosaic-11101-con-f0"),
-    Design(NEIGHBOUR_FADE, "neighbour-only NatureSwarm, reports fade after 10 time steps",
+    Design(NEIGHBOUR_FADE, "NatureSwarm, neighbour sharing, reports fade after 10 time steps",
            "as NatureSwarm; local signalling and evaporation",
-           "neighbour-only relay; a site reported by others is dropped once its newest report is 10 time steps old",
+           "neighbour sharing; a site reported by others is dropped once its newest report is 10 time steps old",
            mission="mosaic-11101-con-f10", districts="mosaic-11101-con-f10"),
-    Design(ADAPTIVE, "adaptive NatureSwarm", "hand-over from central to local control",
+    Design(ADAPTIVE, "NatureSwarm with a coordinator (earlier setting)", "hand-over from central to local control",
            "starts under the coordinator and hands over when 9 or more idle drones await orders, when half the "
            "orders cannot be read, or, drone by drone, after 6 time steps without a message from the base",
            mission="mosaic-adapt-v1", districts="mosaic-adapt-v1"),
@@ -205,8 +205,8 @@ MODULES = {m.name: m for m in [
            "a drone that finds a site empty no longer stops the recruitment of others to it"),
     Module("second-drone", "calls for a second drone", "wolves need several hunters for large prey",
            "a drone waiting at a trapped victim no longer calls a second drone"),
-    Module("neighbour-relay", "neighbour-only relay", "each starling tracks its six or seven nearest neighbours",
-           "records merge across the whole radio network again (the team-wide relay)"),
+    Module("neighbour-relay", "neighbour sharing", "each starling tracks its six or seven nearest neighbours",
+           "records merge across the whole radio network again (the network-wide sharing)"),
     Module("fading", "fading", "the trail pheromones of ants evaporate",
            "another drone's report is offered for as long as the mission lasts"),
 ]}
@@ -219,7 +219,7 @@ _BASES = {TEAM_WIDE: ("11101", "net", 0), NEIGHBOUR: ("11101", "con", 0), NEIGHB
 def without(design: str, modules) -> str:
     """The code name of a NatureSwarm design with modules switched off, for ``run_rescue`` and ``make_rescue``.
 
-    ``design`` is team-wide NatureSwarm, neighbour-only NatureSwarm or neighbour-only NatureSwarm with fading;
+    ``design`` is NatureSwarm with network-wide sharing, with neighbour sharing, or with neighbour sharing and fading;
     ``modules`` are names of ``MODULES``. ``without("natureswarm-neighbour-fade10", ["searched-cells"])`` is the first
     arm of the paper's study with 128 drones, ``mosaic-01101-con-f10``.
     """
@@ -233,7 +233,7 @@ def without(design: str, modules) -> str:
             raise ValueError(f"unknown module '{m}'; modules: {', '.join(MODULES)}")
         if m == "neighbour-relay":
             if relay != "con":
-                raise ValueError("team-wide NatureSwarm has no neighbour-only relay to remove")
+                raise ValueError("NatureSwarm, network-wide sharing has no neighbour sharing to remove")
             relay = "net"
         elif m == "fading":
             if not fade:
@@ -248,7 +248,7 @@ def describe_variant(code: str) -> str:
     """A NatureSwarm variant's code name in the paper's words."""
     _, bits, relay, fade = code.split("-")
     off = [MODULES[m].label for m, i in _BIT.items() if bits[i] == "0"]
-    base = "team-wide NatureSwarm" if relay == "net" else "neighbour-only NatureSwarm"
+    base = "NatureSwarm, network-wide sharing" if relay == "net" else "NatureSwarm, neighbour sharing"
     if int(fade[1:]):
         base += f", reports fade after {int(fade[1:])} time steps"
     return base + (", without " + " and ".join(off) if off else "")
@@ -280,10 +280,10 @@ def make_natureenv(mission: str, design: str, engine, seed: int, n_agents: int =
     missions (Supplementary Note 17), run by a design."""
     code = _code(design, "natureenv")
     if mission in _nmissions.HARD:
-        if code in _nroost.VERSIONS:              # team-wide NatureSwarm keeps its own mission classes
+        if code in _nroost.VERSIONS:              # NatureSwarm, network-wide sharing keeps its own mission classes
             return _nmissions.make_hard(mission, code, engine, seed, opp_engine=opp_engine, n_agents=n_agents)
         if code not in _ncommon.ORGS:
-            raise ValueError(f"the harder missions ran with the six first designs and team-wide NatureSwarm, not '{design}'")
+            raise ValueError(f"the harder missions ran with the six first designs and NatureSwarm with network-wide sharing, not '{design}'")
         return _nmissions.make_hard(mission, _ncommon.ORGS[code], engine, seed, opp_engine=opp_engine, n_agents=n_agents)
     if code in _nroost.VERSIONS:
         return _nroost.make(mission, code, engine, seed, opp_engine=opp_engine, n_agents=n_agents)
@@ -308,7 +308,7 @@ _DISTRICT_KINDS = ("solitary", "bee", "hierarchy", "flock", "broadcast")   # kin
 
 
 def _neighbour(cfg, engine, seed: int, fade: bool):
-    """Neighbour-only NatureSwarm through the code path of the study that ran it."""
+    """NatureSwarm with neighbour sharing, through the code path of the study that ran it."""
     if fade:
         return _adapt.make_con_f10(cfg, engine, seed)
     org = _rorgs.RescueOrg(_coupled.MCON, "roost")

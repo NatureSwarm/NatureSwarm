@@ -1,4 +1,4 @@
-"""Adaptive NatureSwarm v2 for RescueEnv: district leases on a service-delay cue (E2; design note
+"""NatureSwarm with a coordinator, second version, for RescueEnv: district leases on a service-delay cue (E2; design note
 registrations/e2_adapt_v2_design.md, sections 2 to 4).
 
 Built on mosaic-adapt-v1 (rescueenv/mosaic_adapt.py), used unchanged: the coordinator's code for drones under a central

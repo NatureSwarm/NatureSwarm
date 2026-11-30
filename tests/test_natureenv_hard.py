@@ -1,6 +1,6 @@
 """The eight harder held-out missions of NatureEnv (natureswarm/natureenv/hard.py; paper Supplementary Note 17).
 
-No model is called: episodes run with the rule-based policy (hard_policy) or, for team-wide NatureSwarm (code name
+No model is called: episodes run with the rule-based policy (hard_policy) or, for NatureSwarm, network-wide sharing (code name
 roost), a policy that draws a valid option at random. The first test replays 144 rule-based episodes whose results were
 pinned with the code that produced the paper's results (tests/golden/natureenv_hard.json), to show that the missions
 here are that code; tests/test_golden.py does the same for the standard and targeted missions, which this module
@@ -66,7 +66,7 @@ def test_the_stored_summary_of_the_papers_run_is_consistent(capsys):
     assert not any(r["ci95"][0] > 0 for r in S["minus_coordinator"])          # no design above it with an interval that excludes zero
     assert X.main(["--paper"]) == 0
     out = capsys.readouterr().out
-    assert "672 episodes" in out and "team-wide NatureSwarm" in out and "nothing is run" in out
+    assert "672 episodes" in out and "NatureSwarm, network-wide sharing" in out and "nothing is run" in out
 
 
 def test_registry():

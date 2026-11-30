@@ -3,8 +3,6 @@
   "letter": "j",
   "title": "Whole-team evolution (Fig. 5c,d)",
   "reproduces": [
-    "Fig. 5c,d",
-    "Fig. 5c,d",
     "Fig. 5c,d"
   ],
   "test_bed": "RescueEnv: 8 drones, 64 drones, and 8 drones with a silent base",

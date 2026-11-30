@@ -1,4 +1,4 @@
-"""[In the paper: team-wide NatureSwarm in RescueEnv (version roost-v1). Names: docs/name_mapping.md]
+"""[In the paper: NatureSwarm with network-wide sharing in RescueEnv (version roost-v1). Names: docs/name_mapping.md]
 
 Roost for RescueEnv: a decentralized information centre that does not depend on the base station, developed under
 registrations/design_dev_protocol.md.

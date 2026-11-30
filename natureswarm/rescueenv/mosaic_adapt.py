@@ -1,4 +1,4 @@
-"""[In the paper: the adaptive NatureSwarm (mosaic-adapt-v1). Names: docs/name_mapping.md]
+"""[In the paper: NatureSwarm with a coordinator, an earlier setting (mosaic-adapt-v1). Names: docs/name_mapping.md]
 
 Adaptive Mosaic for RescueEnv (P-adaptive-mosaic; pre-registered in registrations/prereg_adaptive_mosaic.md).
 

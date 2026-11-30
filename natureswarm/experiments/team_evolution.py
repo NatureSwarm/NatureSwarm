@@ -41,9 +41,9 @@ def describe(g: dict) -> str:
     f, r = E.family(g), E.relevant(g)
     if f == "mosaic":
         parts = [k[4:] for k in ("mos_coverage", "mos_status", "mos_verify", "mos_majority", "mos_pairing") if r[k]]
-        relay = "team-wide" if r["mos_relay"] == "network" else "neighbour-only"
+        relay = "network-wide sharing" if r["mos_relay"] == "network" else "neighbour sharing"
         fade = "no fading" if not r["mos_fade"] else f"reports fade after {r['mos_fade']} time steps"
-        return f"{relay} NatureSwarm ({fade}; {', '.join(parts) or 'no component'})"
+        return f"NatureSwarm, {relay} ({fade}; {', '.join(parts) or 'no component'})"
     if f == "threshold":
         on = [n for k, n in (("thr_local", "local stimulus"), ("thr_areas", "area stimuli"), ("thr_adaptive", "adaptive")) if r[k]]
         return f"response-threshold ({', '.join(on) or 'plain'})"

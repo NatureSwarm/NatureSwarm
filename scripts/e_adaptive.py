@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""(e) adaptive: Adaptive NatureSwarm.
+"""(e) adaptive: NatureSwarm with a coordinator (earlier setting).
 
-  Reproduces     Supplementary Note 16, Supplementary Note 16
+  Reproduces     Supplementary Note 16
   Test bed       RescueEnv, district worlds and four single-base missions
   Designs        coordinator, natureswarm-adaptive, natureswarm, natureswarm-neighbour-fade10, response-threshold
   Models         Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite

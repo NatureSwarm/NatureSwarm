@@ -19,10 +19,10 @@ and which module and experiment of this package run it.
 | Realistic constraints (call time, mesh radio) | `prereg_realistic.md` | `natureenv/realtime.py`, `rescueenv/realtime.py` | (d) `realtime --study links` |
 | Span of control, 8 to 128 drones | `prereg_span.md` | `rescueenv/span.py`, `natureenv/span.py` | (b) `rescue-scaling` |
 | Stronger coordinator; second model for evolution | `prereg_strong_checks.md` | `rescueenv/span.py`, `rescueenv/evo_regimes.py` | (b), (j) |
-| Information load (neighbour-only relay) | `prereg_info_load.md` | `rescueenv/evo_regimes.py` | (b) |
+| Information load (neighbour sharing) | `prereg_info_load.md` | `rescueenv/evo_regimes.py` | (b) |
 | Frontier span, 128 to 1,024 drones | `prereg_frontier_span.md` | `rescueenv/frontier_span.py` | (b) `rescue-scaling --range large` |
 | District options and a decision at every time step | `prereg_p-cadence.md`, `prereg_v45_options-x-cadence.md` | `rescueenv/centre_cadence.py` | (b) |
-| Argon's own neighbour-only NatureSwarm | `prereg_p-frontier-own.md` | `rescueenv/frontier_span.py` | (b) |
+| Argon's own NatureSwarm, neighbour sharing | `prereg_p-frontier-own.md` | `rescueenv/frontier_span.py` | (b) |
 | Padded prompts | `prereg_read_padding.md` | `rescueenv/read_padding.py` | (g) `padding-planner --part padding` |
 | State table, per-district coordinator, greedy planner | `prereg_competent_centre.md` | `rescueenv/centre_plus.py` | (g) `padding-planner --part planner` |
 | Planner tool | `prereg_planner_tool.md` | `rescueenv/centre_plus.py` | (g) |
@@ -31,7 +31,7 @@ and which module and experiment of this package run it.
 | Own-model comparator; planner under failures | `prereg_reviewer_checks.md`, `prereg_fig3c_fill.md` | `rescueenv/planner_std.py` | (c) |
 | Real time, 16 to 256 drones | `prereg_realtime_crossing.md`, `law_predictions_realtime.md`, `prereg_v50_argon-realtime-128-latency.md` | `rescueenv/realtime_crossing.py` | (d) `realtime` |
 | Real time with a cap on calls in flight | `prereg_p-concurrency.md`, `prereg_v45_concurrency-argon-mosaic.md` | `natureenv/realtime_queue.py` | none |
-| Adaptive NatureSwarm | `prereg_adaptive_mosaic.md`, `prereg_adaptive_second_model.md`, `prereg_v50_adaptive-threshold-sensitivity.md` | `rescueenv/mosaic_adapt.py`, `rescueenv/v50_adapt_variants.py` | (e) `adaptive` |
+| NatureSwarm with a coordinator (earlier setting) | `prereg_adaptive_mosaic.md`, `prereg_adaptive_second_model.md`, `prereg_v50_adaptive-threshold-sensitivity.md` | `rescueenv/mosaic_adapt.py`, `rescueenv/v50_adapt_variants.py` | (e) `adaptive` |
 | NatureSwarm with one module removed | `prereg_v45_mosaic-loo.md` | `rescueenv/evo_regimes.py`, `natureswarm/designs.py` (`without`) | no grid script; one episode with `natureswarm run rescue --without MODULE` |
 | Code-only drones | `prereg_v45_code-only-baseline.md` | `rescueenv/code_threshold.py`, `rescueenv/heuristic_drone.py` | the model-free runs of every experiment |
 | Span law: out-of-sample tests | `prereg_span_theory.md`, `prereg_span_theory2.md`, `prereg_v50_law-text-task.md` | `natureswarm/law.py` | (f) `span-law` |

@@ -53,7 +53,7 @@ def test_paper_names_map_to_the_code_names_of_the_studies():
     assert d["response-threshold"].districts == "threshold2-v2" and d["response-threshold-original"].mission == "threshold"
     assert d["planner-tool-coordinator"].districts == CP.TOOL_DESIGN and d["greedy-planner"].districts == "centre-greedy"
     assert d["shared-board"].natureenv == "board"
-    assert D.resolve("team-wide") == "natureswarm" and D.label("adaptive") == "adaptive NatureSwarm"
+    assert D.resolve("team-wide") == "natureswarm" and D.label("adaptive") == "NatureSwarm with a coordinator (earlier setting)"
     assert D.label("roost-v2") == "roost-v2"          # a code name passes through
 
 

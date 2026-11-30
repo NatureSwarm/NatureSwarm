@@ -4,7 +4,6 @@
   "title": "Silent base, radio loss, false reports, lying scouts, blocked trail (Fig. 6a, 6b)",
   "reproduces": [
     "Fig. 6a",
-    "Fig. 6a",
     "Fig. 6b"
   ],
   "test_bed": "RescueEnv single-base missions and NatureEnv missions in which a hub can fail",

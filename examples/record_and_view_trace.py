@@ -4,7 +4,7 @@
 
 A trace is one JSON file that holds what the viewer draws: positions, states, sites, fire, links, orders and scores
 after every step (format: docs/trace_schema.md). This script records a swarm of honeybees choosing a nest site and
-a team of 32 drones run by neighbour-only NatureSwarm, checks both files against the schema and says how to play
+a team of 32 drones run by NatureSwarm with neighbour sharing, checks both files against the schema and says how to play
 them. Agents are played by model-free policies (no key needed).
 """
 import sys

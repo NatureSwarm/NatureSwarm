@@ -5,10 +5,10 @@ its nearest hotspot (c = 0, 0.25, 0.5 or 0.75). Designs that act within a distri
 that see the whole team should not.
 
 Designs: the coordinator, the state-table coordinator, the coordinator with the planner tool, response-threshold
-drones, neighbour-only and team-wide NatureSwarm, the adaptive NatureSwarm, the greedy planner and the district-bound
-planner (the planners make no model call). The paper's tests concern 64 drones (seeds 0-2; the adaptive NatureSwarm
-ran on new seeds 5010-5014 with the two Gemini Flash-Lite models). The second table gives each design's rescues minus
-those of the better district-local design (response-threshold drones or neighbour-only NatureSwarm) at each c.
+drones, NatureSwarm with neighbour or network-wide sharing, NatureSwarm with a coordinator (an earlier setting), the greedy
+planner and the district-bound planner (the planners make no model call). The paper's tests concern 64 drones (seeds 0-2;
+NatureSwarm with a coordinator ran on new seeds 5010-5014 with the two Gemini Flash-Lite models). The second table gives each design's rescues minus
+those of the better district-local design (response-threshold drones or NatureSwarm with neighbour sharing) at each c.
 
     natureswarm experiment coupled-districts --smoke
     natureswarm experiment coupled-districts --models gemini-2.5-flash-lite --sizes 32 --coupling 0,0.75 --seeds 0

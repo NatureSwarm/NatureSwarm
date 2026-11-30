@@ -116,9 +116,9 @@ def test_evolution_line_is_the_registered_procedure(tmp_path):
     survivors = [p["key"] for p in hist[0]["population"][:2]]
     assert all(k in [p["key"] for p in hist[1]["population"]] for k in survivors)     # the best half survives
     assert json.loads((tmp_path / "classic" / "R0" / "line0.json").read_text()) == json.loads(json.dumps(hist))
-    assert team_evolution.describe(E.NAMED["mosaic"]) == "team-wide NatureSwarm (no fading; coverage, status, verify, pairing)"
+    assert team_evolution.describe(E.NAMED["mosaic"]) == "NatureSwarm, network-wide sharing (no fading; coverage, status, verify, pairing)"
     assert team_evolution.describe(dict(E.NAMED["mosaic"], mos_relay="contact", mos_fade=10)).startswith(
-        "neighbour-only NatureSwarm (reports fade after 10 time steps")
+        "NatureSwarm, neighbour sharing (reports fade after 10 time steps")
     assert team_evolution.describe(E.NAMED["coordinator"]) == "coordinator"
 
 

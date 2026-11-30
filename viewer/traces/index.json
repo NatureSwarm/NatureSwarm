@@ -50,7 +50,7 @@
     "Gemini 2.5 Flash-Lite",
     "seed 1"
    ],
-   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 128 drones in 16 districts. The coordinator against neighbour-only NatureSwarm, both run by Gemini 2.5 Flash-Lite. Stored episodes of the scaling study: seed 1, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 69% and 93%.",
+   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 128 drones in 16 districts. The coordinator against NatureSwarm with neighbour sharing, both run by Gemini 2.5 Flash-Lite. Stored episodes of the scaling study: seed 1, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 69% and 93%.",
    "traces": [
     "traces/rescue_coordinator_128_llm.json",
     "traces/rescue_natureswarm_128_llm.json"
@@ -58,7 +58,7 @@
    "opts": {
     "titles": [
      "Coordinator",
-     "NatureSwarm (neighbour-only)"
+     "NatureSwarm (neighbour sharing)"
     ],
     "subs": [
      "one agent reads every report and gives every order",
@@ -83,7 +83,7 @@
     "Gemini 2.5 Flash-Lite",
     "seed 2"
    ],
-   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 8 drones in 1 district. The coordinator against neighbour-only NatureSwarm, both run by Gemini 2.5 Flash-Lite. Stored episodes of the scaling study: seed 2, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 94% and 100%.",
+   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 8 drones in 1 district. The coordinator against NatureSwarm with neighbour sharing, both run by Gemini 2.5 Flash-Lite. Stored episodes of the scaling study: seed 2, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 94% and 100%.",
    "traces": [
     "traces/rescue_span_gemini-2.5-flash-lite_simple-8_hierarchy_s2.json",
     "traces/rescue_load_gemini-2.5-flash-lite_simple-8_mosaic-11101-con-f0_s2.json"
@@ -91,7 +91,7 @@
    "opts": {
     "titles": [
      "Coordinator",
-     "NatureSwarm (neighbour-only)"
+     "NatureSwarm (neighbour sharing)"
     ],
     "subs": [
      "one agent reads every report and gives every order",
@@ -117,7 +117,7 @@
     "Gemini 2.5 Flash-Lite",
     "seed 0"
    ],
-   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 512 drones in 64 districts. The coordinator run by Gemini 4 Argon against neighbour-only NatureSwarm run by Gemini 2.5 Flash-Lite. Stored episodes of the frontier-model study: seed 0, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 94% and 92%.",
+   "about": "RescueEnv, simple world (per district: one slow fire, a quarter of the victims trapped), 512 drones in 64 districts. The coordinator run by Gemini 4 Argon against NatureSwarm with neighbour sharing run by Gemini 2.5 Flash-Lite. Stored episodes of the frontier-model study: seed 0, of the seeds stored for both (0 to 2) the one whose two scores lie closest to each design's mean over the seeds. Victims rescued: 94% and 92%.",
    "traces": [
     "traces/rescue_frontier_gemini-4-argon_simple-512_hierarchy_s0.json",
     "traces/rescue_frontier_gemini-2.5-flash-lite_simple-512_mosaic-11101-con-f10_s0.json"
@@ -125,7 +125,7 @@
    "opts": {
     "titles": [
      "Coordinator",
-     "NatureSwarm (neighbour-only)"
+     "NatureSwarm (neighbour sharing)"
     ],
     "subs": [
      "Gemini 4 Argon · one agent gives every order",
@@ -143,7 +143,7 @@
   {
    "id": "rescue-32-offline",
    "group": "rescue",
-   "name": "32 drones: neighbour-only NatureSwarm, model-free",
+   "name": "32 drones: NatureSwarm with neighbour sharing, model-free",
    "tags": [
     "32 drones",
     "simple world",
@@ -371,7 +371,7 @@
     "seed 20",
     "held-out"
    ],
-   "about": "Harder held-out mission migrate-f30-barrier (the world of migrate-f30-hawks plus a ridge at 70% of the route with two passes), 10 agents per team; these missions were run after the main study, on new seeds. The coordinator against team-wide NatureSwarm and the flock design, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 20, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. A ridge that cannot be flown over lies across the route; a hawk watches the near pass, the far pass is safe. The coordinator: 10 of 10 arrived, 0 taken by hawks, 10 through the watched pass; team-wide NatureSwarm: 9 of 10 arrived, 1 taken by hawks, 9 through the watched pass; the flock design: 1 of 10 arrived, 3 taken by hawks, 2 through the watched pass.",
+   "about": "Harder held-out mission migrate-f30-barrier (the world of migrate-f30-hawks plus a ridge at 70% of the route with two passes), 10 agents per team; these missions were run after the main study, on new seeds. The coordinator against NatureSwarm with network-wide sharing and the flock design, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 20, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. A ridge that cannot be flown over lies across the route; a hawk watches the near pass, the far pass is safe. The coordinator: 10 of 10 arrived, 0 taken by hawks, 10 through the watched pass; NatureSwarm with network-wide sharing: 9 of 10 arrived, 1 taken by hawks, 9 through the watched pass; the flock design: 1 of 10 arrived, 3 taken by hawks, 2 through the watched pass.",
    "traces": [
     "traces/hard_migrate-f30-barrier_gemini-2.5-flash-lite_hierarchy_s20.json",
     "traces/hard_migrate-f30-barrier_gemini-2.5-flash-lite_roost-v3_s20.json",
@@ -409,7 +409,7 @@
     "seed 21",
     "held-out"
    ],
-   "about": "Harder held-out mission migrate-f30-crosswind (the world of migrate-f30-hawks plus a steady crosswind of half a bird's speed), 10 agents per team; these missions were run after the main study, on new seeds. Team-wide NatureSwarm against the coordinator and the flock design, every team run by gpt-oss 20B: stored episodes, seed 21, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. A steady crosswind carries every bird sideways by half its own speed, toward a hawk zone. Arrived: 10 of 10 with team-wide NatureSwarm, 10 of 10 with the coordinator, 0 of 10 with the flock design. Over this model's three seeds the shares arrived were 1.00, 0.67 and 0.10. Over all four models they were 0.93, 0.83 and 0.23, and the order of the first two depends on the model: the coordinator was ahead with Gemini 2.5 Flash-Lite and Gemini 3.1 Flash-Lite, team-wide NatureSwarm with Gemma 3 12B and gpt-oss 20B.",
+   "about": "Harder held-out mission migrate-f30-crosswind (the world of migrate-f30-hawks plus a steady crosswind of half a bird's speed), 10 agents per team; these missions were run after the main study, on new seeds. Team-wide NatureSwarm against the coordinator and the flock design, every team run by gpt-oss 20B: stored episodes, seed 21, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. A steady crosswind carries every bird sideways by half its own speed, toward a hawk zone. Arrived: 10 of 10 with network-wide NatureSwarm, 10 of 10 with the coordinator, 0 of 10 with the flock design. Over this model's three seeds the shares arrived were 1.00, 0.67 and 0.10. Over all four models they were 0.93, 0.83 and 0.23, and the order of the first two depends on the model: the coordinator was ahead with Gemini 2.5 Flash-Lite and Gemini 3.1 Flash-Lite, NatureSwarm (network-wide sharing) with Gemma 3 12B and gpt-oss 20B.",
    "traces": [
     "traces/hard_migrate-f30-crosswind_or_openai_gpt-oss-20b_roost-v3_s21.json",
     "traces/hard_migrate-f30-crosswind_or_openai_gpt-oss-20b_hierarchy_s21.json",
@@ -481,7 +481,7 @@
     "seed 21",
     "held-out"
    ],
-   "about": "Harder held-out mission nest-k12-rival (twelve cavities, the best with a twin of equal quality in the opposite direction, a cost for waiting and a split without agreement), 10 agents per team; these missions were run after the main study, on new seeds. Solitary scouts against team-wide NatureSwarm and the coordinator, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 21, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. Twelve cavities; the best one (cavity A) has a twin of equal quality in the opposite direction (cavity D), every round of waiting costs 5% and a swarm that has not agreed by the last round splits. The solitary scouts had not agreed by the last round and split, 2 of 10 scouts behind cavity A (score 0.12); team-wide NatureSwarm moved into cavity L in round 2 (score 0.76); the coordinator's swarm moved into cavity E in round 2 (score 0.70).",
+   "about": "Harder held-out mission nest-k12-rival (twelve cavities, the best with a twin of equal quality in the opposite direction, a cost for waiting and a split without agreement), 10 agents per team; these missions were run after the main study, on new seeds. Solitary scouts against NatureSwarm with network-wide sharing and the coordinator, every team run by Gemini 2.5 Flash-Lite: stored episodes, seed 21, of seeds 20 to 22 the one whose scores lie closest to each design's mean over the seeds. Twelve cavities; the best one (cavity A) has a twin of equal quality in the opposite direction (cavity D), every round of waiting costs 5% and a swarm that has not agreed by the last round splits. The solitary scouts had not agreed by the last round and split, 2 of 10 scouts behind cavity A (score 0.12); NatureSwarm with network-wide sharing moved into cavity L in round 2 (score 0.76); the coordinator's swarm moved into cavity E in round 2 (score 0.70).",
    "traces": [
     "traces/hard_nest-k12-rival_gemini-2.5-flash-lite_solitary_s21.json",
     "traces/hard_nest-k12-rival_gemini-2.5-flash-lite_roost-v3_s21.json",

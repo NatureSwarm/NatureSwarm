@@ -54,7 +54,7 @@ more hawk zones, catch probability 0.35) and `trail-block-early` (the shortest p
 72, so news of the block can reach the nest in time to act on it).
 
 **Harder held-out missions** (Supplementary Note 17; `natureswarm/natureenv/hard.py`) were run after the main study,
-on new seeds (20 to 22), with the six first designs and team-wide NatureSwarm. There are two per family, each derived
+on new seeds (20 to 22), with the six first designs and NatureSwarm with network-wide sharing. There are two per family, each derived
 from a mission above and harder along one axis: `nest-k12-rival` (twelve cavities, two of them equally good) and
 `nest-k12-glimpse` (twelve cavities, one attribute seen per visit); `trail-maze` (a network of eight routes with a
 stretch blocked mid-episode) and `forage-risk` (rich patches watched by a hunter); `compete-flux-vs-hierarchy` and
@@ -167,7 +167,7 @@ times, and split in pairs among the case's agent and its two neighbours. From 8 
 one pair sits with an agent N / 2 - 1 steps away. Records are reliable, and what people say may be false.
 
 An agent's report is its documents verbatim. The coordinator reads the documents of every agent in one call and
-answers every case; on the shared board every agent reads every document and answers its own case; in neighbour
+answers every case; on the message board every agent reads every document and answers its own case; in neighbour
 exchange, code passes every document two steps along the ring before each agent answers; evidence-threshold agents
 answer from their own documents only when their reliable evidence rules out the other three suspects, and otherwise
 read one and then two steps farther (at most three calls); solitary agents read only their own documents. An answer is

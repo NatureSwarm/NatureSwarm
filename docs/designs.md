@@ -59,14 +59,14 @@ roost-mates where food is (Ward and Zahavi 1973; Marzluff et al. 1996).
 
 One setting varies, how far a record travels:
 
-- **Team-wide NatureSwarm** (`natureswarm`): records pass to every drone connected by radio, directly or through
+- **NatureSwarm, network-wide sharing** (`natureswarm`): records pass to every drone connected by radio, directly or through
   other drones. Used in small teams, under hub failures and over slow links.
-- **Neighbour-only NatureSwarm** (`natureswarm-neighbour`, and `natureswarm-neighbour-fade10` with fading after 10
+- **NatureSwarm, neighbour sharing** (`natureswarm-neighbour`, and `natureswarm-neighbour-fade10` with fading after 10
   time steps): records pass only between drones in radio range. Used in growing teams, in simulated time and with up
-  to 1,024 drones. The evolution of whole teams selected neighbour-only relay and fading before they joined the
+  to 1,024 drones. The evolution of whole teams selected neighbour sharing and fading before they joined the
   design for large teams.
 
-The **adaptive NatureSwarm** (`natureswarm-adaptive`) puts the design behind a coordinator. The team starts under the
+**NatureSwarm with a coordinator** (`natureswarm-adaptive`, an earlier setting) puts the design behind a coordinator. The team starts under the
 coordinator and hands over
 
 - when 9 or more idle drones connected to the base await orders at one time step (the team size at which the span law
@@ -74,7 +74,7 @@ coordinator and hands over
 - when half the orders of the coordinator's last call cannot be read, or,
 - drone by drone, when a drone has heard nothing from its base for 6 time steps.
 
-No drone switches back. A team of more than 8 drones then uses neighbour-only relay with fading after 10 time steps;
+No drone switches back. A team of more than 8 drones then uses neighbour sharing with fading after 10 time steps;
 a team of 8 relays team-wide. A team of 8 therefore keeps its coordinator unless something fails, and a team of 16 or
 more hands over at its first call.
 

@@ -1,7 +1,7 @@
 """Export a trace as a GIF, an MP4 or a PNG still (``natureswarm render``).
 
     natureswarm render trace.json -o episode.gif
-    natureswarm render coordinator.json natureswarm.json -o pair.mp4 --titles "coordinator|neighbour-only NatureSwarm"
+    natureswarm render coordinator.json natureswarm.json -o pair.mp4 --titles "coordinator|NatureSwarm, neighbour sharing"
     natureswarm render trace.json -o still.png --at 0.5
 
 The frames are drawn by the player of the viewer in a headless Chromium (``viewer/tools/render.js``), so a rendered

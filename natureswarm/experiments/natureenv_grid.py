@@ -5,7 +5,7 @@ model on the same habitats (a seed fixes the habitat for every design and model)
 
   --set main          the six first designs: coordinator, solitary, bee, ant, flock, broadcast (Fig. 3a, 3c;
                       eight models, seeds 0-2)
-  --set confirmation  team-wide NatureSwarm, the shared board, bee, solitary and the coordinator on the 24 missions
+  --set confirmation  NatureSwarm with network-wide sharing, the message board, bee, solitary and the coordinator on the 24 missions
                       and the two missions where a hub can fail, nest-k7-liars and trail-block-early (Fig. 3b; seeds
                       3-5 for the two Gemini Flash-Lite models, seeds 0-2 for gpt-oss 20B and Gemma 3 12B)
 
