@@ -5,7 +5,7 @@
 -->
 
 <p align="center">
-  <a href="https://natureswarm.github.io">
+  <a href="https://natureswarm.com">
     <img src="assets/logo.png" alt="NatureSwarm logo" height="63">
   </a>
 </p>
@@ -19,10 +19,10 @@ A library that puts the coordination mechanisms of animal collectives into teams
 </p>
 
 <div align="center">
-  <a href="https://natureswarm.github.io"><img src="https://img.shields.io/badge/Website-50C878?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Project website"></a>
+  <a href="https://natureswarm.com"><img src="https://img.shields.io/badge/Website-50C878?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Project website"></a>
   <a><img src="https://img.shields.io/badge/Paper-B31B1B?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Paper (link to be added)"></a>
-  <a href="https://natureswarm.github.io/#video"><img src="https://img.shields.io/badge/Demo%20video-FF9500?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video"></a>
-  <a href="https://natureswarm.github.io/viewer.html"><img src="https://img.shields.io/badge/Episode%20viewer-1F6F5C?style=for-the-badge&logo=airplayvideo&logoColor=white" alt="Episode viewer"></a>
+  <a href="https://natureswarm.com/#video"><img src="https://img.shields.io/badge/Demo%20video-FF9500?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video"></a>
+  <a href="https://natureswarm.com/viewer.html"><img src="https://img.shields.io/badge/Episode%20viewer-1F6F5C?style=for-the-badge&logo=airplayvideo&logoColor=white" alt="Episode viewer"></a>
   <a href="https://github.com/NatureSwarm/NatureSwarm"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repository"></a>
 </div>
 
@@ -183,7 +183,7 @@ The text task of the Supplementary Information (agents on a ring answer who comm
   (`paper/`), and a reproduction guide for the current version of the paper. See [CHANGELOG.md](CHANGELOG.md).
 - **[2026.11.17]** Release 1.0.0, the submission release: NatureEnv, RescueEnv and the text task, all designs,
   experiments (a) to (k) with offline smoke runs, `natureswarm report`, GIF and MP4 export, and the episode viewer.
-- Project page with the demo video and a hosted episode viewer: <https://natureswarm.github.io>. The link to the
+- Project page with the demo video and a hosted episode viewer: <https://natureswarm.com>. The link to the
   paper will be added to the badge above when the paper is public.
 
 ## Setup
@@ -403,7 +403,7 @@ natureswarm render coord.json nsw.json -o pair.gif --titles "coordinator|neighbo
 <p align="center"><sub>A harder held-out mission with three designs side by side, the outcome of each team and how the episode was recorded.</sub></p>
 
 The viewer is a static page (`viewer/`): no build step, nothing loaded from the network; the project page hosts a
-copy at <https://natureswarm.github.io/viewer.html>. `natureswarm render`
+copy at <https://natureswarm.com/viewer.html>. `natureswarm render`
 exports a GIF, an MP4 or a PNG and is optional: it needs Node.js with the `playwright` package and ffmpeg, and says
 what is missing. The pictures of this page were made with these commands:
 
@@ -809,7 +809,7 @@ harder missions, and the recorded episodes of the viewer.
 | | Junyu Lu | University of Illinois Urbana-Champaign |
 | Contributors | Zhenhailong Wang | University of Illinois Urbana-Champaign |
 | | Cheng Qian | University of Illinois Urbana-Champaign |
-| | [Zhongzhu Zhou](https://www.zhongzhuzhou.org/) | Together AI |
+| | [Zhongzhu Zhou](https://www.zhongzhuzhou.org/) | The University of Sydney |
 | | Malavika Venu | University of Illinois Urbana-Champaign |
 | | [Xiangru Tang](https://scholar.google.com/citations?user=gGcRkpYAAAAJ) | Google |
 | | Xiaomin Li | MatrAIx; Harvard University |
