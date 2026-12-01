@@ -816,9 +816,9 @@ harder missions, and the recorded episodes of the viewer.
 |---|---|---|
 | Team lead | [Kunlun Zhu](https://kunlun-zhu.github.io/) | University of Illinois Urbana-Champaign |
 | Core contributors | [Hongyi Du](https://www.hongyidu.ai/) | University of Illinois Urbana-Champaign |
-| | Junyu Lu | University of Illinois Urbana-Champaign |
-| Contributors | Zhenhailong Wang | University of Illinois Urbana-Champaign |
-| | Cheng Qian | University of Illinois Urbana-Champaign |
+| | [Junyu Lu](https://www.linkedin.com/in/csjimmylu/) | University of Illinois Urbana-Champaign |
+| Contributors | [Zhenhailong Wang](https://mikewangwzhl.github.io/) | University of Illinois Urbana-Champaign |
+| | [Cheng Qian](https://qiancheng0.github.io/) | University of Illinois Urbana-Champaign |
 | | [Zhongzhu Zhou](https://www.zhongzhuzhou.org/) | The University of Sydney |
 | | Malavika Venu | University of Illinois Urbana-Champaign |
 | | [Xiangru Tang](https://scholar.google.com/citations?user=gGcRkpYAAAAJ) | Google |
