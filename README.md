@@ -434,7 +434,7 @@ node viewer/tools/capture_ui.js --url "http://127.0.0.1:8770/#hard-ridge" --out 
 
 ## Reproducing the paper
 
-[`REPRODUCE.md`](REPRODUCE.md) maps every figure, Results claim and Supplementary Note of version 84 of the paper to a
+[`REPRODUCE.md`](REPRODUCE.md) maps every figure, Results claim and Supplementary Note of version 90 of the paper to a
 command, with the models and cost of the original study, and says how to redraw every figure from the stored results.
 Two kinds of code serve it: eleven packaged experiments, each with a script in `scripts/`, a settings file in
 `configs/` and a smoke mode that runs a small grid offline; and the studies' own runner, analysis and figure scripts
@@ -453,13 +453,13 @@ natureswarm experiment rescue-scaling --plan              # the episodes of the 
 | b | `rescue-scaling` | Fig. 2f; Fig. 3d, 3e | 10 episodes, 5 s |
 | c | `hub-failures` | Fig. 6a, 6b | 16 episodes, 4 s |
 | d | `realtime` | Fig. 6c, 6d | 8 episodes, 6 s |
-| e | `adaptive` | Supplementary Note 16 | 15 episodes, 7 s |
-| f | `span-law` | Supplementary Note 11 | 16 s |
+| e | `adaptive` | Supplementary Note 6 | 15 episodes, 7 s |
+| f | `span-law` | Supplementary Note 4 | 16 s |
 | g | `padding-planner` | Fig. 4b, 4c | 17 episodes, 13 s |
-| h | `coupled-districts` | Supplementary Note 6 | 12 episodes, 10 s |
-| i | `text-task` | Supplementary Note 6 | 20 episodes, 1 s |
+| h | `coupled-districts` | Supplementary Note 3 | 12 episodes, 10 s |
+| i | `text-task` | Supplementary Note 15 | 20 episodes, 1 s |
 | j | `team-evolution` | Fig. 5c,d | 12 s |
-| k | `natureenv-hard` | Supplementary Note 17 | 28 episodes, 2 s |
+| k | `natureenv-hard` | Supplementary Note 2 | 28 episodes, 2 s |
 
 <details>
 <summary><b>(a) natureenv-grid</b>: NatureEnv: designs by mission family and model (Fig. 3a-c)</summary>
@@ -553,17 +553,17 @@ natureswarm experiment realtime --study links      # Fig. 6c
 </details>
 
 <details>
-<summary><b>(e) adaptive</b>: NatureSwarm with a coordinator (earlier setting) (Supplementary Note 16)</summary>
+<summary><b>(e) adaptive</b>: NatureSwarm with a coordinator (earlier setting) (Supplementary Note 6)</summary>
 
 ```bash
 natureswarm experiment adaptive --smoke      # offline: 15 episodes, 7 s
 natureswarm experiment adaptive --plan      # the default grid
-natureswarm experiment adaptive --part missions      # Supplementary Note 16
+natureswarm experiment adaptive --part missions      # Supplementary Note 6
 ```
 
 | | |
 |---|---|
-| Reproduces | Supplementary Note 16 |
+| Reproduces | Supplementary Note 6 |
 | Test bed | RescueEnv, district worlds and four single-base missions |
 | Designs | coordinator, natureswarm-adaptive, natureswarm, natureswarm-neighbour-fade10, response-threshold |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite |
@@ -576,7 +576,7 @@ natureswarm experiment adaptive --part missions      # Supplementary Note 16
 </details>
 
 <details>
-<summary><b>(f) span-law</b>: Span-of-control law: fit on small teams, predict larger ones (Supplementary Note 11)</summary>
+<summary><b>(f) span-law</b>: Span-of-control law: fit on small teams, predict larger ones (Supplementary Note 4)</summary>
 
 ```bash
 natureswarm experiment span-law --smoke      # offline: 16 s
@@ -586,10 +586,10 @@ natureswarm experiment span-law --runs results/rescue-scaling      # the law on 
 
 | | |
 |---|---|
-| Reproduces | Supplementary Note 11 |
+| Reproduces | Supplementary Note 4 |
 | Test bed | no episode is run: the law is fitted to stored D(N) points, or to the episodes of rescue-scaling |
 | Designs | the coordinator against the best decentralized design per cell (bee, natureswarm, response-threshold) |
-| Models | the stored D(N) points of the seven models of Supplementary Note 11; with --runs DIR, the models of your own rescue-scaling run |
+| Models | the stored D(N) points of the seven models of Supplementary Note 4; with --runs DIR, the models of your own rescue-scaling run |
 | Team sizes and worlds | fitted on 8, 16 and 32 drones; predicts 64 drones and more |
 | Seeds | none: no episode is run |
 | Episodes of the default grid | none |
@@ -622,7 +622,7 @@ natureswarm experiment padding-planner --part planner      # Fig. 4c
 </details>
 
 <details>
-<summary><b>(h) coupled-districts</b>: Coupled districts (Supplementary Note 6)</summary>
+<summary><b>(h) coupled-districts</b>: Coupled districts (Supplementary Note 3)</summary>
 
 ```bash
 natureswarm experiment coupled-districts --smoke      # offline: 12 episodes, 10 s
@@ -631,7 +631,7 @@ natureswarm experiment coupled-districts --plan      # the default grid
 
 | | |
 |---|---|
-| Reproduces | Supplementary Note 6 |
+| Reproduces | Supplementary Note 3 |
 | Test bed | RescueEnv, district worlds with victims moved into hotspot districts |
 | Designs | coordinator, state-table-coordinator, planner-tool-coordinator, response-threshold, natureswarm-neighbour, natureswarm, natureswarm-adaptive, greedy-planner, district-planner |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B; the two planners use no model |
@@ -644,7 +644,7 @@ natureswarm experiment coupled-districts --plan      # the default grid
 </details>
 
 <details>
-<summary><b>(i) text-task</b>: Text task on a ring of agents (Supplementary Note 6)</summary>
+<summary><b>(i) text-task</b>: Text task on a ring of agents (Supplementary Note 15)</summary>
 
 ```bash
 natureswarm experiment text-task --smoke      # offline: 20 episodes, 1 s
@@ -654,7 +654,7 @@ natureswarm experiment text-task --clean      # the replication without generato
 
 | | |
 |---|---|
-| Reproduces | Supplementary Note 6 |
+| Reproduces | Supplementary Note 15 |
 | Test bed | text task: theft cases on a ring of 4 to 64 agents |
 | Designs | coordinator, shared-board, neighbour-exchange, evidence-threshold, solitary; --clean adds per-case-coordinator |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B |
@@ -690,7 +690,7 @@ natureswarm experiment team-evolution --heldout      # winners on held-out seeds
 </details>
 
 <details>
-<summary><b>(k) natureenv-hard</b>: NatureEnv: eight harder held-out missions (Supplementary Note 17)</summary>
+<summary><b>(k) natureenv-hard</b>: NatureEnv: eight harder held-out missions (Supplementary Note 2)</summary>
 
 ```bash
 natureswarm experiment natureenv-hard --smoke      # offline: 28 episodes, 2 s
@@ -700,7 +700,7 @@ natureswarm experiment natureenv-hard --paper      # the stored summary of the p
 
 | | |
 |---|---|
-| Reproduces | Supplementary Note 17 |
+| Reproduces | Supplementary Note 2 |
 | Test bed | NatureEnv, eight harder held-out missions |
 | Designs | coordinator, natureswarm, solitary, bee, ant, flock, broadcast |
 | Models | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B |

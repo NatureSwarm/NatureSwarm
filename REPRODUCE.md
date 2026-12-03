@@ -1,8 +1,15 @@
 # Reproducing the paper
 
 This guide maps every figure, Results claim and Supplementary Note of "Nature-inspired coordination helps multi-agent
-language-model systems where central control reaches its limits" (version 84 of the manuscript) to a command of this
+language-model systems where central control reaches its limits" (version 90 of the manuscript) to a command of this
 repository, with the models and the cost of the original study. It has four levels.
+
+Supplementary Notes follow the version 90 numbering (16 notes). Comments in scripts written earlier may name the old
+numbers (34 notes, versions 84 to 89); they map as follows: 1 to 1; 2 and 17 to 2; 3, 4, 5, 29 and the coupled
+districts and shared area of 6 to 3; 11 to 4; 8 and 21 to 5; 16, 19 and 25 to 6; 7, 14 and 18 to 7; 15 to 8; 27 and
+31 to 9; 23 to 10; 24 and 26 to 11; 9, 10 and the drift check of 22 to 12; 20 and 32 to 13; 34 to 14; the text task
+of 6 and the hospital transfers of 30 to 15; 12 and 13 to 16. Old Note 28 (the long reports behind the Results) is
+gone; old Notes 30 and 33 went to Notes 7, 9, 10, 11 and 12 by topic.
 
 | Level | What you do | Needs | Time |
 |---|---|---|---|
@@ -59,7 +66,7 @@ natureswarm report results/rescue-scaling-smoke              # tables from any r
 
 Each smoke run writes its episodes under `results/<experiment>-smoke/`, prints a table and takes between one and about
 twenty seconds. `natureswarm experiment span-law` (without `--smoke`) fits the span-of-control law to the paper's
-own D(N) points and prints the fitted D_8, beta and N* of the seven models of Supplementary Note 11; this is the one main result
+own D(N) points and prints the fitted D_8, beta and N* of the seven models of Supplementary Note 4; this is the one main result
 that needs no model call.
 
 ## Level 2: with language models
@@ -80,7 +87,7 @@ natureswarm experiment rescue-scaling --models gemini-2.5-flash-lite --sizes 8,1
     --designs coordinator,response-threshold,natureswarm-neighbour --max-spend 1
 ```
 
-### Figure by figure (version 84 of the manuscript)
+### Figure by figure (version 90 of the manuscript)
 
 Models: "smaller models" are Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`), Gemini 3.1 Flash-Lite
 (`gemini-3.1-flash-lite`) and gpt-oss 20B (`or/openai/gpt-oss-20b`); Argon is Gemini 4 Argon (`gemini-4-argon` on the
@@ -119,22 +126,22 @@ redrawn from stored results with `python paper/figures/<script>.py` (Level 3 bel
 
 | Paper item | Command | Original study |
 |---|---|---|
-| Radio loss and a silent base in 64-drone worlds: NatureSwarm 9.9 to 46.9 points ahead of each of the strongest central designs (Supplementary Note 23) | `python paper/runners/r14_x1_run.py` | X-1: 1,252 episodes, US$121.99 |
-| Main comparisons on 14 new worlds and further seeds (Supplementary Note 26) | `python paper/runners/r14_x4_run.py` | X-4: 392 episodes, US$93.87 |
-| A reversible switch (Supplementary Note 25) | `python paper/runners/r14_x3_run.py` | X-3: 800 episodes, US$71.02 |
-| Real-time lead under other timing settings, pipelined coordinator (Supplementary Note 27) | `python paper/runners/r14_x5_run.py` | X-5: US$38.53 |
-| Argon's message board, 32 to 128 drones (Supplementary Note 34) | `python paper/runners/r39_argon_board_run.py` | 18 episodes, US$186.86 |
-| Message board in all three test beds (Supplementary Note 34) | `python paper/runners/r39_board_run.py run --part ...`, analysis `python paper/analysis/r39_board_analyze.py` | US$694.15 |
-| Real time in one area whose victims grow (Supplementary Note 31) | `python paper/runners/r29_rt_shared_run.py` | 112 episodes, US$72.54 |
-| PandemicEnv: automated search over 104 combinations of mechanisms (Supplementary Note 32) | `python paper/runners/pandemic_search_r32.py run` (programs only, no model) | no API spend |
-| PandemicEnv: state coordinators given the same general alerts, more seeds (Supplementary Note 32) | `python paper/runners/pandemic_r34_run.py` | about US$35 |
-| PandemicEnv: every earlier study (Supplementary Note 20) | `python paper/runners/pandemic_run.py run --stage p1` (and `p2-*`, `p3`, `p4`, `p5`) | as recorded in the note |
-| Hospital transfers (Supplementary Notes 20, 30) | `python paper/runners/surge_run.py` (needs the HHS file, see docs/environments.md) | about US$34 |
-| Shared area, 8 to 64 drones (Supplementary Notes 6, 11) | `python paper/runners/nc_shared_area_run.py` | about US$16.5 |
-| Harder held-out missions of NatureEnv (Supplementary Note 17) | `natureswarm experiment natureenv-hard`; `--paper` prints the stored summary | 672 episodes, US$3.76 |
-| Coupled districts and the text task (Supplementary Note 6) | `natureswarm experiment coupled-districts`; `natureswarm experiment text-task` | 546 episodes, US$40.13; 3,082 episodes, US$14.90 |
-| NatureSwarm's modules removed one at a time (Supplementary Note 8) | `natureswarm run rescue --design natureswarm-neighbour-fade10 --world simple --drones 128 --seed 4500 --without searched-cells --model gemini-2.5-flash-lite` | 312 episodes, US$19.23 |
-| Levels of selection (Supplementary Note 10) | `python paper/runners/nc_levels_run.py`, `nc_levels_costly_run.py` | US$32.58 and US$27.08 |
+| Radio loss and a silent base in 64-drone worlds: NatureSwarm 9.9 to 46.9 points ahead of each of the strongest central designs (Supplementary Note 10) | `python paper/runners/r14_x1_run.py` | X-1: 1,252 episodes, US$121.99 |
+| Main comparisons on 14 new worlds and further seeds (Supplementary Note 11) | `python paper/runners/r14_x4_run.py` | X-4: 392 episodes, US$93.87 |
+| A reversible switch (Supplementary Note 6) | `python paper/runners/r14_x3_run.py` | X-3: 800 episodes, US$71.02 |
+| Real-time lead under other timing settings, pipelined coordinator (Supplementary Note 9) | `python paper/runners/r14_x5_run.py` | X-5: US$38.53 |
+| Argon's message board, 32 to 128 drones (Supplementary Note 14) | `python paper/runners/r39_argon_board_run.py` | 18 episodes, US$186.86 |
+| Message board in all three test beds (Supplementary Note 14) | `python paper/runners/r39_board_run.py run --part ...`, analysis `python paper/analysis/r39_board_analyze.py` | US$694.15 |
+| Real time in one area whose victims grow (Supplementary Note 9) | `python paper/runners/r29_rt_shared_run.py` | 112 episodes, US$72.54 |
+| PandemicEnv: automated search over 104 combinations of mechanisms (Supplementary Note 13) | `python paper/runners/pandemic_search_r32.py run` (programs only, no model) | no API spend |
+| PandemicEnv: state coordinators given the same general alerts, more seeds (Supplementary Note 13) | `python paper/runners/pandemic_r34_run.py` | about US$35 |
+| PandemicEnv: every earlier study (Supplementary Note 13) | `python paper/runners/pandemic_run.py run --stage p1` (and `p2-*`, `p3`, `p4`, `p5`) | as recorded in the note |
+| Hospital transfers (Supplementary Note 15) | `python paper/runners/surge_run.py` (needs the HHS file, see docs/environments.md) | about US$34 |
+| Shared area, 8 to 64 drones (Supplementary Notes 3, 4) | `python paper/runners/nc_shared_area_run.py` | about US$16.5 |
+| Harder held-out missions of NatureEnv (Supplementary Note 2) | `natureswarm experiment natureenv-hard`; `--paper` prints the stored summary | 672 episodes, US$3.76 |
+| Coupled districts and the text task (Supplementary Note 15) | `natureswarm experiment coupled-districts`; `natureswarm experiment text-task` | 546 episodes, US$40.13; 3,082 episodes, US$14.90 |
+| NatureSwarm's modules removed one at a time (Supplementary Note 5) | `natureswarm run rescue --design natureswarm-neighbour-fade10 --world simple --drones 128 --seed 4500 --without searched-cells --model gemini-2.5-flash-lite` | 312 episodes, US$19.23 |
+| Levels of selection (Supplementary Note 12) | `python paper/runners/nc_levels_run.py`, `nc_levels_costly_run.py` | US$32.58 and US$27.08 |
 
 The runners of registered studies keep their checks: they start a run only when the data root holds the study's
 registration in its git history, as the original runs did, so run them from a git checkout of the data deposit.
@@ -161,13 +168,13 @@ Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite and gpt-oss 20B.
 | b | `rescue-scaling` | Fig. 3e, Fig. 3d, Fig. 2f | 8 to 128 drones: coordinator, matched-coordinator, response-threshold, natureswarm, natureswarm-neighbour, bee, solitary, two-level-coordinator; 128 to 1,024 drones (--range large): coordinator, response-threshold, natureswarm-neighbour-fade10 | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B; with --range large: Gemini 2.5 Flash-Lite for the drones and Gemini 4 Argon for the coordinator | 8, 16, 32, 64, 128 drones, and 128, 256, 512, 1,024 drones with --range large; simple and complex world | 0-2 | 720; 72 with --range large |
 | c | `hub-failures` | Fig. 6a, Fig. 6b | coordinator, natureswarm | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B | RescueEnv, 8 drones: rescue-basefail (silent base), rescue-blackout (radio loss), rescue-misinfo (false reports), rescue-clustered (reference (drones)); NatureEnv: nest-k7-liars (lying scouts), nest-k7-static (reference (scouts)), trail-block-early (blocked trail), trail-block (reference (trail)) | RescueEnv 3-5; NatureEnv 3-5, and 0-2 for gpt-oss 20B and Gemma 3 12B | 192 |
 | d | `realtime` | Fig. 6c, Fig. 6d | simulated time: coordinator, two-level-coordinator, response-threshold, natureswarm-neighbour-fade10; slow, lossy links (--study links): coordinator, two-level-coordinator, solitary, bee, ant, flock, broadcast, shared-board, natureswarm | simulated time: Gemini 2.5 Flash-Lite for the drones, Gemini 4 Argon for the coordinator and the two-level coordinator; links: Gemini 2.5 and 3.1 Flash-Lite | simulated time: 16, 32, 64, 128, 256 drones, clustered and wildfire world, conditions realistic and ideal; links: rt-clustered-32, rt-clustered-64, rt-wildfire-32, rt-wildfire-64 | simulated time 0-3; links 0-2 | 320; 432 with --study links |
-| e | `adaptive` | Supplementary Note 16 | coordinator, natureswarm-adaptive, natureswarm, natureswarm-neighbour-fade10, response-threshold | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite | districts: 8, 16, 32, 64, 128 drones, simple and complex world; missions with 8 drones: rescue-clustered, rescue-misinfo, rescue-basefail, rescue-blackout | districts 600-602; missions 600-605 | 540 (300 in districts, 240 in missions) |
-| f | `span-law` | Supplementary Note 11 | the coordinator against the best decentralized design per cell (bee, natureswarm, response-threshold) | the stored D(N) points of the seven models of Supplementary Note 11; with --runs DIR, the models of your own rescue-scaling run | fitted on 8, 16 and 32 drones; predicts 64 drones and more | none: no episode is run | none |
+| e | `adaptive` | Supplementary Note 6 | coordinator, natureswarm-adaptive, natureswarm, natureswarm-neighbour-fade10, response-threshold | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite | districts: 8, 16, 32, 64, 128 drones, simple and complex world; missions with 8 drones: rescue-clustered, rescue-misinfo, rescue-basefail, rescue-blackout | districts 600-602; missions 600-605 | 540 (300 in districts, 240 in missions) |
+| f | `span-law` | Supplementary Note 4 | the coordinator against the best decentralized design per cell (bee, natureswarm, response-threshold) | the stored D(N) points of the seven models of Supplementary Note 4; with --runs DIR, the models of your own rescue-scaling run | fitted on 8, 16 and 32 drones; predicts 64 drones and more | none: no episode is run | none |
 | g | `padding-planner` | Fig. 4b, Fig. 4c | padding: the coordinator with prompts padded to their length at 32, 64 and 128 drones (neutral and foreign text); stronger central designs: coordinator, state-table-coordinator, per-district-coordinator, planner-tool-coordinator, two-level-coordinator, greedy-planner, response-threshold | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B | padding: 8 drones; stronger central designs: 8, 16, 32, 64, 128 drones; simple and complex world | 0-2 | 696 (126 padding, 570 stronger central designs) |
-| h | `coupled-districts` | Supplementary Note 6 | coordinator, state-table-coordinator, planner-tool-coordinator, response-threshold, natureswarm-neighbour, natureswarm, natureswarm-adaptive, greedy-planner, district-planner | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B; the two planners use no model | 32 and 64 drones; simple and complex world; coupling 0, 0.25, 0.5, 0.75 | 0-2 | 1,104 |
-| i | `text-task` | Supplementary Note 6 | coordinator, shared-board, neighbour-exchange, evidence-threshold, solitary; --clean adds per-case-coordinator | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B | 4, 8, 16, 32, 64 agents on a ring | task instances 0-5, every team of an instance | 2,790; 3,348 with --clean |
+| h | `coupled-districts` | Supplementary Note 3 | coordinator, state-table-coordinator, planner-tool-coordinator, response-threshold, natureswarm-neighbour, natureswarm, natureswarm-adaptive, greedy-planner, district-planner | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B; the two planners use no model | 32 and 64 drones; simple and complex world; coupling 0, 0.25, 0.5, 0.75 | 0-2 | 1,104 |
+| i | `text-task` | Supplementary Note 15 | coordinator, shared-board, neighbour-exchange, evidence-threshold, solitary; --clean adds per-case-coordinator | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B | 4, 8, 16, 32, 64 agents on a ring | task instances 0-5, every team of an instance | 2,790; 3,348 with --clean |
 | j | `team-evolution` | Fig. 5c,d | whole-team genomes: central or self-organized control, levels, channel and the switches of each mechanism | Gemini 2.5 Flash-Lite | three regimes: 8 drones, 64 drones, 8 drones with a silent base; 2 lines of 10 genomes for 5 generations | training seeds drawn per generation (5; 1 with 64 drones); held-out seeds 200-209 (200-204 with 64 drones) | at most 500, 100 and 500 per regime (identical designs share episodes) |
-| k | `natureenv-hard` | Supplementary Note 17 | coordinator, natureswarm, solitary, bee, ant, flock, broadcast | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B | the eight harder missions: nest-k12-rival, nest-k12-glimpse, trail-maze, forage-risk, compete-flux-vs-hierarchy, compete-flux-vs-broadcast, migrate-f30-barrier, migrate-f30-crosswind | 20-22 | 672 |
+| k | `natureenv-hard` | Supplementary Note 2 | coordinator, natureswarm, solitary, bee, ant, flock, broadcast | Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, Gemma 3 12B | the eight harder missions: nest-k12-rival, nest-k12-glimpse, trail-maze, forage-risk, compete-flux-vs-hierarchy, compete-flux-vs-broadcast, migrate-f30-barrier, migrate-f30-crosswind | 20-22 | 672 |
 
 The last column counts the full cross that `--plan` prints; the figure-by-figure table above gives what each original
 study ran. `natureswarm report <results directory>` turns the episodes of any of these runs into tables and paired
