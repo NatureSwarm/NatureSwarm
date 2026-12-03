@@ -1,6 +1,6 @@
 # The scripts behind the paper
 
-The full paper, main text and Methods followed by the Supplementary Information in one file: [`NatureSwarm_Zhu_et_al_2026.pdf`](NatureSwarm_Zhu_et_al_2026.pdf) (manuscript version 90, December 2026). The arXiv version will follow.
+The full paper, main text and Methods followed by the Supplementary Information in one file: [`NatureSwarm_Zhu_et_al_2026.pdf`](NatureSwarm_Zhu_et_al_2026.pdf) (manuscript version 91, December 2026). The arXiv version will follow.
 
 This folder holds the scripts that produced the results of the paper (Nature Machine Intelligence manuscript, version
 84): the runners of every experiment, the analysis scripts that turn stored episodes into the paper's numbers, and the
