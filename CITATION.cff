@@ -1,7 +1,6 @@
 cff-version: 1.2.0
 message: >-
-  If you use this software, please cite the paper it accompanies. The paper is in preparation; this entry is a
-  placeholder for a preprint and will be replaced, with a DOI, on publication.
+  If you use this software, please cite the paper it accompanies (arXiv:2612.06455).
 title: "NatureSwarm: nature-inspired coordination for multi-agent systems of language models"
 type: software
 authors:
@@ -15,8 +14,8 @@ license: MIT
 abstract: >-
   A library that puts mechanisms of animal collectives into teams of language-model agents on any task, with a
   search that chooses NatureSwarm's mechanisms for a new task; and the test beds (NatureEnv, RescueEnv, PandemicEnv
-  and a text task), designs, span-of-control law, experiments and figure scripts of the paper "Nature-inspired
-  coordination helps multi-agent language-model systems where central control reaches its limits".
+  and a text task), designs, span-of-control law, experiments and figure scripts of the paper "NatureSwarm:
+  Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems" (arXiv:2612.06455).
 keywords:
   - multi-agent systems
   - large language models
@@ -24,8 +23,8 @@ keywords:
   - collective behaviour
   - coordination
 preferred-citation:
-  type: unpublished
-  title: "Nature-inspired coordination helps multi-agent language-model systems where central control reaches its limits"
+  type: article
+  title: "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems"
   authors:
     - family-names: Zhu
       given-names: Kunlun
@@ -58,4 +57,8 @@ preferred-citation:
     - family-names: Robinson
       given-names: Gene
   year: 2026
-  notes: "Manuscript in preparation (placeholder; no DOI assigned yet)."
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.06455"
+  url: "https://arxiv.org/abs/2612.06455"

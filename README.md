@@ -1,7 +1,6 @@
 <!--
   Links. The badges of the header are the one place where outside links live: project page, demo video, hosted
-  episode viewer and repository. The paper is not public yet, so its badge carries no address: add href="..." to
-  its <a> below when it is.
+  episode viewer, repository and the paper on arXiv.
 -->
 
 <p align="center">
@@ -20,7 +19,7 @@ A library that puts the coordination mechanisms of animal collectives into teams
 
 <div align="center">
   <a href="https://natureswarm.com"><img src="https://img.shields.io/badge/Website-50C878?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Project website"></a>
-  <a><img src="https://img.shields.io/badge/Paper-B31B1B?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Paper (link to be added)"></a>
+  <a href="https://arxiv.org/abs/2612.06455"><img src="https://img.shields.io/badge/arXiv-2612.06455-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper on arXiv"></a>
   <a href="https://natureswarm.com/#video"><img src="https://img.shields.io/badge/Demo%20video-FF9500?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video"></a>
   <a href="https://natureswarm.com/viewer.html"><img src="https://img.shields.io/badge/Episode%20viewer-1F6F5C?style=for-the-badge&logo=airplayvideo&logoColor=white" alt="Episode viewer"></a>
   <a href="https://github.com/NatureSwarm/NatureSwarm"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repository"></a>
@@ -75,8 +74,7 @@ ants mark finished work with trails that fade. This repository holds two things:
 - **NatureSwarm as a library for any task.** Describe your environment in six methods, and NatureSwarm, a central
   coordinator, a message board and solitary agents run on it, with a language model or without one. A search chooses
   NatureSwarm's mechanisms for your task on development worlds and tests the choice on new ones.
-- **Everything behind the paper** *"Nature-inspired coordination helps multi-agent language-model systems where
-  central control reaches its limits"*: three test beds with up to 1,024 agents (collective decisions of animal
+- **Everything behind the paper** *"[NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems](https://arxiv.org/abs/2612.06455)"*: three test beds with up to 1,024 agents (collective decisions of animal
   groups, a drone rescue and an epidemic response), every design, every experiment and the scripts that draw the
   figures, and a viewer that replays recorded episodes.
 
@@ -191,8 +189,8 @@ The text task of the Supplementary Information (agents on a ring answer who comm
   (`paper/`), and a reproduction guide for the current version of the paper. See [CHANGELOG.md](CHANGELOG.md).
 - **[2026.11.17]** Release 1.0.0, the submission release: NatureEnv, RescueEnv and the text task, all designs,
   experiments (a) to (k) with offline smoke runs, `natureswarm report`, GIF and MP4 export, and the episode viewer.
-- Project page with the demo video and a hosted episode viewer: <https://natureswarm.com>. The link to the
-  paper will be added to the badge above when the paper is public.
+- Project page with the demo video and a hosted episode viewer: <https://natureswarm.com>. The paper is on arXiv:
+  <https://arxiv.org/abs/2612.06455>.
 
 ## Setup
 
@@ -840,14 +838,17 @@ We thank Together AI for its academic grant sponsorship.
 
 ## Citation
 
-If you use this code, please cite the paper. A DOI will be added on publication; `CITATION.cff` has the same entry.
+If you use this code, please cite the paper (arXiv:2612.06455); `CITATION.cff` has the same entry.
 
 ```bibtex
-@unpublished{zhu2026natureswarm,
-  author = {Zhu, Kunlun and Du, Hongyi and Lu, Junyu and Wang, Zhenhailong and Qian, Cheng and Zhou, Zhongzhu and Venu, Malavika and Tang, Xiangru and Li, Xiaomin and Lu, Pan and Zhu, Shang and You, Jiaxuan and Zou, James and Ji, Heng and Robinson, Gene},
-  title  = {Nature-inspired coordination helps multi-agent language-model systems where central control reaches its limits},
-  year   = {2026},
-  note   = {Manuscript in preparation}
+@misc{zhu2026natureswarm,
+  author        = {Zhu, Kunlun and Du, Hongyi and Lu, Junyu and Wang, Zhenhailong and Qian, Cheng and Zhou, Zhongzhu and Venu, Malavika and Tang, Xiangru and Li, Xiaomin and Lu, Pan and Zhu, Shang and You, Jiaxuan and Zou, James and Ji, Heng and Robinson, Gene},
+  title         = {NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems},
+  year          = {2026},
+  eprint        = {2612.06455},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.MA},
+  url           = {https://arxiv.org/abs/2612.06455}
 }
 ```
 
