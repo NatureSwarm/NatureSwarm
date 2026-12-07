@@ -841,14 +841,14 @@ We thank Together AI for its academic grant sponsorship.
 If you use this code, please cite the paper (arXiv:2612.06455); `CITATION.cff` has the same entry.
 
 ```bibtex
-@misc{zhu2026natureswarm,
-  author        = {Zhu, Kunlun and Du, Hongyi and Lu, Junyu and Wang, Zhenhailong and Qian, Cheng and Zhou, Zhongzhu and Venu, Malavika and Tang, Xiangru and Li, Xiaomin and Lu, Pan and Zhu, Shang and You, Jiaxuan and Zou, James and Ji, Heng and Robinson, Gene},
-  title         = {NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems},
-  year          = {2026},
-  eprint        = {2612.06455},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.MA},
-  url           = {https://arxiv.org/abs/2612.06455}
+@misc{zhu2026natureswarmnatureinspiredcoordinationlargescale,
+      title={NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems}, 
+      author={Kunlun Zhu and Hongyi Du and Junyu Lu and Zhenhailong Wang and Cheng Qian and Zhongzhu Zhou and Malavika Venu and Xiangru Tang and Xiaomin Li and Pan Lu and Shang Zhu and Jiaxuan You and James Zou and Heng Ji and Gene Robinson},
+      year={2026},
+      eprint={2612.06455},
+      archivePrefix={arXiv},
+      primaryClass={cs.MA},
+      url={https://arxiv.org/abs/2612.06455}, 
 }
 ```
 
